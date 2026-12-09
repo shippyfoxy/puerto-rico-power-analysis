@@ -4,7 +4,9 @@ Puerto Rico households pay more for electricity than the US average and get far 
 
 This is a rebuild of a Python project I first did in 2025, when I plotted EIA customer counts for Puerto Rico with seaborn. That version mislabeled customer counts as consumption; this one fixes that and goes much further.
 
-![Outage hours per customer, Puerto Rico vs US](charts/02_outage_hours_pr_vs_us.png)
+**Report (PDF, 10 pages):** [`report/Puerto_Rico_Power_Report.pdf`](report/Puerto_Rico_Power_Report.pdf)
+
+![Report cover](report/pages/page-01.png)
 
 ## What the data shows
 
@@ -14,11 +16,13 @@ This is a rebuild of a Python project I first did in 2025, when I plotted EIA cu
 
 **3. Regions.** On LUMA's own grid metric, the island averaged 27.6 outage hours per customer in fiscal year 2026 (July 2025 to June 2026), the highest since LUMA took over in June 2021. The gap between regions is large: Utuado had 61.5 hours and Guayama 11.9. Vega Baja more than doubled, from 14.9 hours in FY2022 to 39.2 in FY2026.
 
-![Outage hours by LUMA region and fiscal year](charts/03_saidi_heatmap_by_region.png)
+![Outage hours by LUMA region and fiscal year](report/pages/page-06.png)
 
 **4. Solar and batteries.** Installed distributed solar grew from 160 MW in June 2019 to 1,666 MW in September 2026, about ten times as much. Installed battery storage went from 401 MWh in June 2021 to 3,155 MWh. For a sense of scale, the system's peak demand over the last 12 months was 3,207 MW (solar capacity and peak demand are not the same thing, but it shows the size of the shift).
 
-More charts are in [`charts/`](charts) and the full analysis, with every number printed, is in [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb).
+**5. More KPIs in the report.** A Puerto Rico home used 460 kWh a month in 2025, about half of a US home's 874, yet its bill ($113) was 75% of the US bill ($151). Outages are a frequency problem: 15.5 a year per customer against 1.1 in the US, while each one lasts about as long (139 vs 116 minutes). On the supply side, about half of power plant capacity was available in a typical month, and utility-scale renewables supplied under 3% of sales.
+
+The report pages are built by `report/build_report.py` straight from the database, so every figure refreshes with the data. Exploratory charts are in [`charts/`](charts) and the full analysis, with every number printed, is in [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb).
 
 ## Data sources
 
@@ -63,6 +67,7 @@ pip install -r requirements.txt
 python src/fetch_data.py       # downloads into data/raw/
 python src/build_dataset.py    # writes data/processed/*.csv and data/pr_power.duckdb
 jupyter notebook notebooks/analysis.ipynb
+python report/build_report.py  # needs Google Chrome; writes the PDF
 
 # optional, for the Q&A tool
 ant auth login                 # or set ANTHROPIC_API_KEY
@@ -74,7 +79,8 @@ python ask/ask.py
 ```
 src/fetch_data.py       download EIA and Energy Bureau data
 src/build_dataset.py    clean into tidy tables + DuckDB
-notebooks/analysis.ipynb  analysis and charts
+notebooks/analysis.ipynb  analysis and exploratory charts
+report/build_report.py  designed 10-page PDF report (LinkedIn carousel size)
 charts/                 exported charts
 data/processed/         cleaned CSVs (checked in)
 ask/ask.py              plain-English Q&A over the data
