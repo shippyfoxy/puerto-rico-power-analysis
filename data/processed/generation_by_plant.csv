@@ -1,0 +1,1497 @@
+date,plant,unit_type,generation_gwh
+2019-06-01,Aguirre,Combined Cycle,57.121
+2019-06-01,Aguirre,Gas,0.0
+2019-06-01,Aguirre,Steam,160.93
+2019-06-01,Cambalache,Gas,14.173
+2019-06-01,Costa Sur,Gas,0.0
+2019-06-01,Costa Sur,Steam,394.69
+2019-06-01,Culebra,Diesel,0.0
+2019-06-01,Daguao,Gas,1.124
+2019-06-01,Jobos,Gas,0.324
+2019-06-01,Mayagüez,Gas,1.3321999999999998
+2019-06-01,Palo Seco,Gas,10.839
+2019-06-01,Palo Seco,Steam,148.442
+2019-06-01,San Juan,Combined Cycle,160.945
+2019-06-01,San Juan,Steam,47.289
+2019-06-01,Vega Baja,Gas,1.877
+2019-06-01,Vieques,Diesel,0.0
+2019-06-01,Yabucoa,Gas,0.577
+2019-07-01,Aguirre,Combined Cycle,72.825
+2019-07-01,Aguirre,Gas,0.0
+2019-07-01,Aguirre,Steam,205.97
+2019-07-01,Cambalache,Gas,18.597
+2019-07-01,Costa Sur,Gas,0.0
+2019-07-01,Costa Sur,Steam,347.12
+2019-07-01,Culebra,Diesel,0.02
+2019-07-01,Daguao,Gas,1.495
+2019-07-01,Jobos,Gas,0.7704
+2019-07-01,Mayagüez,Gas,5.547
+2019-07-01,Palo Seco,Gas,15.57
+2019-07-01,Palo Seco,Steam,46.14
+2019-07-01,San Juan,Combined Cycle,261.72
+2019-07-01,San Juan,Steam,37.962
+2019-07-01,Vega Baja,Gas,3.16
+2019-07-01,Vieques,Diesel,0.021
+2019-07-01,Yabucoa,Gas,1.296
+2019-08-01,Aguirre,Combined Cycle,116.954
+2019-08-01,Aguirre,Gas,0.0974
+2019-08-01,Aguirre,Steam,209.465
+2019-08-01,Cambalache,Gas,23.252
+2019-08-01,Costa Sur,Gas,0.0
+2019-08-01,Costa Sur,Steam,226.93
+2019-08-01,Culebra,Diesel,0.0
+2019-08-01,Daguao,Gas,1.663
+2019-08-01,Jobos,Gas,2.2495
+2019-08-01,Mayagüez,Gas,12.271
+2019-08-01,Palo Seco,Gas,16.778
+2019-08-01,Palo Seco,Steam,113.789
+2019-08-01,San Juan,Combined Cycle,263.027
+2019-08-01,San Juan,Steam,37.121
+2019-08-01,Vega Baja,Gas,2.144
+2019-08-01,Vieques,Diesel,0.0
+2019-08-01,Yabucoa,Gas,2.15
+2019-09-01,Aguirre,Combined Cycle,142.621
+2019-09-01,Aguirre,Gas,0.0
+2019-09-01,Aguirre,Steam,166.1
+2019-09-01,Cambalache,Gas,42.711
+2019-09-01,Costa Sur,Gas,0.0
+2019-09-01,Costa Sur,Steam,327.46
+2019-09-01,Culebra,Diesel,0.0
+2019-09-01,Daguao,Gas,5.934
+2019-09-01,Jobos,Gas,6.222300000000001
+2019-09-01,Mayagüez,Gas,49.751
+2019-09-01,Palo Seco,Gas,32.809
+2019-09-01,Palo Seco,Steam,108.929
+2019-09-01,San Juan,Combined Cycle,188.555
+2019-09-01,San Juan,Steam,55.823
+2019-09-01,Vega Baja,Gas,1.103
+2019-09-01,Vieques,Diesel,0.001
+2019-09-01,Yabucoa,Gas,5.674
+2019-10-01,Aguirre,Combined Cycle,54.894
+2019-10-01,Aguirre,Gas,0.0
+2019-10-01,Aguirre,Steam,224.555
+2019-10-01,Cambalache,Gas,2.404
+2019-10-01,Costa Sur,Gas,0.0
+2019-10-01,Costa Sur,Steam,353.41
+2019-10-01,Culebra,Diesel,0.0
+2019-10-01,Daguao,Gas,2.193
+2019-10-01,Jobos,Gas,2.768
+2019-10-01,Mayagüez,Gas,3.202
+2019-10-01,Palo Seco,Gas,14.918001
+2019-10-01,Palo Seco,Steam,169.121
+2019-10-01,San Juan,Combined Cycle,136.148
+2019-10-01,San Juan,Steam,52.77
+2019-10-01,Vega Baja,Gas,0.0
+2019-10-01,Vieques,Diesel,0.001
+2019-10-01,Yabucoa,Gas,2.669
+2019-11-01,Aguirre,Combined Cycle,39.899
+2019-11-01,Aguirre,Gas,0.0
+2019-11-01,Aguirre,Steam,206.925
+2019-11-01,Cambalache,Gas,5.918
+2019-11-01,Costa Sur,Gas,0.0
+2019-11-01,Costa Sur,Steam,381.91
+2019-11-01,Culebra,Diesel,0.0
+2019-11-01,Daguao,Gas,0.511
+2019-11-01,Jobos,Gas,0.181
+2019-11-01,Mayagüez,Gas,1.087
+2019-11-01,Palo Seco,Gas,5.215001
+2019-11-01,Palo Seco,Steam,122.444
+2019-11-01,San Juan,Combined Cycle,126.342
+2019-11-01,San Juan,Steam,54.271
+2019-11-01,Vega Baja,Gas,0.0
+2019-11-01,Vieques,Diesel,0.0
+2019-11-01,Yabucoa,Gas,0.186
+2019-12-01,Aguirre,Combined Cycle,24.206
+2019-12-01,Aguirre,Gas,0.0
+2019-12-01,Aguirre,Steam,209.135
+2019-12-01,Cambalache,Gas,1.178
+2019-12-01,Costa Sur,Gas,0.0
+2019-12-01,Costa Sur,Steam,391.02
+2019-12-01,Culebra,Diesel,0.0
+2019-12-01,Daguao,Gas,0.748
+2019-12-01,Jobos,Gas,0.2523
+2019-12-01,Mayagüez,Gas,0.491
+2019-12-01,Palo Seco,Gas,8.318
+2019-12-01,Palo Seco,Steam,127.217
+2019-12-01,San Juan,Combined Cycle,121.411
+2019-12-01,San Juan,Steam,44.914
+2019-12-01,Vega Baja,Gas,0.0
+2019-12-01,Vieques,Diesel,0.0
+2019-12-01,Yabucoa,Gas,0.393
+2020-01-01,Aguirre,Combined Cycle,110.592
+2020-01-01,Aguirre,Gas,0.0
+2020-01-01,Aguirre,Steam,173.24
+2020-01-01,Cambalache,Gas,57.387
+2020-01-01,Costa Sur,Gas,0.0
+2020-01-01,Costa Sur,Steam,75.13
+2020-01-01,Culebra,Diesel,0.055
+2020-01-01,Daguao,Gas,10.02
+2020-01-01,Jobos,Gas,5.864
+2020-01-01,Mayagüez,Gas,22.976
+2020-01-01,Palo Seco,Gas,61.993
+2020-01-01,Palo Seco,Steam,183.826
+2020-01-01,San Juan,Combined Cycle,152.976
+2020-01-01,San Juan,Steam,70.421
+2020-01-01,Vega Baja,Gas,0.014
+2020-01-01,Vieques,Diesel,0.0
+2020-01-01,Yabucoa,Gas,5.885
+2020-02-01,Aguirre,Combined Cycle,123.829
+2020-02-01,Aguirre,Gas,2.5351
+2020-02-01,Aguirre,Steam,157.73
+2020-02-01,Cambalache,Gas,44.39
+2020-02-01,Costa Sur,Gas,0.0
+2020-02-01,Costa Sur,Steam,0.0
+2020-02-01,Culebra,Diesel,0.0
+2020-02-01,Daguao,Gas,5.43
+2020-02-01,Jobos,Gas,3.712
+2020-02-01,Mayagüez,Gas,21.839
+2020-02-01,Palo Seco,Gas,58.063
+2020-02-01,Palo Seco,Steam,216.401
+2020-02-01,San Juan,Combined Cycle,148.301
+2020-02-01,San Juan,Steam,94.347
+2020-02-01,Vega Baja,Gas,2.21
+2020-02-01,Vieques,Diesel,0.0
+2020-02-01,Yabucoa,Gas,2.572
+2020-03-01,Aguirre,Combined Cycle,100.493
+2020-03-01,Aguirre,Gas,1.746
+2020-03-01,Aguirre,Steam,176.74
+2020-03-01,Cambalache,Gas,18.037
+2020-03-01,Costa Sur,Gas,0.0
+2020-03-01,Costa Sur,Steam,0.0
+2020-03-01,Culebra,Diesel,0.0
+2020-03-01,Daguao,Gas,1.257
+2020-03-01,Jobos,Gas,1.389
+2020-03-01,Mayagüez,Gas,14.571
+2020-03-01,Palo Seco,Gas,79.694
+2020-03-01,Palo Seco,Steam,222.098
+2020-03-01,San Juan,Combined Cycle,66.529
+2020-03-01,San Juan,Steam,110.956
+2020-03-01,Vega Baja,Gas,1.159
+2020-03-01,Vieques,Diesel,0.0
+2020-03-01,Yabucoa,Gas,0.944699
+2020-04-01,Aguirre,Combined Cycle,130.685
+2020-04-01,Aguirre,Gas,3.447
+2020-04-01,Aguirre,Steam,184.19
+2020-04-01,Cambalache,Gas,20.153
+2020-04-01,Costa Sur,Gas,0.0
+2020-04-01,Costa Sur,Steam,0.0
+2020-04-01,Culebra,Diesel,0.0
+2020-04-01,Daguao,Gas,3.63
+2020-04-01,Jobos,Gas,2.308
+2020-04-01,Mayagüez,Gas,19.308
+2020-04-01,Palo Seco,Gas,56.692
+2020-04-01,Palo Seco,Steam,231.147
+2020-04-01,San Juan,Combined Cycle,86.12
+2020-04-01,San Juan,Steam,66.038
+2020-04-01,Vega Baja,Gas,1.788
+2020-04-01,Vieques,Diesel,0.0
+2020-04-01,Yabucoa,Gas,1.88
+2020-05-01,Aguirre,Combined Cycle,138.732
+2020-05-01,Aguirre,Gas,3.084
+2020-05-01,Aguirre,Steam,235.685
+2020-05-01,Cambalache,Gas,35.585
+2020-05-01,Costa Sur,Gas,0.0
+2020-05-01,Costa Sur,Steam,0.0
+2020-05-01,Culebra,Diesel,0.0
+2020-05-01,Daguao,Gas,4.103
+2020-05-01,Jobos,Gas,4.784
+2020-05-01,Mayagüez,Gas,27.182
+2020-05-01,Palo Seco,Gas,69.146
+2020-05-01,Palo Seco,Steam,182.034
+2020-05-01,San Juan,Combined Cycle,212.856
+2020-05-01,San Juan,Steam,72.844
+2020-05-01,Vega Baja,Gas,1.51
+2020-05-01,Vieques,Diesel,0.0
+2020-05-01,Yabucoa,Gas,1.824
+2020-06-01,Aguirre,Combined Cycle,127.962
+2020-06-01,Aguirre,Gas,0.0
+2020-06-01,Aguirre,Steam,398.65
+2020-06-01,Cambalache,Gas,16.378
+2020-06-01,Costa Sur,Gas,0.0
+2020-06-01,Costa Sur,Steam,0.0
+2020-06-01,Culebra,Diesel,0.0
+2020-06-01,Daguao,Gas,2.078
+2020-06-01,Jobos,Gas,2.77
+2020-06-01,Mayagüez,Gas,33.506
+2020-06-01,Palo Seco,Gas,71.3071
+2020-06-01,Palo Seco,Steam,236.091
+2020-06-01,San Juan,Combined Cycle,204.878
+2020-06-01,San Juan,Steam,61.081
+2020-06-01,Vega Baja,Gas,0.805
+2020-06-01,Vieques,Diesel,0.0
+2020-06-01,Yabucoa,Gas,1.675
+2020-07-01,Aguirre,Combined Cycle,132.05
+2020-07-01,Aguirre,Gas,0.0
+2020-07-01,Aguirre,Steam,406.945
+2020-07-01,Cambalache,Gas,27.151
+2020-07-01,Costa Sur,Gas,0.0
+2020-07-01,Costa Sur,Steam,0.0
+2020-07-01,Culebra,Diesel,0.0
+2020-07-01,Daguao,Gas,4.853
+2020-07-01,Jobos,Gas,2.7164
+2020-07-01,Mayagüez,Gas,38.609
+2020-07-01,Palo Seco,Gas,69.118
+2020-07-01,Palo Seco,Steam,240.779
+2020-07-01,San Juan,Combined Cycle,218.272
+2020-07-01,San Juan,Steam,102.585
+2020-07-01,Vega Baja,Gas,0.994
+2020-07-01,Vieques,Diesel,0.0
+2020-07-01,Yabucoa,Gas,1.67
+2020-08-01,Aguirre,Combined Cycle,111.859
+2020-08-01,Aguirre,Gas,0.0
+2020-08-01,Aguirre,Steam,337.82
+2020-08-01,Cambalache,Gas,24.841
+2020-08-01,Costa Sur,Gas,0.0
+2020-08-01,Costa Sur,Steam,175.04
+2020-08-01,Culebra,Diesel,0.009
+2020-08-01,Daguao,Gas,3.947
+2020-08-01,Jobos,Gas,2.429
+2020-08-01,Mayagüez,Gas,35.669
+2020-08-01,Palo Seco,Gas,36.51631
+2020-08-01,Palo Seco,Steam,170.47
+2020-08-01,San Juan,Combined Cycle,239.032
+2020-08-01,San Juan,Steam,81.28
+2020-08-01,Vega Baja,Gas,0.67
+2020-08-01,Vieques,Diesel,0.017
+2020-08-01,Yabucoa,Gas,1.163
+2020-09-01,Aguirre,Combined Cycle,66.007
+2020-09-01,Aguirre,Gas,1.269
+2020-09-01,Aguirre,Steam,290.0
+2020-09-01,Cambalache,Gas,17.118
+2020-09-01,Costa Sur,Gas,0.0
+2020-09-01,Costa Sur,Steam,203.34
+2020-09-01,Culebra,Diesel,0.0
+2020-09-01,Daguao,Gas,4.354
+2020-09-01,Jobos,Gas,4.302
+2020-09-01,Mayagüez,Gas,21.318
+2020-09-01,Palo Seco,Gas,9.135
+2020-09-01,Palo Seco,Steam,130.789
+2020-09-01,San Juan,Combined Cycle,251.812
+2020-09-01,San Juan,Steam,80.076
+2020-09-01,Vega Baja,Gas,2.228
+2020-09-01,Vieques,Diesel,0.0
+2020-09-01,Yabucoa,Gas,1.968
+2020-10-01,Aguirre,Combined Cycle,108.199
+2020-10-01,Aguirre,Gas,0.0
+2020-10-01,Aguirre,Steam,262.665
+2020-10-01,Cambalache,Gas,18.715
+2020-10-01,Costa Sur,Gas,0.0
+2020-10-01,Costa Sur,Steam,190.96
+2020-10-01,Culebra,Diesel,0.0
+2020-10-01,Daguao,Gas,4.182
+2020-10-01,Jobos,Gas,6.496
+2020-10-01,Mayagüez,Gas,24.113
+2020-10-01,Palo Seco,Gas,15.30431
+2020-10-01,Palo Seco,Steam,87.511
+2020-10-01,San Juan,Combined Cycle,240.844
+2020-10-01,San Juan,Steam,55.562
+2020-10-01,Vega Baja,Gas,3.019
+2020-10-01,Vieques,Diesel,0.0
+2020-10-01,Yabucoa,Gas,2.511
+2020-11-01,Aguirre,Combined Cycle,65.587
+2020-11-01,Aguirre,Gas,0.0
+2020-11-01,Aguirre,Steam,332.965
+2020-11-01,Cambalache,Gas,10.799
+2020-11-01,Costa Sur,Gas,0.0
+2020-11-01,Costa Sur,Steam,194.62
+2020-11-01,Culebra,Diesel,0.0
+2020-11-01,Daguao,Gas,2.563
+2020-11-01,Jobos,Gas,0.775
+2020-11-01,Mayagüez,Gas,5.638
+2020-11-01,Palo Seco,Gas,6.775
+2020-11-01,Palo Seco,Steam,43.304
+2020-11-01,San Juan,Combined Cycle,174.264
+2020-11-01,San Juan,Steam,51.289
+2020-11-01,Vega Baja,Gas,1.115
+2020-11-01,Vieques,Diesel,0.0
+2020-11-01,Yabucoa,Gas,0.554
+2020-12-01,Aguirre,Combined Cycle,57.171
+2020-12-01,Aguirre,Gas,0.0
+2020-12-01,Aguirre,Steam,348.61
+2020-12-01,Cambalache,Gas,10.969
+2020-12-01,Costa Sur,Gas,0.0
+2020-12-01,Costa Sur,Steam,185.82
+2020-12-01,Culebra,Diesel,0.0
+2020-12-01,Daguao,Gas,1.721
+2020-12-01,Jobos,Gas,1.148
+2020-12-01,Mayagüez,Gas,12.235
+2020-12-01,Palo Seco,Gas,2.974
+2020-12-01,Palo Seco,Steam,33.254
+2020-12-01,San Juan,Combined Cycle,176.687
+2020-12-01,San Juan,Steam,50.705
+2020-12-01,Vega Baja,Gas,1.115
+2020-12-01,Vieques,Diesel,0.0
+2020-12-01,Yabucoa,Gas,1.757
+2021-01-01,Aguirre,Combined Cycle,28.574
+2021-01-01,Aguirre,Gas,0.0
+2021-01-01,Aguirre,Steam,355.845
+2021-01-01,Cambalache,Gas,3.957
+2021-01-01,Costa Sur,Gas,0.0
+2021-01-01,Costa Sur,Steam,206.38
+2021-01-01,Culebra,Diesel,0.0
+2021-01-01,Daguao,Gas,0.401
+2021-01-01,Jobos,Gas,0.219
+2021-01-01,Mayagüez,Gas,3.306
+2021-01-01,Palo Seco,Gas,1.892
+2021-01-01,Palo Seco,Steam,0.0
+2021-01-01,San Juan,Combined Cycle,229.783
+2021-01-01,San Juan,Steam,0.0
+2021-01-01,Vega Baja,Gas,0.657
+2021-01-01,Vieques,Diesel,0.005
+2021-01-01,Yabucoa,Gas,0.072
+2021-02-01,Aguirre,Combined Cycle,82.986
+2021-02-01,Aguirre,Gas,0.0
+2021-02-01,Aguirre,Steam,146.365
+2021-02-01,Cambalache,Gas,17.887
+2021-02-01,Costa Sur,Gas,0.0
+2021-02-01,Costa Sur,Steam,257.11
+2021-02-01,Culebra,Diesel,0.002
+2021-02-01,Daguao,Gas,0.864
+2021-02-01,Jobos,Gas,2.759
+2021-02-01,Mayagüez,Gas,4.458699999999999
+2021-02-01,Palo Seco,Gas,4.815
+2021-02-01,Palo Seco,Steam,79.618
+2021-02-01,San Juan,Combined Cycle,133.186
+2021-02-01,San Juan,Steam,0.0
+2021-02-01,Vega Baja,Gas,0.965
+2021-02-01,Vieques,Diesel,0.001
+2021-02-01,Yabucoa,Gas,1.041
+2021-03-01,Aguirre,Combined Cycle,99.309
+2021-03-01,Aguirre,Gas,0.0
+2021-03-01,Aguirre,Steam,193.04
+2021-03-01,Cambalache,Gas,20.587
+2021-03-01,Costa Sur,Gas,0.0
+2021-03-01,Costa Sur,Steam,310.81
+2021-03-01,Culebra,Diesel,0.0
+2021-03-01,Daguao,Gas,1.925
+2021-03-01,Jobos,Gas,4.403
+2021-03-01,Mayagüez,Gas,15.8596
+2021-03-01,Palo Seco,Gas,7.687
+2021-03-01,Palo Seco,Steam,86.577
+2021-03-01,San Juan,Combined Cycle,128.819
+2021-03-01,San Juan,Steam,0.0
+2021-03-01,Vega Baja,Gas,0.534
+2021-03-01,Vieques,Diesel,0.0
+2021-03-01,Yabucoa,Gas,0.76
+2021-04-01,Aguirre,Combined Cycle,65.469
+2021-04-01,Aguirre,Gas,0.0
+2021-04-01,Aguirre,Steam,306.85
+2021-04-01,Cambalache,Gas,7.758
+2021-04-01,Costa Sur,Gas,0.0
+2021-04-01,Costa Sur,Steam,217.96
+2021-04-01,Culebra,Diesel,0.0
+2021-04-01,Daguao,Gas,2.057
+2021-04-01,Jobos,Gas,2.187
+2021-04-01,Mayagüez,Gas,8.055
+2021-04-01,Palo Seco,Gas,5.744
+2021-04-01,Palo Seco,Steam,107.023
+2021-04-01,San Juan,Combined Cycle,122.589
+2021-04-01,San Juan,Steam,0.0
+2021-04-01,Vega Baja,Gas,0.992
+2021-04-01,Vieques,Diesel,0.0
+2021-04-01,Yabucoa,Gas,0.0
+2021-05-01,Aguirre,Combined Cycle,67.868
+2021-05-01,Aguirre,Gas,0.0
+2021-05-01,Aguirre,Steam,333.23
+2021-05-01,Cambalache,Gas,19.223
+2021-05-01,Costa Sur,Gas,0.0
+2021-05-01,Costa Sur,Steam,275.55
+2021-05-01,Culebra,Diesel,0.0
+2021-05-01,Daguao,Gas,4.137
+2021-05-01,Jobos,Gas,4.2
+2021-05-01,Mayagüez,Gas,12.098900000000002
+2021-05-01,Palo Seco,Gas,9.367
+2021-05-01,Palo Seco,Steam,106.685
+2021-05-01,San Juan,Combined Cycle,172.043
+2021-05-01,San Juan,Steam,0.0
+2021-05-01,Vega Baja,Gas,2.299
+2021-05-01,Vieques,Diesel,0.0
+2021-05-01,Yabucoa,Gas,0.0
+2021-06-01,Aguirre,Combined Cycle,56.74
+2021-06-01,Aguirre,Gas,0.043
+2021-06-01,Aguirre,Steam,176.64
+2021-06-01,Cambalache,Gas,18.796
+2021-06-01,Costa Sur,Gas,0.0
+2021-06-01,Costa Sur,Steam,405.08
+2021-06-01,Culebra,Diesel,0.0
+2021-06-01,Daguao,Gas,3.127
+2021-06-01,Jobos,Gas,3.372
+2021-06-01,Mayagüez,Gas,16.607599999999998
+2021-06-01,Palo Seco,Gas,6.4
+2021-06-01,Palo Seco,Steam,100.811
+2021-06-01,San Juan,Combined Cycle,255.79
+2021-06-01,San Juan,Steam,40.874
+2021-06-01,Vega Baja,Gas,1.135
+2021-06-01,Vieques,Diesel,6.15e-05
+2021-06-01,Yabucoa,Gas,0.0
+2021-07-01,Aguirre,Combined Cycle,48.003
+2021-07-01,Aguirre,Gas,0.0
+2021-07-01,Aguirre,Steam,143.945
+2021-07-01,Cambalache,Gas,20.69
+2021-07-01,Costa Sur,Gas,0.0
+2021-07-01,Costa Sur,Steam,447.2
+2021-07-01,Culebra,Diesel,0.0
+2021-07-01,Daguao,Gas,2.974
+2021-07-01,Jobos,Gas,4.74
+2021-07-01,Mayagüez,Gas,17.3528
+2021-07-01,Palo Seco,Gas,6.375
+2021-07-01,Palo Seco,Steam,157.054
+2021-07-01,San Juan,Combined Cycle,250.851
+2021-07-01,San Juan,Steam,58.923
+2021-07-01,Vega Baja,Gas,0.0
+2021-07-01,Vieques,Diesel,0.0
+2021-07-01,Yabucoa,Gas,0.0
+2021-08-01,Aguirre,Combined Cycle,51.432
+2021-08-01,Aguirre,Gas,0.723
+2021-08-01,Aguirre,Steam,172.525
+2021-08-01,Cambalache,Gas,46.91
+2021-08-01,Costa Sur,Gas,0.0
+2021-08-01,Costa Sur,Steam,389.25
+2021-08-01,Culebra,Diesel,0.0
+2021-08-01,Daguao,Gas,4.878
+2021-08-01,Jobos,Gas,8.084
+2021-08-01,Mayagüez,Gas,30.196800000000003
+2021-08-01,Palo Seco,Gas,12.329
+2021-08-01,Palo Seco,Steam,162.319
+2021-08-01,San Juan,Combined Cycle,267.612
+2021-08-01,San Juan,Steam,61.97
+2021-08-01,Vega Baja,Gas,1.25
+2021-08-01,Vieques,Diesel,0.0
+2021-08-01,Yabucoa,Gas,0.03
+2021-09-01,Aguirre,Combined Cycle,114.91
+2021-09-01,Aguirre,Gas,3.73
+2021-09-01,Aguirre,Steam,290.01
+2021-09-01,Cambalache,Gas,45.67
+2021-09-01,Costa Sur,Gas,0.0
+2021-09-01,Costa Sur,Steam,98.83
+2021-09-01,Culebra,Diesel,0.0
+2021-09-01,Daguao,Gas,9.32
+2021-09-01,Jobos,Gas,10.4
+2021-09-01,Mayagüez,Gas,36.36
+2021-09-01,Palo Seco,Gas,13.49
+2021-09-01,Palo Seco,Steam,161.07
+2021-09-01,San Juan,Combined Cycle,259.76
+2021-09-01,San Juan,Steam,37.89
+2021-09-01,Vega Baja,Gas,0.0
+2021-09-01,Vieques,Diesel,0.0
+2021-09-01,Yabucoa,Gas,0.01
+2021-10-01,Aguirre,Combined Cycle,78.03
+2021-10-01,Aguirre,Gas,1.8
+2021-10-01,Aguirre,Steam,251.4
+2021-10-01,Cambalache,Gas,38.82
+2021-10-01,Costa Sur,Gas,0.0
+2021-10-01,Costa Sur,Steam,184.49
+2021-10-01,Culebra,Diesel,0.0
+2021-10-01,Daguao,Gas,6.01
+2021-10-01,Jobos,Gas,5.04
+2021-10-01,Mayagüez,Gas,26.16
+2021-10-01,Palo Seco,Gas,5.41
+2021-10-01,Palo Seco,Steam,163.86
+2021-10-01,San Juan,Combined Cycle,239.54
+2021-10-01,San Juan,Steam,80.62
+2021-10-01,Vega Baja,Gas,0.0
+2021-10-01,Vieques,Diesel,0.0
+2021-10-01,Yabucoa,Gas,0.46
+2021-11-01,Aguirre,Combined Cycle,50.69
+2021-11-01,Aguirre,Gas,0.73
+2021-11-01,Aguirre,Steam,342.48
+2021-11-01,Cambalache,Gas,25.56
+2021-11-01,Costa Sur,Gas,0.0
+2021-11-01,Costa Sur,Steam,206.92
+2021-11-01,Culebra,Diesel,0.0
+2021-11-01,Daguao,Gas,5.16
+2021-11-01,Jobos,Gas,4.32
+2021-11-01,Mayagüez,Gas,16.66
+2021-11-01,Palo Seco,Gas,5.09
+2021-11-01,Palo Seco,Steam,173.78
+2021-11-01,San Juan,Combined Cycle,206.41
+2021-11-01,San Juan,Steam,91.1
+2021-11-01,Vega Baja,Gas,0.0
+2021-11-01,Vieques,Diesel,0.0
+2021-11-01,Yabucoa,Gas,1.77
+2021-12-01,Aguirre,Combined Cycle,48.565
+2021-12-01,Aguirre,Gas,0.0
+2021-12-01,Aguirre,Steam,345.7
+2021-12-01,Cambalache,Gas,17.699
+2021-12-01,Costa Sur,Gas,0.0
+2021-12-01,Costa Sur,Steam,179.58
+2021-12-01,Culebra,Diesel,0.0
+2021-12-01,Daguao,Gas,3.989
+2021-12-01,Jobos,Gas,4.24
+2021-12-01,Mayagüez,Gas,13.274
+2021-12-01,Palo Seco,Gas,4.891
+2021-12-01,Palo Seco,Steam,146.099
+2021-12-01,San Juan,Combined Cycle,177.736
+2021-12-01,San Juan,Steam,79.742
+2021-12-01,Vega Baja,Gas,0.0
+2021-12-01,Vieques,Diesel,0.0
+2021-12-01,Yabucoa,Gas,2.3
+2022-01-01,Aguirre,Combined Cycle,17.504
+2022-01-01,Aguirre,Gas,0.0
+2022-01-01,Aguirre,Steam,328.73
+2022-01-01,Cambalache,Gas,2.491
+2022-01-01,Costa Sur,Gas,0.0
+2022-01-01,Costa Sur,Steam,280.98
+2022-01-01,Culebra,Diesel,0.0
+2022-01-01,Daguao,Gas,0.586
+2022-01-01,Jobos,Gas,0.464
+2022-01-01,Mayagüez,Gas,2.5464
+2022-01-01,Palo Seco,Gas,1.178
+2022-01-01,Palo Seco,Steam,144.46
+2022-01-01,San Juan,Combined Cycle,112.821
+2022-01-01,San Juan,Steam,69.916
+2022-01-01,Vega Baja,Gas,0.0
+2022-01-01,Vieques,Diesel,0.0
+2022-01-01,Yabucoa,Gas,0.41
+2022-02-01,Aguirre,Combined Cycle,17.707
+2022-02-01,Aguirre,Gas,0.0
+2022-02-01,Aguirre,Steam,301.03
+2022-02-01,Cambalache,Gas,4.057
+2022-02-01,Costa Sur,Gas,0.0
+2022-02-01,Costa Sur,Steam,300.86
+2022-02-01,Culebra,Diesel,0.0
+2022-02-01,Daguao,Gas,0.48
+2022-02-01,Jobos,Gas,0.393
+2022-02-01,Mayagüez,Gas,2.1243
+2022-02-01,Palo Seco,Gas,0.875
+2022-02-01,Palo Seco,Steam,81.936
+2022-02-01,San Juan,Combined Cycle,99.858
+2022-02-01,San Juan,Steam,64.711
+2022-02-01,Vega Baja,Gas,0.0
+2022-02-01,Vieques,Diesel,0.0
+2022-02-01,Yabucoa,Gas,0.37
+2022-03-01,Aguirre,Combined Cycle,22.87
+2022-03-01,Aguirre,Gas,0.0
+2022-03-01,Aguirre,Steam,177.66
+2022-03-01,Cambalache,Gas,7.662
+2022-03-01,Costa Sur,Gas,0.0
+2022-03-01,Costa Sur,Steam,319.94
+2022-03-01,Culebra,Diesel,0.0
+2022-03-01,Daguao,Gas,0.795
+2022-03-01,Jobos,Gas,0.122
+2022-03-01,Mayagüez,Gas,4.1326
+2022-03-01,Palo Seco,Gas,1.061
+2022-03-01,Palo Seco,Steam,123.964
+2022-03-01,San Juan,Combined Cycle,140.84
+2022-03-01,San Juan,Steam,67.603
+2022-03-01,Vega Baja,Gas,0.0
+2022-03-01,Vieques,Diesel,0.001
+2022-03-01,Yabucoa,Gas,0.36
+2022-04-01,Aguirre,Combined Cycle,53.011
+2022-04-01,Aguirre,Gas,0.0
+2022-04-01,Aguirre,Steam,105.085
+2022-04-01,Cambalache,Gas,24.024
+2022-04-01,Costa Sur,Gas,0.0
+2022-04-01,Costa Sur,Steam,183.01
+2022-04-01,Culebra,Diesel,0.0
+2022-04-01,Daguao,Gas,3.987
+2022-04-01,Jobos,Gas,2.046
+2022-04-01,Mayagüez,Gas,27.2131
+2022-04-01,Palo Seco,Gas,6.272
+2022-04-01,Palo Seco,Steam,194.289
+2022-04-01,San Juan,Combined Cycle,119.764
+2022-04-01,San Juan,Steam,84.77
+2022-04-01,Vega Baja,Gas,0.0
+2022-04-01,Vieques,Diesel,0.026
+2022-04-01,Yabucoa,Gas,2.17
+2022-05-01,Aguirre,Combined Cycle,87.645
+2022-05-01,Aguirre,Gas,0.0
+2022-05-01,Aguirre,Steam,146.325
+2022-05-01,Cambalache,Gas,19.122
+2022-05-01,Costa Sur,Gas,0.0
+2022-05-01,Costa Sur,Steam,272.83
+2022-05-01,Culebra,Diesel,0.013
+2022-05-01,Daguao,Gas,3.581
+2022-05-01,Jobos,Gas,4.829
+2022-05-01,Mayagüez,Gas,31.5159
+2022-05-01,Palo Seco,Gas,1.857
+2022-05-01,Palo Seco,Steam,234.595
+2022-05-01,San Juan,Combined Cycle,91.189
+2022-05-01,San Juan,Steam,89.322
+2022-05-01,Vega Baja,Gas,0.0
+2022-05-01,Vieques,Diesel,0.012309
+2022-05-01,Yabucoa,Gas,2.11
+2022-06-01,Aguirre,Combined Cycle,64.429
+2022-06-01,Aguirre,Gas,0.0
+2022-06-01,Aguirre,Steam,205.575
+2022-06-01,Cambalache,Gas,12.279
+2022-06-01,Costa Sur,Gas,0.0
+2022-06-01,Costa Sur,Steam,346.64
+2022-06-01,Culebra,Diesel,0.0
+2022-06-01,Daguao,Gas,0.715
+2022-06-01,Jobos,Gas,1.66
+2022-06-01,Mayagüez,Gas,16.2145
+2022-06-01,Palo Seco,Gas,3.304
+2022-06-01,Palo Seco,Steam,219.072
+2022-06-01,San Juan,Combined Cycle,92.397
+2022-06-01,San Juan,Steam,93.914
+2022-06-01,Vega Baja,Gas,0.0
+2022-06-01,Vieques,Diesel,0.003
+2022-06-01,Yabucoa,Gas,0.72
+2022-07-01,Aguirre,Combined Cycle,71.784
+2022-07-01,Aguirre,Gas,0.169
+2022-07-01,Aguirre,Steam,208.41
+2022-07-01,Cambalache,Gas,11.718
+2022-07-01,Costa Sur,Gas,0.0
+2022-07-01,Costa Sur,Steam,341.77
+2022-07-01,Culebra,Diesel,0.0
+2022-07-01,Daguao,Gas,0.583
+2022-07-01,Jobos,Gas,0.974
+2022-07-01,Mayagüez,Gas,19.1134
+2022-07-01,Palo Seco,Gas,4.8446
+2022-07-01,Palo Seco,Steam,206.126
+2022-07-01,San Juan,Combined Cycle,201.159
+2022-07-01,San Juan,Steam,75.955
+2022-07-01,Vega Baja,Gas,0.0
+2022-07-01,Vieques,Diesel,0.0
+2022-07-01,Yabucoa,Gas,0.12
+2022-08-01,Aguirre,Combined Cycle,82.949
+2022-08-01,Aguirre,Gas,1.113
+2022-08-01,Aguirre,Steam,171.09
+2022-08-01,Cambalache,Gas,25.9
+2022-08-01,Costa Sur,Gas,0.482
+2022-08-01,Costa Sur,Steam,360.27
+2022-08-01,Culebra,Diesel,0.0
+2022-08-01,Daguao,Gas,2.822
+2022-08-01,Jobos,Gas,3.392
+2022-08-01,Mayagüez,Gas,21.394
+2022-08-01,Palo Seco,Gas,5.263
+2022-08-01,Palo Seco,Steam,204.693
+2022-08-01,San Juan,Combined Cycle,231.928
+2022-08-01,San Juan,Steam,79.573
+2022-08-01,Vega Baja,Gas,0.0
+2022-08-01,Vieques,Diesel,0.003
+2022-08-01,Yabucoa,Gas,1.35
+2022-09-01,Aguirre,Combined Cycle,56.667
+2022-09-01,Aguirre,Gas,0.0
+2022-09-01,Aguirre,Steam,111.11
+2022-09-01,Cambalache,Gas,45.677
+2022-09-01,Costa Sur,Gas,0.032
+2022-09-01,Costa Sur,Steam,280.58
+2022-09-01,Culebra,Diesel,0.77592
+2022-09-01,Daguao,Gas,5.702
+2022-09-01,Jobos,Gas,2.89
+2022-09-01,Mayagüez,Gas,38.2141
+2022-09-01,Palo Seco,Gas,28.372
+2022-09-01,Palo Seco,Steam,80.6112
+2022-09-01,San Juan,Combined Cycle,170.708
+2022-09-01,San Juan,Steam,81.712
+2022-09-01,Vega Baja,Gas,0.0
+2022-09-01,Vieques,Diesel,0.091
+2022-09-01,Yabucoa,Gas,0.0
+2022-10-01,Aguirre,Combined Cycle,108.032
+2022-10-01,Aguirre,Gas,0.033
+2022-10-01,Aguirre,Steam,110.1
+2022-10-01,Cambalache,Gas,38.248
+2022-10-01,Costa Sur,Gas,0.0
+2022-10-01,Costa Sur,Steam,214.1
+2022-10-01,Culebra,Diesel,0.0
+2022-10-01,Daguao,Gas,9.45
+2022-10-01,Jobos,Gas,7.155
+2022-10-01,Mayagüez,Gas,41.4716
+2022-10-01,Palo Seco,Gas,45.536
+2022-10-01,Palo Seco,Steam,110.605
+2022-10-01,San Juan,Combined Cycle,190.446
+2022-10-01,San Juan,Steam,109.613
+2022-10-01,Vega Baja,Gas,0.0
+2022-10-01,Vieques,Diesel,0.0
+2022-10-01,Yabucoa,Gas,0.0
+2022-11-01,Aguirre,Combined Cycle,52.925
+2022-11-01,Aguirre,Gas,0.0
+2022-11-01,Aguirre,Steam,63.885
+2022-11-01,Cambalache,Gas,16.001
+2022-11-01,Costa Sur,Gas,0.0
+2022-11-01,Costa Sur,Steam,353.07
+2022-11-01,Culebra,Diesel,0.005819
+2022-11-01,Daguao,Gas,5.564
+2022-11-01,Jobos,Gas,5.049
+2022-11-01,Mayagüez,Gas,36.4931
+2022-11-01,Palo Seco,Gas,14.337
+2022-11-01,Palo Seco,Steam,108.932
+2022-11-01,San Juan,Combined Cycle,175.186
+2022-11-01,San Juan,Steam,88.441
+2022-11-01,Vega Baja,Gas,0.0
+2022-11-01,Vieques,Diesel,0.034
+2022-11-01,Yabucoa,Gas,0.0
+2022-12-01,Aguirre,Combined Cycle,3.216
+2022-12-01,Aguirre,Gas,0.202
+2022-12-01,Aguirre,Steam,184.89
+2022-12-01,Cambalache,Gas,7.643
+2022-12-01,Costa Sur,Gas,0.0
+2022-12-01,Costa Sur,Steam,340.91
+2022-12-01,Culebra,Diesel,0.0
+2022-12-01,Daguao,Gas,0.828
+2022-12-01,Jobos,Gas,0.625
+2022-12-01,Mayagüez,Gas,12.5807
+2022-12-01,Palo Seco,Gas,3.2355
+2022-12-01,Palo Seco,Steam,191.923
+2022-12-01,San Juan,Combined Cycle,41.308
+2022-12-01,San Juan,Steam,66.08
+2022-12-01,Vega Baja,Gas,0.0
+2022-12-01,Vieques,Diesel,0.0
+2022-12-01,Yabucoa,Gas,0.0
+2023-01-01,Aguirre,Combined Cycle,0.0
+2023-01-01,Aguirre,Gas,0.0
+2023-01-01,Aguirre,Steam,62.48
+2023-01-01,Cambalache,Gas,5.476
+2023-01-01,Costa Sur,Gas,0.0
+2023-01-01,Costa Sur,Steam,317.9
+2023-01-01,Culebra,Diesel,0.0
+2023-01-01,Daguao,Gas,0.324
+2023-01-01,Jobos,Gas,0.463
+2023-01-01,Mayagüez,Gas,5.9195
+2023-01-01,Palo Seco,Gas,5.5555
+2023-01-01,Palo Seco,Steam,178.018
+2023-01-01,San Juan,Combined Cycle,135.973
+2023-01-01,San Juan,Steam,82.664
+2023-01-01,Vega Baja,Gas,0.0
+2023-01-01,Vieques,Diesel,0.034
+2023-01-01,Yabucoa,Gas,0.0
+2023-02-01,Aguirre,Combined Cycle,15.116
+2023-02-01,Aguirre,Gas,0.0
+2023-02-01,Aguirre,Steam,0.0
+2023-02-01,Cambalache,Gas,12.701
+2023-02-01,Costa Sur,Gas,0.0
+2023-02-01,Costa Sur,Steam,281.03
+2023-02-01,Culebra,Diesel,0.0
+2023-02-01,Daguao,Gas,0.753
+2023-02-01,Jobos,Gas,0.436
+2023-02-01,Mayagüez,Gas,15.4342
+2023-02-01,Palo Seco,Gas,11.977
+2023-02-01,Palo Seco,Steam,175.71
+2023-02-01,San Juan,Combined Cycle,220.808
+2023-02-01,San Juan,Steam,67.583
+2023-02-01,Vega Baja,Gas,0.0
+2023-02-01,Vieques,Diesel,0.0015
+2023-02-01,Yabucoa,Gas,0.0
+2023-03-01,Aguirre,Combined Cycle,19.405
+2023-03-01,Aguirre,Gas,0.0
+2023-03-01,Aguirre,Steam,143.195
+2023-03-01,Cambalache,Gas,15.477
+2023-03-01,Costa Sur,Gas,0.0
+2023-03-01,Costa Sur,Steam,341.27
+2023-03-01,Culebra,Diesel,0.0
+2023-03-01,Daguao,Gas,2.435
+2023-03-01,Jobos,Gas,2.523
+2023-03-01,Mayagüez,Gas,12.3974
+2023-03-01,Palo Seco,Gas,13.0243
+2023-03-01,Palo Seco,Steam,179.27
+2023-03-01,San Juan,Combined Cycle,269.581
+2023-03-01,San Juan,Steam,0.0
+2023-03-01,Vega Baja,Gas,0.0
+2023-03-01,Vieques,Diesel,0.0
+2023-03-01,Yabucoa,Gas,0.0
+2023-04-01,Aguirre,Combined Cycle,24.71
+2023-04-01,Aguirre,Gas,0.0
+2023-04-01,Aguirre,Steam,161.955
+2023-04-01,Cambalache,Gas,14.065
+2023-04-01,Costa Sur,Gas,0.0
+2023-04-01,Costa Sur,Steam,318.25
+2023-04-01,Culebra,Diesel,0.0
+2023-04-01,Daguao,Gas,1.27
+2023-04-01,Jobos,Gas,0.42
+2023-04-01,Mayagüez,Gas,19.542
+2023-04-01,Palo Seco,Gas,11.383
+2023-04-01,Palo Seco,Steam,163.649
+2023-04-01,San Juan,Combined Cycle,234.826
+2023-04-01,San Juan,Steam,0.0
+2023-04-01,Vega Baja,Gas,0.0
+2023-04-01,Vieques,Diesel,0.0055
+2023-04-01,Yabucoa,Gas,0.0
+2023-05-01,Aguirre,Combined Cycle,75.735
+2023-05-01,Aguirre,Gas,0.0
+2023-05-01,Aguirre,Steam,59.61
+2023-05-01,Cambalache,Gas,32.509
+2023-05-01,Costa Sur,Gas,0.0
+2023-05-01,Costa Sur,Steam,307.91
+2023-05-01,Culebra,Diesel,0.0
+2023-05-01,Daguao,Gas,4.478
+2023-05-01,Jobos,Gas,2.344
+2023-05-01,Mayagüez,Gas,41.2282
+2023-05-01,Palo Seco,Gas,27.661
+2023-05-01,Palo Seco,Steam,219.653
+2023-05-01,San Juan,Combined Cycle,275.805
+2023-05-01,San Juan,Steam,0.0
+2023-05-01,Vega Baja,Gas,0.0
+2023-05-01,Vieques,Diesel,0.0715
+2023-05-01,Yabucoa,Gas,0.0
+2023-06-01,Aguirre,Combined Cycle,62.75
+2023-06-01,Aguirre,Gas,0.0
+2023-06-01,Aguirre,Steam,170.595
+2023-06-01,Cambalache,Gas,31.666
+2023-06-01,Costa Sur,Gas,0.0
+2023-06-01,Costa Sur,Steam,306.23
+2023-06-01,Culebra,Diesel,0.0
+2023-06-01,Daguao,Gas,4.506
+2023-06-01,Jobos,Gas,2.478
+2023-06-01,Mayagüez,Gas,40.0883
+2023-06-01,Palo Seco,Gas,6.846
+2023-06-01,Palo Seco,Steam,147.229
+2023-06-01,San Juan,Combined Cycle,272.69
+2023-06-01,San Juan,Steam,29.631
+2023-06-01,Vega Baja,Gas,0.0
+2023-06-01,Vieques,Diesel,0.0033
+2023-06-01,Yabucoa,Gas,0.213
+2023-07-01,Aguirre,Combined Cycle,80.928
+2023-07-01,Aguirre,Gas,0.11
+2023-07-01,Aguirre,Steam,172.27
+2023-07-01,Cambalache,Gas,61.045
+2023-07-01,Costa Sur,Gas,0.0
+2023-07-01,Costa Sur,Steam,155.14
+2023-07-01,Culebra,Diesel,0.0
+2023-07-01,Daguao,Gas,7.26
+2023-07-01,Jobos,Gas,3.602
+2023-07-01,Mayagüez,Gas,64.3674
+2023-07-01,Palo Seco,Gas,8.478
+2023-07-01,Palo Seco,Steam,193.858
+2023-07-01,San Juan,Combined Cycle,286.869
+2023-07-01,San Juan,Steam,62.845
+2023-07-01,Vega Baja,Gas,0.0
+2023-07-01,Vieques,Diesel,0.0825999999999999
+2023-07-01,Yabucoa,Gas,3.694
+2023-08-01,Aguirre,Combined Cycle,60.409
+2023-08-01,Aguirre,Gas,0.007
+2023-08-01,Aguirre,Steam,192.1
+2023-08-01,Cambalache,Gas,51.712
+2023-08-01,Costa Sur,Gas,0.0
+2023-08-01,Costa Sur,Steam,234.32
+2023-08-01,Culebra,Diesel,0.0076
+2023-08-01,Daguao,Gas,4.872
+2023-08-01,Jobos,Gas,2.274
+2023-08-01,Mayagüez,Gas,47.6791
+2023-08-01,Palo Seco,Gas,11.392
+2023-08-01,Palo Seco,Steam,97.489
+2023-08-01,San Juan,Combined Cycle,280.508
+2023-08-01,San Juan,Steam,51.924
+2023-08-01,Vega Baja,Gas,0.0
+2023-08-01,Vieques,Diesel,0.056
+2023-08-01,Yabucoa,Gas,2.015
+2023-09-01,Aguirre,Combined Cycle,41.727
+2023-09-01,Aguirre,Gas,0.0
+2023-09-01,Aguirre,Steam,179.385
+2023-09-01,Cambalache,Gas,60.403
+2023-09-01,Costa Sur,Gas,0.0
+2023-09-01,Costa Sur,Steam,198.08
+2023-09-01,Culebra,Diesel,0.0
+2023-09-01,Daguao,Gas,8.338
+2023-09-01,Jobos,Gas,4.058
+2023-09-01,Mayagüez,Gas,31.9134
+2023-09-01,Palo Seco,Gas,11.119
+2023-09-01,Palo Seco,Steam,101.995
+2023-09-01,San Juan,Combined Cycle,276.511
+2023-09-01,San Juan,Steam,51.561
+2023-09-01,Vega Baja,Gas,0.0
+2023-09-01,Vieques,Diesel,0.104
+2023-09-01,Yabucoa,Gas,3.3
+2023-10-01,Aguirre,Combined Cycle,53.625
+2023-10-01,Aguirre,Gas,0.0
+2023-10-01,Aguirre,Steam,214.85
+2023-10-01,Cambalache,Gas,24.114
+2023-10-01,Costa Sur,Gas,0.0
+2023-10-01,Costa Sur,Steam,228.14
+2023-10-01,Culebra,Diesel,0.045
+2023-10-01,Daguao,Gas,5.523
+2023-10-01,Jobos,Gas,3.592
+2023-10-01,Mayagüez,Gas,23.8626
+2023-10-01,Palo Seco,Gas,18.706000000000003
+2023-10-01,Palo Seco,Steam,109.626
+2023-10-01,San Juan,Combined Cycle,256.494
+2023-10-01,San Juan,Steam,57.817
+2023-10-01,Vega Baja,Gas,0.0
+2023-10-01,Vieques,Diesel,0.12
+2023-10-01,Yabucoa,Gas,1.899
+2023-11-01,Aguirre,Combined Cycle,52.895
+2023-11-01,Aguirre,Gas,0.0
+2023-11-01,Aguirre,Steam,137.655
+2023-11-01,Cambalache,Gas,21.126
+2023-11-01,Costa Sur,Gas,0.0
+2023-11-01,Costa Sur,Steam,212.89
+2023-11-01,Culebra,Diesel,0.084
+2023-11-01,Daguao,Gas,8.168
+2023-11-01,Jobos,Gas,4.513
+2023-11-01,Mayagüez,Gas,16.092
+2023-11-01,Palo Seco,Gas,6.644
+2023-11-01,Palo Seco,Steam,77.098
+2023-11-01,San Juan,Combined Cycle,230.156
+2023-11-01,San Juan,Steam,71.453
+2023-11-01,Vega Baja,Gas,0.0
+2023-11-01,Vieques,Diesel,0.0285
+2023-11-01,Yabucoa,Gas,3.07
+2023-12-01,Aguirre,Combined Cycle,33.288
+2023-12-01,Aguirre,Gas,0.0
+2023-12-01,Aguirre,Steam,112.44
+2023-12-01,Cambalache,Gas,13.06
+2023-12-01,Costa Sur,Gas,0.0
+2023-12-01,Costa Sur,Steam,209.22
+2023-12-01,Culebra,Diesel,0.0
+2023-12-01,Daguao,Gas,2.782
+2023-12-01,Jobos,Gas,1.469
+2023-12-01,Mayagüez,Gas,36.3508
+2023-12-01,Palo Seco,Gas,6.443
+2023-12-01,Palo Seco,Steam,0.0
+2023-12-01,San Juan,Combined Cycle,202.127
+2023-12-01,San Juan,Steam,94.094
+2023-12-01,Vega Baja,Gas,0.0
+2023-12-01,Vieques,Diesel,0.001
+2023-12-01,Yabucoa,Gas,0.912
+2024-01-01,Aguirre,Combined Cycle,36.172
+2024-01-01,Aguirre,Gas,0.0
+2024-01-01,Aguirre,Steam,25.84
+2024-01-01,Cambalache,Gas,22.944
+2024-01-01,Costa Sur,Gas,0.0
+2024-01-01,Costa Sur,Steam,25.84
+2024-01-01,Culebra,Diesel,0.0
+2024-01-01,Daguao,Gas,4.93
+2024-01-01,Jobos,Gas,2.074
+2024-01-01,Mayagüez,Gas,57.5632
+2024-01-01,Palo Seco,Gas,6.298
+2024-01-01,Palo Seco,Steam,0.0
+2024-01-01,San Juan,Combined Cycle,253.841
+2024-01-01,San Juan,Steam,99.612
+2024-01-01,Vega Baja,Gas,0.0
+2024-01-01,Vieques,Diesel,0.004
+2024-01-01,Yabucoa,Gas,1.553
+2024-02-01,Aguirre,Combined Cycle,28.132
+2024-02-01,Aguirre,Gas,0.0
+2024-02-01,Aguirre,Steam,196.5
+2024-02-01,Cambalache,Gas,23.999
+2024-02-01,Costa Sur,Gas,0.0
+2024-02-01,Costa Sur,Steam,2.32
+2024-02-01,Culebra,Diesel,0.0
+2024-02-01,Daguao,Gas,3.402
+2024-02-01,Jobos,Gas,1.323
+2024-02-01,Mayagüez,Gas,49.8893
+2024-02-01,Palo Seco,Gas,8.965
+2024-02-01,Palo Seco,Steam,0.0
+2024-02-01,San Juan,Combined Cycle,200.554
+2024-02-01,San Juan,Steam,62.96
+2024-02-01,Vega Baja,Gas,0.0
+2024-02-01,Vieques,Diesel,0.004
+2024-02-01,Yabucoa,Gas,1.085
+2024-03-01,Aguirre,Combined Cycle,25.708
+2024-03-01,Aguirre,Gas,0.0
+2024-03-01,Aguirre,Steam,175.275
+2024-03-01,Cambalache,Gas,20.82
+2024-03-01,Costa Sur,Gas,0.0
+2024-03-01,Costa Sur,Steam,72.4
+2024-03-01,Culebra,Diesel,0.0
+2024-03-01,Daguao,Gas,3.47
+2024-03-01,Jobos,Gas,1.162
+2024-03-01,Mayagüez,Gas,42.9459
+2024-03-01,Palo Seco,Gas,11.545
+2024-03-01,Palo Seco,Steam,0.0
+2024-03-01,San Juan,Combined Cycle,244.201
+2024-03-01,San Juan,Steam,30.987
+2024-03-01,Vega Baja,Gas,0.0
+2024-03-01,Vieques,Diesel,0.0
+2024-03-01,Yabucoa,Gas,0.957
+2024-04-01,Aguirre,Combined Cycle,56.469
+2024-04-01,Aguirre,Gas,0.0
+2024-04-01,Aguirre,Steam,155.425
+2024-04-01,Cambalache,Gas,42.32
+2024-04-01,Costa Sur,Gas,0.0
+2024-04-01,Costa Sur,Steam,190.91
+2024-04-01,Culebra,Diesel,0.0
+2024-04-01,Daguao,Gas,5.753
+2024-04-01,Jobos,Gas,2.413
+2024-04-01,Mayagüez,Gas,57.7883
+2024-04-01,Palo Seco,Gas,8.579
+2024-04-01,Palo Seco,Steam,0.0
+2024-04-01,San Juan,Combined Cycle,114.817
+2024-04-01,San Juan,Steam,49.53
+2024-04-01,Vega Baja,Gas,0.0
+2024-04-01,Vieques,Diesel,0.0
+2024-04-01,Yabucoa,Gas,1.845
+2024-05-01,Aguirre,Combined Cycle,74.388
+2024-05-01,Aguirre,Gas,0.0
+2024-05-01,Aguirre,Steam,313.065
+2024-05-01,Cambalache,Gas,53.346
+2024-05-01,Costa Sur,Gas,0.0
+2024-05-01,Costa Sur,Steam,262.39
+2024-05-01,Culebra,Diesel,0.0
+2024-05-01,Daguao,Gas,8.916
+2024-05-01,Jobos,Gas,3.75
+2024-05-01,Mayagüez,Gas,67.2337
+2024-05-01,Palo Seco,Gas,14.959
+2024-05-01,Palo Seco,Steam,0.0
+2024-05-01,San Juan,Combined Cycle,137.854
+2024-05-01,San Juan,Steam,50.091
+2024-05-01,Vega Baja,Gas,0.0
+2024-05-01,Vieques,Diesel,0.0
+2024-05-01,Yabucoa,Gas,3.336
+2024-06-01,Aguirre,Combined Cycle,52.214
+2024-06-01,Aguirre,Gas,0.0
+2024-06-01,Aguirre,Steam,336.42
+2024-06-01,Cambalache,Gas,26.618
+2024-06-01,Costa Sur,Gas,0.0
+2024-06-01,Costa Sur,Steam,341.33
+2024-06-01,Culebra,Diesel,0.0
+2024-06-01,Daguao,Gas,1.644
+2024-06-01,Jobos,Gas,1.692
+2024-06-01,Mayagüez,Gas,46.3662
+2024-06-01,Palo Seco,Gas,8.139
+2024-06-01,Palo Seco,Steam,0.0
+2024-06-01,San Juan,Combined Cycle,170.311
+2024-06-01,San Juan,Steam,50.407
+2024-06-01,Vega Baja,Gas,0.0
+2024-06-01,Vieques,Diesel,0.0
+2024-06-01,Yabucoa,Gas,1.081
+2024-07-01,Aguirre,Combined Cycle,33.926
+2024-07-01,Aguirre,Gas,0.0
+2024-07-01,Aguirre,Steam,260.96
+2024-07-01,Cambalache,Gas,19.62
+2024-07-01,Costa Sur,Gas,0.033
+2024-07-01,Costa Sur,Steam,355.28
+2024-07-01,Culebra,Diesel,0.0
+2024-07-01,Daguao,Gas,1.014
+2024-07-01,Jobos,Gas,0.756
+2024-07-01,Mayagüez,Gas,35.1318
+2024-07-01,Palo Seco,Gas,4.874
+2024-07-01,Palo Seco,Steam,20.306
+2024-07-01,San Juan,Combined Cycle,192.997
+2024-07-01,San Juan,Steam,59.123
+2024-07-01,Vega Baja,Gas,0.0
+2024-07-01,Vieques,Diesel,0.0
+2024-07-01,Yabucoa,Gas,0.601
+2024-08-01,Aguirre,Combined Cycle,84.013
+2024-08-01,Aguirre,Gas,0.0
+2024-08-01,Aguirre,Steam,175.155
+2024-08-01,Cambalache,Gas,49.473
+2024-08-01,Costa Sur,Gas,0.037
+2024-08-01,Costa Sur,Steam,323.2
+2024-08-01,Culebra,Diesel,0.0
+2024-08-01,Daguao,Gas,3.423
+2024-08-01,Jobos,Gas,3.078
+2024-08-01,Mayagüez,Gas,50.2952
+2024-08-01,Palo Seco,Gas,10.97
+2024-08-01,Palo Seco,Steam,103.15
+2024-08-01,San Juan,Combined Cycle,116.725
+2024-08-01,San Juan,Steam,104.819
+2024-08-01,Vega Baja,Gas,0.0
+2024-08-01,Vieques,Diesel,0.0
+2024-08-01,Yabucoa,Gas,2.615
+2024-09-01,Aguirre,Combined Cycle,85.835
+2024-09-01,Aguirre,Gas,0.0
+2024-09-01,Aguirre,Steam,91.705
+2024-09-01,Cambalache,Gas,51.84
+2024-09-01,Costa Sur,Gas,0.1822
+2024-09-01,Costa Sur,Steam,386.97
+2024-09-01,Culebra,Diesel,0.0
+2024-09-01,Daguao,Gas,3.19
+2024-09-01,Jobos,Gas,3.127
+2024-09-01,Mayagüez,Gas,48.2593
+2024-09-01,Palo Seco,Gas,12.607
+2024-09-01,Palo Seco,Steam,107.723
+2024-09-01,San Juan,Combined Cycle,131.251
+2024-09-01,San Juan,Steam,103.577
+2024-09-01,Vega Baja,Gas,0.0
+2024-09-01,Vieques,Diesel,0.0
+2024-09-01,Yabucoa,Gas,2.291
+2024-10-01,Aguirre,Combined Cycle,109.93
+2024-10-01,Aguirre,Gas,0.0
+2024-10-01,Aguirre,Steam,112.27
+2024-10-01,Cambalache,Gas,49.03
+2024-10-01,Costa Sur,Gas,0.85
+2024-10-01,Costa Sur,Steam,365.32
+2024-10-01,Culebra,Diesel,0.0
+2024-10-01,Daguao,Gas,2.74
+2024-10-01,Jobos,Gas,2.63
+2024-10-01,Mayagüez,Gas,48.34
+2024-10-01,Palo Seco,Gas,13.1
+2024-10-01,Palo Seco,Steam,108.31
+2024-10-01,San Juan,Combined Cycle,116.04
+2024-10-01,San Juan,Steam,53.63
+2024-10-01,Vega Baja,Gas,0.0
+2024-10-01,Vieques,Diesel,0.0
+2024-10-01,Yabucoa,Gas,1.32
+2024-11-01,Aguirre,Combined Cycle,41.55
+2024-11-01,Aguirre,Gas,0.0
+2024-11-01,Aguirre,Steam,137.99
+2024-11-01,Cambalache,Gas,13.66
+2024-11-01,Costa Sur,Gas,0.12
+2024-11-01,Costa Sur,Steam,350.44
+2024-11-01,Culebra,Diesel,0.0
+2024-11-01,Daguao,Gas,0.67
+2024-11-01,Jobos,Gas,0.39
+2024-11-01,Mayagüez,Gas,32.25
+2024-11-01,Palo Seco,Gas,3.67
+2024-11-01,Palo Seco,Steam,87.8
+2024-11-01,San Juan,Combined Cycle,102.89
+2024-11-01,San Juan,Steam,48.47
+2024-11-01,Vega Baja,Gas,0.0
+2024-11-01,Vieques,Diesel,0.0
+2024-11-01,Yabucoa,Gas,0.26
+2024-12-01,Aguirre,Combined Cycle,61.774
+2024-12-01,Aguirre,Gas,0.0
+2024-12-01,Aguirre,Steam,0.0
+2024-12-01,Cambalache,Gas,31.68
+2024-12-01,Costa Sur,Gas,0.06
+2024-12-01,Costa Sur,Steam,309.91
+2024-12-01,Culebra,Diesel,0.0
+2024-12-01,Daguao,Gas,1.25
+2024-12-01,Jobos,Gas,0.81
+2024-12-01,Mayagüez,Gas,42.28
+2024-12-01,Palo Seco,Gas,5.72
+2024-12-01,Palo Seco,Steam,88.17
+2024-12-01,San Juan,Combined Cycle,130.61
+2024-12-01,San Juan,Steam,0.0
+2024-12-01,Vega Baja,Gas,0.0
+2024-12-01,Vieques,Diesel,0.0
+2024-12-01,Yabucoa,Gas,0.49
+2025-01-01,Aguirre,Combined Cycle,27.7
+2025-01-01,Aguirre,Gas,0.0
+2025-01-01,Aguirre,Steam,67.29
+2025-01-01,Cambalache,Gas,36.299
+2025-01-01,Costa Sur,Gas,0.393
+2025-01-01,Costa Sur,Steam,333.7
+2025-01-01,Culebra,Diesel,0.0
+2025-01-01,Daguao,Gas,3.267
+2025-01-01,Jobos,Gas,1.813
+2025-01-01,Mayagüez,Gas,42.005
+2025-01-01,Palo Seco,Gas,6.876
+2025-01-01,Palo Seco,Steam,106.87
+2025-01-01,San Juan,Combined Cycle,113.398
+2025-01-01,San Juan,Steam,16.27
+2025-01-01,Vega Baja,Gas,0.0
+2025-01-01,Vieques,Diesel,0.0
+2025-01-01,Yabucoa,Gas,1.498
+2025-02-01,Aguirre,Combined Cycle,19.875
+2025-02-01,Aguirre,Gas,0.0
+2025-02-01,Aguirre,Steam,70.02
+2025-02-01,Cambalache,Gas,29.877
+2025-02-01,Costa Sur,Gas,7.8
+2025-02-01,Costa Sur,Steam,299.94
+2025-02-01,Culebra,Diesel,0.0
+2025-02-01,Daguao,Gas,3.211
+2025-02-01,Jobos,Gas,1.307
+2025-02-01,Mayagüez,Gas,18.529
+2025-02-01,Palo Seco,Gas,3.869
+2025-02-01,Palo Seco,Steam,102.7
+2025-02-01,San Juan,Combined Cycle,101.853
+2025-02-01,San Juan,Steam,48.6
+2025-02-01,Vega Baja,Gas,0.0
+2025-02-01,Vieques,Diesel,0.0
+2025-02-01,Yabucoa,Gas,1.003
+2025-03-01,Aguirre,Combined Cycle,29.16
+2025-03-01,Aguirre,Gas,0.0
+2025-03-01,Aguirre,Steam,0.0
+2025-03-01,Cambalache,Gas,46.566
+2025-03-01,Costa Sur,Gas,0.24
+2025-03-01,Costa Sur,Steam,201.95
+2025-03-01,Culebra,Diesel,0.0
+2025-03-01,Daguao,Gas,6.437
+2025-03-01,Jobos,Gas,3.621
+2025-03-01,Mayagüez,Gas,21.629
+2025-03-01,Palo Seco,Gas,9.523
+2025-03-01,Palo Seco,Steam,97.513
+2025-03-01,San Juan,Combined Cycle,127.658
+2025-03-01,San Juan,Steam,53.948
+2025-03-01,Vega Baja,Gas,0.0
+2025-03-01,Vieques,Diesel,0.0
+2025-03-01,Yabucoa,Gas,2.496
+2025-04-01,Aguirre,Combined Cycle,48.774
+2025-04-01,Aguirre,Gas,0.0
+2025-04-01,Aguirre,Steam,0.0
+2025-04-01,Cambalache,Gas,53.553
+2025-04-01,Costa Sur,Gas,0.0
+2025-04-01,Costa Sur,Steam,190.9
+2025-04-01,Culebra,Diesel,0.048
+2025-04-01,Daguao,Gas,7.754
+2025-04-01,Jobos,Gas,5.274
+2025-04-01,Mayagüez,Gas,21.5727
+2025-04-01,Palo Seco,Gas,10.951
+2025-04-01,Palo Seco,Steam,85.786
+2025-04-01,San Juan,Combined Cycle,126.228
+2025-04-01,San Juan,Steam,48.787
+2025-04-01,Vega Baja,Gas,0.0
+2025-04-01,Vieques,Diesel,0.0205
+2025-04-01,Yabucoa,Gas,3.222
+2025-05-01,Aguirre,Combined Cycle,47.17
+2025-05-01,Aguirre,Gas,0.0
+2025-05-01,Aguirre,Steam,0.0
+2025-05-01,Cambalache,Gas,21.177
+2025-05-01,Costa Sur,Gas,0.0
+2025-05-01,Costa Sur,Steam,372.39
+2025-05-01,Culebra,Diesel,0.0
+2025-05-01,Daguao,Gas,3.172
+2025-05-01,Jobos,Gas,2.014
+2025-05-01,Mayagüez,Gas,5.5961
+2025-05-01,Palo Seco,Gas,3.219
+2025-05-01,Palo Seco,Steam,108.042
+2025-05-01,San Juan,Combined Cycle,150.393
+2025-05-01,San Juan,Steam,50.69
+2025-05-01,Vega Baja,Gas,0.0
+2025-05-01,Vieques,Diesel,0.0
+2025-05-01,Yabucoa,Gas,1.252
+2025-06-01,Aguirre,Combined Cycle,75.839
+2025-06-01,Aguirre,Gas,0.0
+2025-06-01,Aguirre,Steam,43.425
+2025-06-01,Cambalache,Gas,20.729
+2025-06-01,Costa Sur,Gas,0.0
+2025-06-01,Costa Sur,Steam,368.44
+2025-06-01,Culebra,Diesel,0.0
+2025-06-01,Daguao,Gas,5.328
+2025-06-01,Jobos,Gas,3.106
+2025-06-01,Mayagüez,Gas,7.5985
+2025-06-01,Palo Seco,Gas,3.559
+2025-06-01,Palo Seco,Steam,72.811
+2025-06-01,San Juan,Combined Cycle,221.196
+2025-06-01,San Juan,Steam,54.105
+2025-06-01,Vega Baja,Gas,0.0
+2025-06-01,Vieques,Diesel,0.0
+2025-06-01,Yabucoa,Gas,1.867
+2025-07-01,Aguirre,Combined Cycle,73.09
+2025-07-01,Aguirre,Gas,0.0
+2025-07-01,Aguirre,Steam,147.64
+2025-07-01,Cambalache,Gas,21.642
+2025-07-01,Costa Sur,Gas,0.0
+2025-07-01,Costa Sur,Steam,354.16
+2025-07-01,Culebra,Diesel,0.0
+2025-07-01,Daguao,Gas,3.28
+2025-07-01,Jobos,Gas,3.227
+2025-07-01,Mayagüez,Gas,5.301
+2025-07-01,Palo Seco,Gas,6.139
+2025-07-01,Palo Seco,Steam,87.348
+2025-07-01,San Juan,Combined Cycle,200.816
+2025-07-01,San Juan,Steam,46.973
+2025-07-01,Vega Baja,Gas,0.0
+2025-07-01,Vieques,Diesel,0.0
+2025-07-01,Yabucoa,Gas,1.773
+2025-08-01,Aguirre,Combined Cycle,59.935
+2025-08-01,Aguirre,Gas,0.0
+2025-08-01,Aguirre,Steam,144.74
+2025-08-01,Cambalache,Gas,23.705
+2025-08-01,Costa Sur,Gas,0.0
+2025-08-01,Costa Sur,Steam,413.15
+2025-08-01,Culebra,Diesel,0.0
+2025-08-01,Daguao,Gas,5.218
+2025-08-01,Jobos,Gas,3.261
+2025-08-01,Mayagüez,Gas,5.207
+2025-08-01,Palo Seco,Gas,3.882
+2025-08-01,Palo Seco,Steam,88.69
+2025-08-01,San Juan,Combined Cycle,165.37
+2025-08-01,San Juan,Steam,55.18
+2025-08-01,Vega Baja,Gas,0.0
+2025-08-01,Vieques,Diesel,0.0
+2025-08-01,Yabucoa,Gas,2.477
+2025-09-01,Aguirre,Combined Cycle,37.56
+2025-09-01,Aguirre,Gas,0.0
+2025-09-01,Aguirre,Steam,180.84
+2025-09-01,Cambalache,Gas,12.916
+2025-09-01,Costa Sur,Gas,0.0
+2025-09-01,Costa Sur,Steam,392.35
+2025-09-01,Culebra,Diesel,0.0
+2025-09-01,Daguao,Gas,3.098
+2025-09-01,Jobos,Gas,1.441
+2025-09-01,Mayagüez,Gas,1.8097
+2025-09-01,Palo Seco,Gas,1.972
+2025-09-01,Palo Seco,Steam,80.721
+2025-09-01,San Juan,Combined Cycle,192.618
+2025-09-01,San Juan,Steam,42.58
+2025-09-01,Vega Baja,Gas,0.0
+2025-09-01,Vieques,Diesel,0.0
+2025-09-01,Yabucoa,Gas,1.019
+2025-10-01,Aguirre,Combined Cycle,65.814
+2025-10-01,Aguirre,Gas,0.0
+2025-10-01,Aguirre,Steam,156.06
+2025-10-01,Cambalache,Gas,27.427
+2025-10-01,Costa Sur,Gas,0.0
+2025-10-01,Costa Sur,Steam,413.38
+2025-10-01,Culebra,Diesel,0.0
+2025-10-01,Daguao,Gas,7.13
+2025-10-01,Jobos,Gas,4.478
+2025-10-01,Mayagüez,Gas,6.0711
+2025-10-01,Palo Seco,Gas,5.175
+2025-10-01,Palo Seco,Steam,156.103
+2025-10-01,San Juan,Combined Cycle,207.31
+2025-10-01,San Juan,Steam,55.447
+2025-10-01,Vega Baja,Gas,0.0
+2025-10-01,Vieques,Diesel,0.0
+2025-10-01,Yabucoa,Gas,3.405
+2025-11-01,Aguirre,Combined Cycle,59.939
+2025-11-01,Aguirre,Gas,0.0
+2025-11-01,Aguirre,Steam,163.525
+2025-11-01,Cambalache,Gas,11.87
+2025-11-01,Costa Sur,Gas,0.0
+2025-11-01,Costa Sur,Steam,368.83
+2025-11-01,Culebra,Diesel,0.192
+2025-11-01,Daguao,Gas,4.507
+2025-11-01,Jobos,Gas,3.688
+2025-11-01,Mayagüez,Gas,11.2324
+2025-11-01,Palo Seco,Gas,3.882
+2025-11-01,Palo Seco,Steam,107.745
+2025-11-01,San Juan,Combined Cycle,168.586
+2025-11-01,San Juan,Steam,51.136
+2025-11-01,Vega Baja,Gas,0.0
+2025-11-01,Vieques,Diesel,0.0
+2025-11-01,Yabucoa,Gas,2.791
+2025-12-01,Aguirre,Combined Cycle,37.857
+2025-12-01,Aguirre,Gas,0.0
+2025-12-01,Aguirre,Steam,98.055
+2025-12-01,Cambalache,Gas,4.756
+2025-12-01,Costa Sur,Gas,0.0
+2025-12-01,Costa Sur,Steam,344.77
+2025-12-01,Culebra,Diesel,0.0
+2025-12-01,Daguao,Gas,2.893
+2025-12-01,Jobos,Gas,0.36
+2025-12-01,Mayagüez,Gas,11.6061
+2025-12-01,Palo Seco,Gas,2.476
+2025-12-01,Palo Seco,Steam,160.79
+2025-12-01,San Juan,Combined Cycle,77.447
+2025-12-01,San Juan,Steam,46.31
+2025-12-01,Vega Baja,Gas,0.0
+2025-12-01,Vieques,Diesel,0.0
+2025-12-01,Yabucoa,Gas,1.533
+2026-01-01,Aguirre,Combined Cycle,37.01
+2026-01-01,Aguirre,Gas,0.0
+2026-01-01,Aguirre,Steam,156.31
+2026-01-01,Cambalache,Gas,1.5
+2026-01-01,Costa Sur,Gas,0.0
+2026-01-01,Costa Sur,Steam,206.61
+2026-01-01,Culebra,Diesel,0.0
+2026-01-01,Daguao,Gas,0.0
+2026-01-01,Jobos,Gas,0.0
+2026-01-01,Mayagüez,Gas,8.98
+2026-01-01,Palo Seco,Gas,1.76
+2026-01-01,Palo Seco,Steam,125.54
+2026-01-01,San Juan,Combined Cycle,116.82
+2026-01-01,San Juan,Steam,16.64
+2026-01-01,Vega Baja,Gas,0.0
+2026-01-01,Vieques,Diesel,0.0
+2026-01-01,Yabucoa,Gas,0.87
+2026-02-01,Aguirre,Combined Cycle,32.76
+2026-02-01,Aguirre,Gas,0.0
+2026-02-01,Aguirre,Steam,114.15
+2026-02-01,Cambalache,Gas,2.69
+2026-02-01,Costa Sur,Gas,0.0
+2026-02-01,Costa Sur,Steam,346.42
+2026-02-01,Culebra,Diesel,0.0
+2026-02-01,Daguao,Gas,0.0
+2026-02-01,Jobos,Gas,0.0
+2026-02-01,Mayagüez,Gas,7.58
+2026-02-01,Palo Seco,Gas,0.83
+2026-02-01,Palo Seco,Steam,65.42
+2026-02-01,San Juan,Combined Cycle,109.06
+2026-02-01,San Juan,Steam,30.58
+2026-02-01,Vega Baja,Gas,0.0
+2026-02-01,Vieques,Diesel,0.0
+2026-02-01,Yabucoa,Gas,0.0
+2026-03-01,Aguirre,Combined Cycle,29.18
+2026-03-01,Aguirre,Gas,0.0
+2026-03-01,Aguirre,Steam,134.5
+2026-03-01,Cambalache,Gas,8.62
+2026-03-01,Costa Sur,Gas,0.0
+2026-03-01,Costa Sur,Steam,388.54
+2026-03-01,Culebra,Diesel,0.0
+2026-03-01,Daguao,Gas,0.26
+2026-03-01,Jobos,Gas,0.6
+2026-03-01,Mayagüez,Gas,10.72
+2026-03-01,Palo Seco,Gas,1.08
+2026-03-01,Palo Seco,Steam,16.94
+2026-03-01,San Juan,Combined Cycle,108.03
+2026-03-01,San Juan,Steam,22.66
+2026-03-01,Vega Baja,Gas,0.0
+2026-03-01,Vieques,Diesel,0.0
+2026-03-01,Yabucoa,Gas,0.0
+2026-04-01,Aguirre,Combined Cycle,39.32
+2026-04-01,Aguirre,Gas,0.0
+2026-04-01,Aguirre,Steam,121.23
+2026-04-01,Cambalache,Gas,16.8
+2026-04-01,Costa Sur,Gas,0.0
+2026-04-01,Costa Sur,Steam,265.41
+2026-04-01,Culebra,Diesel,0.0
+2026-04-01,Daguao,Gas,1.38
+2026-04-01,Jobos,Gas,1.31
+2026-04-01,Mayagüez,Gas,9.79
+2026-04-01,Palo Seco,Gas,2.13
+2026-04-01,Palo Seco,Steam,69.46
+2026-04-01,San Juan,Combined Cycle,126.17
+2026-04-01,San Juan,Steam,46.32
+2026-04-01,Vega Baja,Gas,0.0
+2026-04-01,Vieques,Diesel,0.0
+2026-04-01,Yabucoa,Gas,0.0
+2026-05-01,Aguirre,Combined Cycle,40.75
+2026-05-01,Aguirre,Gas,0.0
+2026-05-01,Aguirre,Steam,154.52
+2026-05-01,Cambalache,Gas,14.22
+2026-05-01,Costa Sur,Gas,0.0
+2026-05-01,Costa Sur,Steam,357.81
+2026-05-01,Culebra,Diesel,0.0
+2026-05-01,Daguao,Gas,3.26
+2026-05-01,Jobos,Gas,1.52
+2026-05-01,Mayagüez,Gas,8.19
+2026-05-01,Palo Seco,Gas,2.77
+2026-05-01,Palo Seco,Steam,96.79
+2026-05-01,San Juan,Combined Cycle,130.26
+2026-05-01,San Juan,Steam,38.72
+2026-05-01,Vega Baja,Gas,0.0
+2026-05-01,Vieques,Diesel,0.0
+2026-05-01,Yabucoa,Gas,0.0
+2026-06-01,Aguirre,Combined Cycle,45.59
+2026-06-01,Aguirre,Gas,0.0
+2026-06-01,Aguirre,Steam,151.78
+2026-06-01,Cambalache,Gas,14.51
+2026-06-01,Costa Sur,Gas,0.0
+2026-06-01,Costa Sur,Steam,404.67
+2026-06-01,Culebra,Diesel,0.0
+2026-06-01,Daguao,Gas,4.29
+2026-06-01,Jobos,Gas,2.27
+2026-06-01,Mayagüez,Gas,14.23
+2026-06-01,Palo Seco,Gas,3.98
+2026-06-01,Palo Seco,Steam,187.9
+2026-06-01,San Juan,Combined Cycle,121.6
+2026-06-01,San Juan,Steam,14.3
+2026-06-01,Vega Baja,Gas,0.0
+2026-06-01,Vieques,Diesel,0.0
+2026-06-01,Yabucoa,Gas,0.0
+2026-07-01,Aguirre,Combined Cycle,54.804
+2026-07-01,Aguirre,Gas,0.0
+2026-07-01,Aguirre,Steam,147.81
+2026-07-01,Cambalache,Gas,43.895
+2026-07-01,Costa Sur,Gas,0.0
+2026-07-01,Costa Sur,Steam,284.84
+2026-07-01,Culebra,Diesel,0.0
+2026-07-01,Daguao,Gas,6.934
+2026-07-01,Jobos,Gas,4.081
+2026-07-01,Mayagüez,Gas,28.8624
+2026-07-01,Palo Seco,Gas,6.689
+2026-07-01,Palo Seco,Steam,190.482
+2026-07-01,San Juan,Combined Cycle,231.759
+2026-07-01,San Juan,Steam,20.195
+2026-07-01,Vega Baja,Gas,0.0
+2026-07-01,Vieques,Diesel,0.0
+2026-07-01,Yabucoa,Gas,0.0
+2026-08-01,Aguirre,Combined Cycle,56.452
+2026-08-01,Aguirre,Gas,0.0
+2026-08-01,Aguirre,Steam,173.96
+2026-08-01,Cambalache,Gas,43.055
+2026-08-01,Costa Sur,Gas,0.0
+2026-08-01,Costa Sur,Steam,355.86
+2026-08-01,Culebra,Diesel,0.018
+2026-08-01,Daguao,Gas,7.049
+2026-08-01,Jobos,Gas,4.212
+2026-08-01,Mayagüez,Gas,27.301
+2026-08-01,Palo Seco,Gas,6.387
+2026-08-01,Palo Seco,Steam,175.918
+2026-08-01,San Juan,Combined Cycle,224.828
+2026-08-01,San Juan,Steam,22.201
+2026-08-01,Vega Baja,Gas,0.0
+2026-08-01,Vieques,Diesel,0.0
+2026-08-01,Yabucoa,Gas,0.0
+2026-09-01,Aguirre,Combined Cycle,64.378
+2026-09-01,Aguirre,Gas,0.0
+2026-09-01,Aguirre,Steam,135.975
+2026-09-01,Cambalache,Gas,49.393
+2026-09-01,Costa Sur,Gas,0.0
+2026-09-01,Costa Sur,Steam,367.44
+2026-09-01,Culebra,Diesel,0.0
+2026-09-01,Daguao,Gas,3.384
+2026-09-01,Jobos,Gas,3.719
+2026-09-01,Mayagüez,Gas,29.0715
+2026-09-01,Palo Seco,Gas,5.328
+2026-09-01,Palo Seco,Steam,184.842
+2026-09-01,San Juan,Combined Cycle,189.57
+2026-09-01,San Juan,Steam,0.0
+2026-09-01,Vega Baja,Gas,0.0
+2026-09-01,Vieques,Diesel,0.0
+2026-09-01,Yabucoa,Gas,0.0

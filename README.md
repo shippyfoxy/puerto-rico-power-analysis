@@ -1,0 +1,82 @@
+# Puerto Rico's power: price and reliability, 2014 to 2026
+
+Puerto Rico households pay more for electricity than the US average and get far more outage time. This project measures both gaps with public data, shows where on the island outages are worst, and tracks how fast people are installing their own solar and batteries. It also includes a small tool that answers plain-English questions about the data using Claude.
+
+This is a rebuild of a Python project I first did in 2025, when I plotted EIA customer counts for Puerto Rico with seaborn. That version mislabeled customer counts as consumption; this one fixes that and goes much further.
+
+![Outage hours per customer, Puerto Rico vs US](charts/02_outage_hours_pr_vs_us.png)
+
+## What the data shows
+
+**1. Price.** In 2025 the average residential price in Puerto Rico was 24.6 cents per kWh, against a US average of 17.2 cents, about 43% higher. Over 2015 to 2025 the premium ranged from 42% to 88%, peaking in 2022, the year fuel prices spiked worldwide.
+
+**2. Outage time.** Excluding major event days such as hurricanes, a Puerto Rico customer averaged about 36 hours without power in 2025, against about 2.1 hours for a US customer: roughly 17 times as much. That figure was 26 hours in 2021, so day-to-day reliability has gotten worse, not better. Including major events, 2022 (Hurricane Fiona) reached about 199 hours per customer.
+
+**3. Regions.** On LUMA's own grid metric, the island averaged 27.6 outage hours per customer in fiscal year 2026 (July 2025 to June 2026), the highest since LUMA took over in June 2021. The gap between regions is large: Utuado had 61.5 hours and Guayama 11.9. Vega Baja more than doubled, from 14.9 hours in FY2022 to 39.2 in FY2026.
+
+![Outage hours by LUMA region and fiscal year](charts/03_saidi_heatmap_by_region.png)
+
+**4. Solar and batteries.** Installed distributed solar grew from 160 MW in June 2019 to 1,666 MW in September 2026, about ten times as much. Installed battery storage went from 401 MWh in June 2021 to 3,155 MWh. For a sense of scale, the system's peak demand over the last 12 months was 3,207 MW (solar capacity and peak demand are not the same thing, but it shows the size of the shift).
+
+More charts are in [`charts/`](charts) and the full analysis, with every number printed, is in [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb).
+
+## Data sources
+
+| Source | What it provides |
+|---|---|
+| [EIA-861M](https://www.eia.gov/electricity/data/eia861m/) `sales_revenue.xlsx` | Monthly revenue, sales, customers and average price by sector, for Puerto Rico and the US |
+| [EIA-861](https://www.eia.gov/electricity/data/eia861/) Reliability files, 2021 to 2025 | Annual SAIDI and SAIFI for every US utility and for PREPA, IEEE standard |
+| [Puerto Rico Energy Bureau performance dashboard](https://dashboard.energia.pr.gov) | LUMA's monthly SAIDI and SAIFI by region, sales by class, peak demand, distributed solar, batteries, generation by plant |
+
+All of it is public. `src/fetch_data.py` downloads everything; nothing is checked in from a manual download.
+
+## Caveats
+
+- **Two outage measures.** EIA's numbers for Puerto Rico come from the PREPA filing and include outages caused by generation shortfalls. LUMA's regional numbers on the Energy Bureau dashboard cover grid-caused outages as LUMA reports them, so they are lower. The project never mixes the two in one comparison.
+- **The US average** is a customer-weighted average of the utilities that report to EIA, which is how EIA summarizes national reliability.
+- **Price** is revenue divided by kWh sold, so it reflects everything on the bill (base rate, fuel and purchased power adjustments, riders), not just the posted rate. In months when sales collapse, like after Hurricane Maria in 2017, it spikes.
+- **Preliminary data.** The most recent months from both EIA and LUMA are preliminary and can be revised.
+- **Pre-LUMA values** (June 2019 to May 2021) on the dashboard were reported by PREPA and may use a different method.
+
+## Ask the data questions
+
+`ask/ask.py` lets you ask questions in plain English. Claude gets a description of each table, writes SQL, runs it through a single read-only tool against the local DuckDB file, and answers with the numbers that came back. Every query is printed so you can check the work.
+
+Questions it is built for:
+
+- Which LUMA region improved the most between FY2022 and FY2026?
+- How did the residential price in Puerto Rico compare with the US in the summer of 2022?
+- Which municipalities added the most battery storage in the last year?
+- What share of electricity sales came from renewables in 2025?
+
+The tool can only run `SELECT` queries, caps results at 200 rows, and tells Claude to answer only from query results.
+
+## How AI was used
+
+I rebuilt this project with Claude Code as a pair programmer. I set the questions, chose what to compare and checked the numbers against the source files. Claude helped find the Energy Bureau's data export, write the download and cleaning scripts, and draft the charts and this write-up. The Q&A tool uses the Claude API (`claude-opus-5-5`) at run time.
+
+## Run it
+
+```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python src/fetch_data.py       # downloads into data/raw/
+python src/build_dataset.py    # writes data/processed/*.csv and data/pr_power.duckdb
+jupyter notebook notebooks/analysis.ipynb
+
+# optional, for the Q&A tool
+ant auth login                 # or set ANTHROPIC_API_KEY
+python ask/ask.py
+```
+
+## Project layout
+
+```
+src/fetch_data.py       download EIA and Energy Bureau data
+src/build_dataset.py    clean into tidy tables + DuckDB
+notebooks/analysis.ipynb  analysis and charts
+charts/                 exported charts
+data/processed/         cleaned CSVs (checked in)
+ask/ask.py              plain-English Q&A over the data
+legacy/energy_analysis.py  the original 2025 script
+```

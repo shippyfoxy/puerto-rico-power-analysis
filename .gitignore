@@ -1,0 +1,6 @@
+data/raw/
+data/*.duckdb
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.env
