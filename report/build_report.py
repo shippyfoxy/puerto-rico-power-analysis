@@ -63,6 +63,7 @@ k_hours = R["saidi_no_med"].loc[LAST] / 60
 k_ratio = k_hours["Puerto Rico"] / k_hours["US average"]
 k_saifi = R["saifi_no_med"].loc[LAST]
 k_bill, k_kwh = P["bill"].loc[LAST], P["kwh"].loc[LAST]
+sy = sysy.loc[2020:2025]
 
 
 # ---------- svg helpers ----------
@@ -193,6 +194,41 @@ def hbars(items, color, unit_fmt, max_v=None):
 
 
 # ---------- pages ----------
+st = sql("select * from state_comparison").set_index("state")
+st["hours"] = st.saidi_no_med / 60
+states_pr = st.drop(index="US")
+rank = lambda col: int(states_pr[col].rank(ascending=False)["PR"])
+worst_state = st.drop(index=["US", "PR"]).hours.idxmax()
+_pr_sorted = st.drop(index="US").price_cents_kwh.sort_values(ascending=False)
+above_pr = _pr_sorted.index[list(_pr_sorted.index).index("PR") - 1]
+NAMES = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California", "CO": "Colorado", "CT": "Connecticut",
+         "DE": "Delaware", "DC": "Washington DC", "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "ID": "Idaho", "IL": "Illinois",
+         "IN": "Indiana", "IA": "Iowa", "KS": "Kansas", "KY": "Kentucky", "LA": "Louisiana", "ME": "Maine", "MD": "Maryland",
+         "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota", "MS": "Mississippi", "MO": "Missouri", "MT": "Montana",
+         "NE": "Nebraska", "NV": "Nevada", "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico", "NY": "New York",
+         "NC": "North Carolina", "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma", "OR": "Oregon", "PA": "Pennsylvania",
+         "RI": "Rhode Island", "SC": "South Carolina", "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas", "UT": "Utah",
+         "VT": "Vermont", "VA": "Virginia", "WA": "Washington", "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming",
+         "PR": "Puerto Rico", "US": "US average"}
+
+
+def rank_rows(col, n, fmt_v, maxv=None):
+    d = st[col].sort_values(ascending=False)
+    top = list(d.index[:n])
+    for extra in ("PR", "US"):
+        if extra not in top:
+            top.append(extra)
+    top = sorted(top, key=lambda k: -d[k])
+    maxv = maxv or d.max()
+    rows = ""
+    for k in top:
+        c = PR if k == "PR" else (US if k == "US" else "#c9a59b")
+        w = d[k] / maxv * 100
+        cls = " hl" if k in ("PR", "US") else ""
+        rows += f'<div class="rk{cls}"><span>{esc(NAMES.get(k, k))}</span><i><b style="width:{w:.1f}%;background:{c}"></b></i><em>{esc(fmt_v(d[k]))}</em></div>'
+    return rows
+
+
 pages = []
 footer = lambda src: f'<footer><span>{src}</span><span>Eduardo Bonilla · Puerto Rico power, 2014 to 2026</span></footer>'
 
@@ -201,158 +237,187 @@ def page(body, src, cls=""):
     pages.append(f'<section class="page {cls}">{body}{footer(src)}</section>')
 
 
+def takeaway(txt):
+    return f'<div class="take"><b>What this means</b>{txt}</div>'
+
+
 # 1 cover
 page(f"""
-<div class="kicker">Puerto Rico electricity, in public data</div>
-<h1>Puerto Rico pays {prem:.0f}% more for power and spends {k_ratio:.0f} times as long in the dark</h1>
-<p class="lede">What a household in Puerto Rico pays for electricity, how often it goes out, where it is worst on the island, and how people are responding, measured against the US average with EIA and Puerto Rico Energy Bureau data.</p>
+<div class="kicker">Puerto Rico electricity: an executive summary from public data</div>
+<h1>Puerto Rico pays more for power than most states and loses far more hours to outages than any of them</h1>
 <div class="kpis">
-  <div><b>{k_price.PR:.1f}¢</b><span>per kWh, Puerto Rico homes, 2025</span><small>US average {k_price.US:.1f}¢</small></div>
-  <div><b>{k_hours['Puerto Rico']:.0f} h</b><span>without power per customer, 2025</span><small>US average {k_hours['US average']:.1f} h, major events excluded</small></div>
-  <div><b>{k_saifi['Puerto Rico']:.1f}</b><span>outages per customer, 2025</span><small>US average {k_saifi['US average']:.1f}</small></div>
-  <div><b>{fmt(solar.iloc[-1])} MW</b><span>rooftop solar installed, Sep 2026</span><small>{solar.iloc[-1] / solar.iloc[0]:.0f}x June 2019</small></div>
+  <div><b>{k_price.PR:.1f}¢</b><span>per kilowatt-hour (kWh) paid by homes in 2025</span><small>{prem:.0f}% above the US average of {k_price.US:.1f}¢; higher than {52 - rank('price_cents_kwh')} of the 50 states and DC</small></div>
+  <div><b>{k_hours['Puerto Rico']:.0f} hours</b><span>without power per customer in 2025, hurricanes excluded</span><small>US average {k_hours['US average']:.1f} hours; worst state ({NAMES[worst_state]}) {st.at[worst_state, 'hours']:.1f} hours</small></div>
+  <div><b>{k_saifi['Puerto Rico']:.1f}</b><span>outages per customer in 2025</span><small>US average {k_saifi['US average']:.1f}</small></div>
+  <div><b>{fmt(solar.iloc[-1])} MW</b><span>of rooftop solar installed by Sep 2026</span><small>{solar.iloc[-1] / solar.iloc[0]:.0f} times the 2019 level</small></div>
 </div>
 <div class="toc">
-  <div><b>Cost</b>Price per kWh, the monthly bill, how much people use</div>
-  <div><b>Reliability</b>Outage hours, how often, how long, by region</div>
-  <div><b>Supply</b>Power plants, renewables, rooftop solar and batteries</div>
-</div>""", "Sources: U.S. EIA (EIA-861M, EIA-861) and Puerto Rico Energy Bureau performance dashboard. Full list on the last page.", "cover")
+  <div><b>Cost</b>What a kWh costs, how Puerto Rico ranks among the states, and why the monthly bill is lower</div>
+  <div><b>Reliability</b>Outage hours against every state, how often outages happen, and which regions get the most</div>
+  <div><b>Supply</b>How much power plant capacity is ready to run, and the rise of rooftop solar</div>
+</div>""", "Sources: U.S. EIA (EIA-861M, EIA-861) and Puerto Rico Energy Bureau performance dashboard. Full list on the last page. All figures are per customer or per kWh, so they compare fairly across places of any size.", "cover")
 
-# 2 price
+# 2 price over time
 page(f"""
-<div class="kicker">Cost</div>
-<h2>Homes in Puerto Rico have paid 42% to 88% more per kWh than the US average every year since 2015</h2>
-<p class="dek">Average residential price, cents per kWh, monthly. In 2025 it was {k_price.PR:.1f}¢ against {k_price.US:.1f}¢, a {prem:.0f}% premium.</p>
-<div class="chart">{line_chart([price.PR.dropna(), price.US.dropna()], 680, 50, [0, 10, 20, 30, 40, 50], lambda t: f"{t}¢",
+<div class="kicker">Cost · price per kWh</div>
+<h2>Every kWh costs Puerto Rico homes {prem:.0f}% more than the US average</h2>
+<p class="dek">Average residential price, cents per kWh, by month since 2014. The gap has been there every year: from 42% to 88% above the US.</p>
+<div class="chart">{line_chart([price.PR.dropna(), price.US.dropna()], 640, 50, [0, 10, 20, 30, 40, 50], lambda t: f"{t}¢",
     [PR, US], [("Puerto Rico", f"{price.PR.dropna().iloc[-1]:.1f}¢ Sep 2026"), ("US average", f"{price.US.dropna().iloc[-1]:.1f}¢")],
-    range(2015, 2027, 2), annot=(pd.Timestamp("2017-11-01"), price.PR.max(), ["After Hurricane Maria, sales", "collapsed, so revenue per kWh spiked"], 40))}</div>
-<div class="row3">
-  <div><b>{P['cents'].loc[2022, 'PR']:.1f}¢</b>2022 average, the peak year (+{(P['cents'].loc[2022, 'PR'] / P['cents'].loc[2022, 'US'] - 1) * 100:.0f}% vs US)</div>
-  <div><b>+{(P['cents'].loc[2025, 'US'] / P['cents'].loc[2015, 'US'] - 1) * 100:.0f}%</b>US price rise, 2015 to 2025, which narrowed the gap</div>
-  <div><b>+{(P['cents'].loc[2025, 'PR'] / P['cents'].loc[2015, 'PR'] - 1) * 100:.0f}%</b>Puerto Rico price rise over the same years</div>
-</div>""", "Source: EIA-861M sales_revenue.xlsx. Price = residential revenue / residential kWh sold, so it includes fuel and purchased power charges. 2026 is preliminary.")
+    range(2015, 2027, 2), annot=(pd.Timestamp("2017-11-01"), price.PR.max(), ["Hurricane Maria: sales collapsed,", "so revenue per kWh spiked"], 40))}</div>
+{takeaway(f"The gap has narrowed because US prices rose faster: {(P['cents'].loc[2025, 'US'] / P['cents'].loc[2015, 'US'] - 1) * 100:.0f}% since 2015, against {(P['cents'].loc[2025, 'PR'] / P['cents'].loc[2015, 'PR'] - 1) * 100:.0f}% in Puerto Rico. The highest year was 2022, at {P['cents'].loc[2022, 'PR']:.1f}¢, when world fuel prices spiked.")}""",
+     "Source: EIA-861M sales_revenue.xlsx. Price = residential revenue / residential kWh sold, so it includes fuel and purchased power charges. 2026 is preliminary.")
 
-# 3 bill vs usage
-bill_ratio = k_bill.PR / k_bill.US * 100; kwh_ratio = k_kwh.PR / k_kwh.US * 100
+# 3 price vs states
 page(f"""
-<div class="kicker">Cost</div>
-<h2>A Puerto Rico home uses about half the electricity of a US home, but its bill is {bill_ratio:.0f}% of the US bill</h2>
-<p class="dek">Average per residential customer per month, 2025.</p>
+<div class="kicker">Cost · against the states</div>
+<h2>Only {rank('price_cents_kwh') - 1} states pay more per kWh than Puerto Rico</h2>
+<p class="dek">Average residential price in 2025, cents per kWh. The 15 highest of the 50 states and DC, with Puerto Rico and the US average.</p>
+<div class="ranks">{rank_rows('price_cents_kwh', 15, lambda v: f"{v:.1f}¢")}</div>
+{takeaway("On price alone Puerto Rico sits with the high-cost Northeast and California. Hawaii, another island that burns imported fuel for most of its power, pays the most. Price is half the story. The next page shows the monthly bill, and the pages after it show what customers get for the money.")}""",
+     "Source: EIA-861M, residential revenue / residential kWh sold, calendar 2025.")
+
+# 4 bill explained
+page(f"""
+<div class="kicker">Cost · the monthly bill</div>
+<h2>The average monthly bill is lower in Puerto Rico because homes use about half as much electricity</h2>
+<p class="dek">A bill is the electricity used times the price per kWh. Averages per home, per month, 2025; figures rounded.</p>
+<div class="calc">
+  <div class="calc-row pr"><span class="who">Puerto Rico</span><span><b>{k_kwh.PR:.0f}</b> kWh</span><span class="op">×</span><span><b>{k_price.PR:.1f}¢</b></span><span class="op">=</span><span class="tot">${k_bill.PR:.0f}</span></div>
+  <div class="calc-row us"><span class="who">US average</span><span><b>{k_kwh.US:.0f}</b> kWh</span><span class="op">×</span><span><b>{k_price.US:.1f}¢</b></span><span class="op">=</span><span class="tot">${k_bill.US:.0f}</span></div>
+  <div class="calc-head"><span></span><span>used per month</span><span></span><span>price per kWh</span><span></span><span>monthly bill</span></div>
+</div>
 <div class="duo">
+  <div class="pair"><h3>Electricity used per home</h3>
+    <div class="bar2"><span>Puerto Rico</span><i><b style="width:{k_kwh.PR / k_kwh.US * 100:.1f}%;background:{PR}"></b></i><em>{k_kwh.PR:.0f} kWh</em></div>
+    <div class="bar2"><span>US average</span><i><b style="width:100%;background:{US}"></b></i><em>{k_kwh.US:.0f} kWh</em></div></div>
   <div class="pair"><h3>Monthly bill</h3>
     <div class="bar2"><span>Puerto Rico</span><i><b style="width:{k_bill.PR / k_bill.US * 100:.1f}%;background:{PR}"></b></i><em>${k_bill.PR:.0f}</em></div>
     <div class="bar2"><span>US average</span><i><b style="width:100%;background:{US}"></b></i><em>${k_bill.US:.0f}</em></div></div>
-  <div class="pair"><h3>Electricity used</h3>
-    <div class="bar2"><span>Puerto Rico</span><i><b style="width:{kwh_ratio:.1f}%;background:{PR}"></b></i><em>{k_kwh.PR:.0f} kWh</em></div>
-    <div class="bar2"><span>US average</span><i><b style="width:100%;background:{US}"></b></i><em>{k_kwh.US:.0f} kWh</em></div></div>
 </div>
-<h3 class="sub">Average monthly bill per home, 2015 to 2025</h3>
-<div class="chart">{grouped_bars([str(y)[2:] and f"'{str(y)[2:]}" for y in P['bill'].index], list(P['bill'].PR), list(P['bill'].US), 560, 175, [0, 50, 100, 150], lambda t: f"${t}", lambda v: f"{v:.0f}", lambda v: f"{v:.0f}")}</div>
-<div class="legend"><i style="background:{PR}"></i>Puerto Rico <i style="background:{US}"></i>US average</div>
-<p class="note">The Puerto Rico bill rose from ${P['bill'].loc[2015, 'PR']:.0f} to ${k_bill.PR:.0f} a month (+{(k_bill.PR / P['bill'].loc[2015, 'PR'] - 1) * 100:.0f}%) while use per home went from {P['kwh'].loc[2015, 'PR']:.0f} to {k_kwh.PR:.0f} kWh.</p>""",
-     "Source: EIA-861M. Bill = annual residential revenue / average residential customers / 12. Usage = residential kWh sold / customers / 12.")
+{takeaway(f"Puerto Rico homes use less electricity than homes in any state ({k_kwh.PR:.0f} kWh a month; the lowest state, California, uses {st.at['CA', 'kwh_month']:.0f}). Likely reasons include smaller homes, almost no need for heating, and rooftop solar, which cuts what homes buy from the grid. If a Puerto Rico home used as much as the average US home, its bill would be about ${k_kwh.US * k_price.PR / 100:.0f} a month. Since 2015 the Puerto Rico bill is up about {round((k_bill.PR / P['bill'].loc[2015, 'PR'] - 1) * 10) * 10:.0f}%: the price per kWh rose {(P['cents'].loc[2025, 'PR'] / P['cents'].loc[2015, 'PR'] - 1) * 100:.0f}% and use per home rose {(k_kwh.PR / P['kwh'].loc[2015, 'PR'] - 1) * 100:.0f}%.")}""",
+     "Source: EIA-861M. Usage = residential kWh sold / residential customers / 12. Bill = residential revenue / customers / 12. Rooftop solar output used at home does not appear in sales.")
 
-# 4 outage hours
+# 5 outage hours trend
 nm = R["saidi_no_med"] / 60
 page(f"""
-<div class="kicker">Reliability</div>
-<h2>In 2025 a Puerto Rico customer averaged {k_hours['Puerto Rico']:.0f} hours without power on normal days. A US customer averaged {k_hours['US average']:.1f}.</h2>
-<p class="dek">Outage hours per customer per year (SAIDI), excluding major event days such as hurricanes. Puerto Rico's number has risen from {nm.loc[2021, 'Puerto Rico']:.0f} hours in 2021.</p>
-<div class="chart">{grouped_bars([str(y) for y in nm.index], list(nm['Puerto Rico']), list(nm['US average']), 640, 40, [0, 10, 20, 30, 40], lambda t: f"{t} h", lambda v: f"{v:.0f} h", lambda v: f"{v:.1f} h")}</div>
+<div class="kicker">Reliability · outage hours</div>
+<h2>A typical customer in Puerto Rico spent {k_hours['Puerto Rico']:.0f} hours without power in 2025, against about 2 hours in the US</h2>
+<p class="dek">Hours without power per customer per year, on normal days. Hurricanes and other major events are excluded here, so this measures everyday reliability.</p>
+<div class="chart">{grouped_bars([str(y) for y in nm.index], list(nm['Puerto Rico']), list(nm['US average']), 560, 40, [0, 10, 20, 30, 40], lambda t: f"{t} h", lambda v: f"{v:.0f} h", lambda v: f"{v:.1f} h")}</div>
 <div class="legend"><i style="background:{PR}"></i>Puerto Rico <i style="background:{US}"></i>US average</div>
-<div class="row3">
-  <div><b>{k_ratio:.0f}x</b>Puerto Rico vs US outage hours, 2025</div>
-  <div><b>{R['saidi_all'].loc[2022, 'Puerto Rico'] / 60:.0f} h</b>2022 total including Hurricane Fiona, about {R['saidi_all'].loc[2022, 'Puerto Rico'] / 60 / 24:.0f} days</div>
-  <div><b>{R['saidi_all'].loc[LAST, 'Puerto Rico'] / 60:.0f} h</b>2025 total including major event days</div>
-</div>""", "Source: EIA-861 Reliability files 2021 to 2025, IEEE standard. Puerto Rico = PREPA filing (grid and generation). US = customer-weighted average of reporting utilities.")
+{takeaway(f"That is about {k_ratio:.0f} times the US figure. It held near {nm.loc[2021, 'Puerto Rico']:.0f} hours through 2023, then rose to {nm.loc[2024, 'Puerto Rico']:.0f} in 2024 and {nm.loc[2025, 'Puerto Rico']:.0f} in 2025. Counting major events too, 2022 (Hurricane Fiona) reached {R['saidi_all'].loc[2022, 'Puerto Rico'] / 60:.0f} hours, about {R['saidi_all'].loc[2022, 'Puerto Rico'] / 60 / 24:.0f} days per customer.")}""",
+     "Source: EIA-861 Reliability files 2021 to 2025 (SAIDI without major event days, IEEE 1366). Puerto Rico = PREPA filing, covering grid and power plants. US = average weighted by customers.")
 
-# 5 frequency vs duration
+# 6 outages vs states
 page(f"""
-<div class="kicker">Reliability</div>
-<h2>The problem is how often the power goes out, not how long each outage lasts</h2>
-<p class="dek">2025, major event days excluded. Each dot is one outage for the average customer.</p>
+<div class="kicker">Reliability · against the states</div>
+<h2>Puerto Rico's outage time is {k_hours['Puerto Rico'] / st.at[worst_state, 'hours']:.0f} times that of the worst state, {NAMES[worst_state]}</h2>
+<p class="dek">Hours without power per customer in 2025, normal days only. The 15 states with the most outage time, with Puerto Rico and the US average.</p>
+<div class="ranks">{rank_rows('hours', 15, lambda v: f"{v:.1f} h")}</div>
+{takeaway(f"{NAMES[worst_state]}, the worst state, is at {st.at[worst_state, 'hours']:.1f} hours. Puerto Rico is at {k_hours['Puerto Rico']:.1f}. These are hours per customer, so state size does not affect the comparison.")}""",
+     "Source: EIA-861 Reliability 2025, State Totals (any reporting standard), SAIDI without major event days. Puerto Rico from the PREPA filing.")
+
+# 7 frequency vs duration
+page(f"""
+<div class="kicker">Reliability · how often vs how long</div>
+<h2>The power goes out {k_saifi['Puerto Rico'] / k_saifi['US average']:.0f} times as often in Puerto Rico; each outage lasts only a little longer</h2>
+<p class="dek">2025, normal days only. Each dot is one outage for the average customer.</p>
 <div class="freq">
   <div><h3>Puerto Rico</h3>{dots(k_saifi['Puerto Rico'], PR)}<p><b>{k_saifi['Puerto Rico']:.1f}</b> outages a year</p></div>
   <div><h3>US average</h3>{dots(k_saifi['US average'], US)}<p><b>{k_saifi['US average']:.1f}</b> outages a year</p></div>
 </div>
 <div class="row3 two">
-  <div><b>{caidi.loc[LAST, 'Puerto Rico']:.0f} min</b>average length of an outage in Puerto Rico (CAIDI)</div>
-  <div><b>{caidi.loc[LAST, 'US average']:.0f} min</b>average length in the US. Restoration time is close; the count is {k_saifi['Puerto Rico'] / k_saifi['US average']:.0f} times higher.</div>
-</div>""", "Source: EIA-861 Reliability 2025, IEEE standard without major event days. SAIFI = interruptions per customer. CAIDI = SAIDI / SAIFI.")
-
-# 6 regions
-page(f"""
-<div class="kicker">Reliability by region</div>
-<h2>Utuado customers lost {reg.at['Utuado', 2026]:.0f} hours to grid outages in FY2026, five times Guayama</h2>
-<p class="dek">LUMA outage hours per customer by region and fiscal year (July to June), sorted by FY2026. Island-wide it was {sys_fy[2026]:.1f} hours, the highest since LUMA took over in June 2021.</p>
-<div class="chart">{heatmap(reg, 900)}</div>""",
-     "Source: Puerto Rico Energy Bureau performance dashboard, Monthly SAIDI (T&D) by region as filed by LUMA. Grid-caused outages only; generation shortfalls are reported separately. Toa Baja region reported from July 2024.")
-
-# 7 monthly trend
-roll = sysm.rolling(12).mean().dropna()
-page(f"""
-<div class="kicker">Reliability trend</div>
-<h2>Grid outage time has climbed steadily since 2023</h2>
-<p class="dek">Island-wide outage hours per customer per month, 12-month average. It fell to {roll.loc['2023'].min():.1f} hours a month in 2023 and reached {roll.max():.1f} in {roll.idxmax():%B %Y}.</p>
-<div class="chart">{line_chart([roll], 700, 3, [0, 1, 2, 3], lambda t: f"{t} h", [PR], [("12-mo avg", f"{roll.iloc[-1]:.1f} h/month")], range(2020, 2027), annot=(pd.Timestamp('2021-06-01'), roll.loc['2021-06-01'] if pd.Timestamp('2021-06-01') in roll.index else 1.7, ['LUMA takes over', 'the grid, June 2021'], 30))}</div>
-<div class="row3">
-  <div><b>{sys_fy[2023]:.1f} h</b>FY2023, the best year under LUMA</div>
-  <div><b>{sys_fy[2026]:.1f} h</b>FY2026, the worst</div>
-  <div><b>{sysm.max():.1f} h</b>worst single month, {sysm.idxmax():%b %Y}</div>
-</div>""", "Source: Puerto Rico Energy Bureau dashboard, Monthly SAIDI (T&D), system. Before June 2021 values were reported by PREPA and may use a different method.")
-
-# 8 supply
-mix_tot = mix.g.sum()
-sy = sysy.loc[2020:2025]
-page(f"""
-<div class="kicker">Supply</div>
-<h2>About half of the island's power plant capacity is available on a typical month, and renewables supply about 3% of sales</h2>
-<p class="dek">Generation side indicators, averages by calendar year.</p>
-<h3 class="sub">Power plant availability (share of capacity able to run)</h3>
-<div class="chart">{single_bars([str(y) for y in sy.index], list(sy.avail), 300, 75, [0, 25, 50, 75], lambda t: f"{t}%", lambda v: f"{v:.0f}%", PR)}</div>
-<div class="duo">
-  <div class="pair"><h3>Genera PR plant output by unit type, 2025</h3>{hbars([(r.unit_type, r.g / mix_tot * 100) for r in mix.itertuples() if r.g > 0], PR, lambda v: f"{v:.0f}%", 100)}</div>
-  <div class="pair"><h3>Renewables from utility-scale contracts, share of sales</h3>{hbars([(str(y), sy.at[y, 'rps']) for y in sy.index], US, lambda v: f"{v:.1f}%", 5)}</div>
+  <div><b>{caidi.loc[LAST, 'Puerto Rico']:.0f} min</b>average length of one outage in Puerto Rico</div>
+  <div><b>{caidi.loc[LAST, 'US average']:.0f} min</b>average length of one outage in the US</div>
 </div>
-<div class="row3">
-  <div><b>{fmt(sysy.peak.max())} MW</b>highest monthly peak demand since 2019, set in {int(sysy.peak.idxmax())}</div>
-  <div><b>{fmt(mix_tot / 1000, 1)} TWh</b>from the public plants Genera PR runs, 2025 (private AES and EcoEléctrica plants not included)</div>
-  <div><b>{fmt(cust / 1e6, 2)}M</b>electricity customers, 2025</div>
-</div>""", "Source: Puerto Rico Energy Bureau dashboard (plant availability, output of Genera PR plants, renewable generation as % of sales, system peak). Rooftop solar is not in the renewable share. Calendar years 2020 to 2025.")
+{takeaway(f"Each outage lasts about {(caidi.loc[LAST, 'Puerto Rico'] / caidi.loc[LAST, 'US average'] - 1) * 100:.0f}% longer than in the US, but power fails {k_saifi['Puerto Rico'] / k_saifi['US average']:.0f} times as often. The gap is mostly in how often power fails, not how long repairs take.")}""",
+     "Source: EIA-861 Reliability 2025, without major event days. Outages per customer = SAIFI. Average length = SAIDI / SAIFI (CAIDI).")
 
-# 9 solar + batteries
+# 8 regions
 page(f"""
-<div class="kicker">Supply</div>
-<h2>Households are building their own backup: rooftop solar is up {solar.iloc[-1] / solar.iloc[0]:.0f}x since 2019</h2>
-<p class="dek">Installed distributed solar (MW) and battery storage (MWh), cumulative, from LUMA interconnection records.</p>
-<h3 class="sub">Distributed solar capacity, MW</h3>
-<div class="chart">{line_chart([solar], 400, 2000, [0, 500, 1000, 1500, 2000], lambda t: fmt(t), [PR], [(f"{fmt(solar.iloc[-1])} MW", f"{solar.index[-1]:%b %Y}")], range(2020, 2027), area=True)}</div>
-<h3 class="sub">Battery storage, MWh</h3>
-<div class="chart">{line_chart([batt], 250, 4000, [0, 2000, 4000], lambda t: fmt(t), [US], [(f"{fmt(batt.iloc[-1])} MWh", f"{batt.index[-1]:%b %Y}")], range(2022, 2027), area=True)}</div>
-<p class="note">For scale, peak demand on the system was {fmt(sysy.peak.max())} MW. Solar capacity and peak demand are different measures (panels rarely run at full capacity), but the comparison shows how large the shift is.</p>""",
-     "Source: Puerto Rico Energy Bureau dashboard, total installed distributed generation (photovoltaic) and total installed BESS capacity. Batteries tracked from June 2021.")
+<div class="kicker">Reliability · by region</div>
+<h2>Utuado customers lost {reg.at['Utuado', 2026]:.0f} hours to grid outages in the year to June 2026, five times as many as Guayama</h2>
+<p class="dek">Hours without power per customer, by region of LUMA, the private company that has run the grid since June 2021. Fiscal years run July to June. Darker means more hours.</p>
+<div class="chart">{heatmap(reg, 650)}</div>
+{takeaway(f"Island-wide it was {sys_fy[2026]:.1f} hours in FY2026, the most since LUMA took over. These figures count grid outages only, so they are lower than the {k_hours['Puerto Rico']:.0f} hours on page 5, which also counts power plant shortfalls.")}""",
+     "Source: Puerto Rico Energy Bureau dashboard, Monthly SAIDI (T&D) by region as filed by LUMA. Grid-caused outages only, so lower than the EIA totals. Toa Baja reported from July 2024.")
 
-# 10 sources and method
+# 9 trend
+roll = sysm.rolling(12).sum().dropna()
+page(f"""
+<div class="kicker">Reliability · trend</div>
+<h2>Grid outages fell in fiscal 2023, then rose in each of the next three years</h2>
+<p class="dek">Hours without power per customer over the previous 12 months, island-wide, updated each month. Grid outages only.</p>
+<div class="chart">{line_chart([roll], 540, 30, [0, 10, 20, 30], lambda t: f"{t} h", [PR], [(f"{roll.iloc[-1]:.1f} h", f"to {roll.index[-1]:%b %Y}")], range(2021, 2027), annot=(pd.Timestamp('2021-06-01'), roll.loc['2021-06-01'] if pd.Timestamp('2021-06-01') in roll.index else 20, ['LUMA takes over', 'the grid, June 2021'], 30))}</div>
+<div class="row3">
+  <div><b>{sys_fy[2023]:.1f} h</b>fiscal 2023, the best year under LUMA</div>
+  <div><b>{sys_fy[2026]:.1f} h</b>fiscal 2026, the worst</div>
+  <div><b>{roll.max():.1f} h</b>highest 12-month total, reached {roll.idxmax():%b %Y}</div>
+</div>
+{takeaway(f"Grid outage time fell to {sys_fy[2023]:.1f} hours in fiscal 2023, then rose each year to {sys_fy[2026]:.1f} hours in fiscal 2026. Figures before June 2021 were reported by PREPA and may not be comparable.")}""",
+     "Source: Puerto Rico Energy Bureau dashboard, Monthly SAIDI (T&D), system, summed over rolling 12-month windows.")
+
+# 10 supply
+page(f"""
+<div class="kicker">Supply · power plants</div>
+<h2>Only about half of Puerto Rico's power plant capacity is ready to run at any time</h2>
+<p class="dek">Average share of generating capacity available (not broken down or in maintenance), by year.</p>
+<div class="chart">{single_bars([str(y) for y in sy.index], list(sy.avail), 420, 75, [0, 25, 50, 75], lambda t: f"{t}%", lambda v: f"{v:.0f}%", PR)}</div>
+<div class="row3">
+  <div><b>{sy.avail.mean():.0f}%</b>average plant availability, 2020 to 2025</div>
+  <div><b>{fmt(sysy.peak.max())} MW</b>record peak demand, set in {int(sysy.peak.idxmax())}</div>
+  <div><b>{sy.at[2025, 'rps']:.1f}%</b>of 2025 sales from utility-scale renewables. Law 17-2019 aimed for 40% by 2025; Act 1-2025 dropped that interim goal</div>
+</div>
+{takeaway("When too few plants can run, supply can fall short of demand and customers lose power even if the lines are fine. Demand hit a record in 2026 while availability stayed near 50%, and large-scale renewables have stayed below 3% of sales.")}""",
+     "Source: Puerto Rico Energy Bureau dashboard: plant availability, system peak, renewable generation as % of sales (utility-scale contracts, not rooftop solar). Targets: Law 17-2019 and Act 1-2025 (keeps the 100% renewable goal for 2050).")
+
+# 11 solar
+page(f"""
+<div class="kicker">Supply · rooftop solar and batteries</div>
+<h2>Rooftop solar is up {solar.iloc[-1] / solar.iloc[0]:.0f} times since 2019, and home batteries are growing with it</h2>
+<p class="dek">Installed rooftop and other small-scale solar, in megawatts (MW, power output), and battery storage, in megawatt-hours (MWh, energy stored), connected to the grid.</p>
+<h3 class="sub">Rooftop and small-scale solar, MW</h3>
+<div class="chart">{line_chart([solar], 320, 2000, [0, 500, 1000, 1500, 2000], lambda t: fmt(t), [PR], [(f"{fmt(solar.iloc[-1])} MW", f"{solar.index[-1]:%b %Y}")], range(2020, 2027), area=True)}</div>
+<h3 class="sub">Battery storage, MWh</h3>
+<div class="chart">{line_chart([batt], 200, 4000, [0, 2000, 4000], lambda t: fmt(t), [US], [(f"{fmt(batt.iloc[-1])} MWh", f"{batt.index[-1]:%b %Y}")], range(2022, 2027), area=True)}</div>
+{takeaway(f"Installed rooftop solar ({fmt(solar.iloc[-1])} MW) is now about half of the record peak demand ({fmt(sysy.peak.max())} MW), though panels rarely produce at full capacity. Battery storage grew {batt.iloc[-1] / batt.iloc[0]:.0f} times since mid-2021.")}""",
+     "Source: Puerto Rico Energy Bureau dashboard: total installed distributed generation (photovoltaic) and total installed battery capacity. Batteries tracked from June 2021.")
+
+# 12 takeaways
+page(f"""
+<div class="kicker">Summary</div>
+<h2>Five things to take away</h2>
+<ol class="sum">
+  <li><div><b>Power costs more.</b> Homes paid {k_price.PR:.1f}¢ per kWh in 2025, {prem:.0f}% above the US average. Only {rank('price_cents_kwh') - 1} states pay more.</div></li>
+  <li><div><b>Bills are lower only because homes use less.</b> {k_kwh.PR:.0f} kWh a month against {k_kwh.US:.0f} in the US, the lowest usage anywhere in the comparison.</div></li>
+  <li><div><b>Reliability is far behind every state.</b> {k_hours['Puerto Rico']:.0f} hours without power per customer on normal days in 2025, about {k_hours['Puerto Rico'] / st.at[worst_state, 'hours']:.0f} times the worst state and {k_ratio:.0f} times the US average.</div></li>
+  <li><div><b>The issue is how often power fails.</b> {k_saifi['Puerto Rico']:.1f} outages per customer a year against {k_saifi['US average']:.1f}. Grid outage time has risen for three years, and about half of plant capacity is ready to run at any time.</div></li>
+  <li><div><b>Customers are adding their own supply.</b> Rooftop solar reached {fmt(solar.iloc[-1])} MW and batteries {fmt(batt.iloc[-1])} MWh, while utility-scale renewables stay below 3% of sales.</div></li>
+</ol>""", "Figures from the pages above. Sources and definitions on the next page.")
+
+# 13 sources and method
 page(f"""
 <div class="kicker">Sources and method</div>
-<h2>Everything here comes from public data and can be rebuilt with one script</h2>
+<h2>All figures come from public data and can be rebuilt with one script</h2>
 <div class="src">
   <div><h3>U.S. Energy Information Administration</h3>
-  <p><b>EIA-861M, sales_revenue.xlsx.</b> Monthly revenue, sales, customers and price by sector for Puerto Rico and the US. eia.gov/electricity/data/eia861m</p>
-  <p><b>EIA-861 Reliability files, 2021 to 2025.</b> Annual SAIDI and SAIFI for every reporting utility and PREPA, IEEE standard. eia.gov/electricity/data/eia861</p></div>
+  <p><b>EIA-861M, sales_revenue.xlsx.</b> Monthly revenue, sales, customers and price by sector for every state, Puerto Rico and the US. eia.gov/electricity/data/eia861m</p>
+  <p><b>EIA-861 Reliability files, 2021 to 2025.</b> Yearly outage measures for every utility and state, and for PREPA. eia.gov/electricity/data/eia861</p></div>
   <div><h3>Puerto Rico Energy Bureau (NEPR)</h3>
-  <p><b>Performance dashboard, CSV exports.</b> LUMA's monthly SAIDI and SAIFI by region, CAIDI, peak demand, plant availability, generation by plant, renewables share, distributed solar and battery storage. dashboard.energia.pr.gov</p>
-  <p><b>Docket NEPR-MI-2019-0007.</b> LUMA's monthly and quarterly reliability filings behind the dashboard. energia.pr.gov</p></div>
+  <p><b>Performance dashboard exports.</b> LUMA's monthly outage measures by region, peak demand, plant availability, renewable share, rooftop solar and batteries. dashboard.energia.pr.gov</p>
+  <p><b>Case NEPR-MI-2019-0007.</b> LUMA's monthly and quarterly reliability filings behind the dashboard. energia.pr.gov</p></div>
 </div>
-<h3 class="sub">Definitions and caveats</h3>
+<h3 class="sub">Terms used</h3>
 <ul>
-  <li>Price and bill are revenue divided by kWh or customers, so they include fuel and purchased power charges, not only the base rate.</li>
-  <li>EIA outage figures for Puerto Rico come from the PREPA filing and include generation shortfalls. LUMA's regional figures cover grid-caused outages, so they are lower. The two are never mixed in one comparison.</li>
-  <li>"Major event days" follow the IEEE 1366 method; excluding them shows day-to-day reliability.</li>
-  <li>The US average is weighted by each utility's customers. Recent months are preliminary and may be revised.</li>
+  <li><b>PREPA</b> is the public power authority; it owns the system and files federal data. <b>LUMA</b> is the private company that has operated the grid since June 2021. <b>Genera PR</b> runs the public power plants.</li>
+  <li><b>Outage hours (SAIDI):</b> total time without power per customer in a year. <b>Outages per customer (SAIFI):</b> how many times power went out. <b>Average outage length (CAIDI):</b> SAIDI divided by SAIFI.</li>
+  <li><b>Normal days:</b> excludes "major event days" (hurricanes and similar) using the IEEE 1366 method, to show everyday reliability.</li>
+  <li><b>Price and bill</b> are revenue divided by kWh or by customers, so they include fuel and purchased power charges, not only the base rate.</li>
+  <li>EIA figures for Puerto Rico include outages caused by power plant shortfalls; LUMA's regional figures cover grid outages only. The two are never mixed in one chart. Recent months are preliminary.</li>
 </ul>
 <h3 class="sub">How it was built</h3>
-<p class="note">Python (pandas, DuckDB) pipeline and analysis. Built with Claude Code as a pair programmer: I set the questions and checked every figure against the source files. The repo also has a plain-English Q&amp;A tool where Claude writes and runs SQL on this data. Code and data: github.com/shippyfoxy/puerto-rico-power-analysis</p>
+<p class="note">Python (pandas, DuckDB) pipeline and analysis, built with Claude Code as a pair programmer. I set the questions and checked the figures against the source files. The repository also includes a tool where Claude answers plain-English questions by writing and running SQL on this data. Code and data: github.com/shippyfoxy/puerto-rico-power-analysis</p>
 """, f"Data as of {sysm.index.max():%B %Y}. Report generated by report/build_report.py.")
 
 CSS = f"""
@@ -368,6 +433,7 @@ h3{{font-size:21px;font-weight:700}}
 .lede{{font-size:25px;line-height:1.45;color:{INK2};max-width:900px}}
 .dek{{font-size:22px;line-height:1.45;color:{INK2}}}
 .note{{font-size:20px;line-height:1.5;color:{INK2}}}
+svg text{{paint-order:stroke;stroke:{BG};stroke-width:4px;stroke-linejoin:round}}
 .chart svg{{display:block;width:100%;height:auto;font-family:inherit}}
 .kpis{{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:2px solid {INK}}}
 .kpis div{{padding:26px 22px 26px 0;border-bottom:1px solid {RULE};display:flex;flex-direction:column;gap:6px}}
@@ -392,7 +458,23 @@ h3{{font-size:21px;font-weight:700}}
 ul{{padding-left:24px;display:flex;flex-direction:column;gap:10px}}li{{font-size:19px;line-height:1.5;color:{INK2}}}
 footer{{margin-top:auto;display:flex;justify-content:space-between;gap:40px;font-size:15px;line-height:1.4;color:{INK2};border-top:1px solid {RULE};padding-top:10px}}
 footer span:first-child{{max-width:720px}}.row3+footer,.toc+footer{{margin-top:22px}}footer span:last-child{{white-space:nowrap}}
-.cover h1{{margin-top:8px}}
+.cover h1{{margin-top:8px;font-size:60px}}
+ol.sum{{padding-left:0;list-style:none;counter-reset:n;display:flex;flex-direction:column;gap:0;border-top:2px solid {INK}}}
+ol.sum li{{counter-increment:n;display:grid;grid-template-columns:64px 1fr;font-size:24px;line-height:1.45;color:{INK2};padding:22px 0;border-bottom:1px solid {RULE}}}
+ol.sum li::before{{content:counter(n);font-size:44px;font-weight:800;color:{PR};line-height:1}}
+ol.sum li b{{color:{INK};display:block;font-size:26px}}
+.take{{background:#fff4f0;border-left:6px solid {PR};padding:18px 22px;font-size:21px;line-height:1.45;margin-top:auto}}
+.take b{{display:block;font-size:17px;color:{PR};margin-bottom:4px}}
+.row3+.take{{margin-top:22px}}.take+footer{{margin-top:22px}}
+.ranks{{display:flex;flex-direction:column;gap:5px}}
+.rk{{display:grid;grid-template-columns:200px 1fr 90px;gap:12px;align-items:center;font-size:19px;color:{INK2}}}
+.rk i{{height:26px;display:block}}.rk b{{display:block;height:100%;border-radius:0 3px 3px 0}}
+.rk em{{font-style:normal;text-align:right;white-space:nowrap}}.rk.hl{{color:{INK};font-weight:800}}.rk.hl em{{font-weight:800}}
+.calc{{display:grid;gap:10px;border-top:2px solid {INK};border-bottom:1px solid {RULE};padding:20px 0}}
+.calc-row,.calc-head{{display:grid;grid-template-columns:200px 1fr 40px 1fr 40px 1fr;align-items:baseline}}
+.calc-row{{font-size:30px}}.calc-row b{{font-size:44px;font-weight:800;letter-spacing:-.02em}}.calc-row .who{{font-size:22px;font-weight:700}}
+.calc-row.pr .tot{{color:{PR}}}.calc-row.us .tot{{color:{US}}}.tot{{font-size:48px;font-weight:800}}.op{{color:{INK2}}}
+.calc-head{{font-size:17px;color:{INK2};order:-1}}
 """
 
 doc = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Puerto Rico Power Report</title>

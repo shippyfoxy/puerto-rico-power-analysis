@@ -69,6 +69,40 @@ def build_eia861_reliability() -> pd.DataFrame:
     return out
 
 
+def build_state_comparison(year: int = 2025) -> pd.DataFrame:
+    """One row per state (plus DC, PR and the US): residential price, bill, usage and outage time.
+
+    Price, bill and usage come from EIA-861M. Outage time comes from the EIA-861
+    'State Totals' sheet, 'Any Standard' columns (IEEE or the utility's own method),
+    which cover more customers than the IEEE-only columns. Puerto Rico uses its
+    PREPA row (IEEE).
+    """
+    states = _eia_sheet("Monthly-States", state_col=True)
+    pr = _eia_sheet("Monthly-Ter", state_col=True)
+    us = _eia_sheet("US-YTD", state_col=False)
+    eia = pd.concat([states, pr[pr.state == "PR"], us])
+    eia = eia[(eia.sector == "residential") & (eia.date.dt.year == year)]
+    g = eia.groupby("state").agg(rev=("revenue_thousand_usd", "sum"), mwh=("sales_mwh", "sum"),
+                                 cust=("customers", "mean"), months=("date", "nunique"))
+    g = g[g.months == 12]
+    out = pd.DataFrame({
+        "price_cents_kwh": g.rev / g.mwh * 100,
+        "bill_usd_month": g.rev * 1000 / g.cust / 12,
+        "kwh_month": g.mwh * 1000 / g.cust / 12,
+    })
+    rel = pd.read_excel(RAW / f"eia861_reliability_{year}.xlsx", "State Totals", header=None, skiprows=3)
+    rel = rel[pd.to_numeric(rel[0], errors="coerce").notna()]
+    rel = rel[[1, 13, 14, 16, 17]].set_axis(["state", "saidi_all", "saifi_all", "saidi_no_med", "saifi_no_med"], axis=1)
+    rel = rel.set_index("state").apply(pd.to_numeric, errors="coerce")
+    pr_rel = build_eia861_reliability().query("year == @year").set_index("area")
+    for area, code in (("Puerto Rico", "PR"), ("US average", "US")):
+        rel.loc[code] = pr_rel.loc[area, ["saidi_all", "saifi_all", "saidi_no_med", "saifi_no_med"]].values
+    out = out.join(rel, how="left").reset_index().rename(columns={"index": "state"})
+    out.insert(1, "year", year)
+    out["date"] = pd.Timestamp(f"{year}-01-01")
+    return out
+
+
 def _preb(name: str, value_col: str, group_col: str | None) -> pd.DataFrame:
     df = pd.read_csv(RAW / f"preb_{name}.csv")
     df["date"] = pd.to_datetime(df["Date"], format="mixed")
@@ -114,7 +148,8 @@ def build_preb() -> dict[str, pd.DataFrame]:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    tables = {"eia_price_sales": build_eia(), "reliability_pr_vs_us": build_eia861_reliability(), **build_preb()}
+    tables = {"eia_price_sales": build_eia(), "reliability_pr_vs_us": build_eia861_reliability(),
+              "state_comparison": build_state_comparison(), **build_preb()}
     db_path = ROOT / "data" / "pr_power.duckdb"
     db_path.unlink(missing_ok=True)
     con = duckdb.connect(str(db_path))
