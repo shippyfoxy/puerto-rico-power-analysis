@@ -227,11 +227,11 @@ def build_us_utility_expenses() -> pd.DataFrame:
 def build_energy_burden() -> pd.DataFrame:
     """Average yearly residential electricity bill as a share of median household income.
 
-    Bill: EIA-861M 2025 (residential revenue / customers). Income: ACS 2024 1-year,
+    Bill: EIA-861M 2025 (residential revenue / customers). Income: ACS 2025 1-year,
     table B19013, the latest published. A rough measure of how heavy the bill is
     for a typical household; it is not the same as the bill of the median household.
     """
-    acs = pd.read_csv(RAW / "acs2024_b19013.dat", sep="|", dtype=str)
+    acs = pd.read_csv(RAW / "acs2025_b19013.dat", sep="|", dtype=str)
     acs = acs[acs.GEO_ID.str.match(r"^(0400000US\d\d|0100000US)$")]
     fips = {r.STATE: STATE_CODES[r.NAME] for r in
             pd.read_csv(RAW / "census_nst_est2025.csv", encoding="latin1").itertuples() if r.NAME in STATE_CODES}

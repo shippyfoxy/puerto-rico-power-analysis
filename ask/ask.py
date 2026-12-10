@@ -51,7 +51,7 @@ TABLE_NOTES = {
     "pr_generation_mix": "Puerto Rico 2025 net generation by fuel from EIA-923, with share of the total.",
     "pr_bill_components": "Parts of the Puerto Rico standard residential (GRS) price per kWh for Oct to Dec 2026, from Energy Bureau orders. "
                           "A fixed $8.00 monthly customer charge is not in this table.",
-    "energy_burden": "Per state, DC, 'PR' and 'US': median household income (ACS 2024), average home bill 2025 (EIA), and "
+    "energy_burden": "Per state, DC, 'PR' and 'US': median household income (ACS 2025), average home bill 2025 (EIA), and "
                      "burden_pct = yearly bill / median income * 100.",
     "power_dependent_medical": "HHS emPOWER, latest month: Medicare beneficiaries and those relying on electricity-dependent "
                                "medical devices, by state code ('PR', 'US' = 50 states + DC).",

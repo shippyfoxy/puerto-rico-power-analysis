@@ -404,12 +404,12 @@ page(f"""
 <p class="dek">Average yearly home electric bill in 2025 as a share of median household income. The 15 highest states, with Puerto Rico and the US average.</p>
 <div class="ranks">{rank_rows('burden_pct', 15, lambda v: f"{v:.1f}%", data=burden.burden_pct)}</div>
 <div class="row3">
-  <div><b>${fmt(burden.at['PR', 'median_household_income'])}</b>median household income in Puerto Rico, 2024</div>
-  <div><b>${fmt(burden.at['US', 'median_household_income'])}</b>US median household income, 2024</div>
-  <div><b>{q4_bill * 12 / burden.at['PR', 'median_household_income'] * 100:.0f}%</b>of median income at the Oct to Dec 2026 rate, for a typical {ex_kwh} kWh home</div>
+  <div><b>${fmt(burden.at['PR', 'median_household_income'])}</b>median household income in Puerto Rico, 2025</div>
+  <div><b>${fmt(burden.at['US', 'median_household_income'])}</b>US median household income, 2025</div>
+  <div><b>{q4_bill * 12 / burden.at['PR', 'median_household_income'] * 100:.1f}%</b>of median income at the Oct to Dec 2026 rate, for a typical {ex_kwh} kWh home</div>
 </div>
 {takeaway(f"A typical household in Puerto Rico spends {burden.at['PR', 'burden_pct']:.1f}% of its income on electricity, against {burden.at['US', 'burden_pct']:.1f}% in the US and {burden.at[second, 'burden_pct']:.1f}% in {NAMES[second]}, the highest state. Bills are lower in dollars, but incomes are about a third of the US level, so power weighs more.")}""",
-     "Sources: EIA-861M 2025 (average residential bill = revenue / customers); Census Bureau, American Community Survey 2024 1-year, table B19013 (median household income; Puerto Rico Community Survey). Average bill over median income is a rough measure, not any one household's share.")
+     "Sources: EIA-861M 2025 (average residential bill = revenue / customers); Census Bureau, American Community Survey 2025 1-year, table B19013 (median household income; Puerto Rico Community Survey). Average bill over median income is a rough measure, not any one household's share.")
 
 # 5 outage hours trend
 nm = R["saidi_no_med"] / 60
@@ -549,7 +549,7 @@ page(f"""
   <div><b>{fmt(pdm.at['PR', 'power_dependent_device_users'])}</b><span>Medicare patients who rely on electric medical equipment</span><small>{pdm.at['PR', 'share_pct']:.1f}% of Puerto Rico's Medicare patients, against {pdm.at['US', 'share_pct']:.1f}% in the US ({pd.Timestamp(pdm.at['PR', 'date']):%b %Y}). Medicare only, so the true number is higher.</small></div>
 </div>
 {takeaway(f"Puerto Rico's median household income is ${fmt(burden.at['PR', 'median_household_income'])}, about a third of the US figure. A generator, a battery or solar panels cost thousands of dollars, so households with less money have the fewest ways to protect themselves when the grid fails.")}""",
-     "Sources: George Washington University Milken Institute School of Public Health (Aug 2018); Rhodium Group, \"The World's Second Largest Blackout\" (Apr 2018); NPR and PBS reporting on the Dec 31, 2024 and Apr 16, 2025 blackouts; HHS emPOWER Map 2026 dataset; Census ACS 2024.")
+     "Sources: George Washington University Milken Institute School of Public Health (Aug 2018); Rhodium Group, \"The World's Second Largest Blackout\" (Apr 2018); NPR and PBS reporting on the Dec 31, 2024 and Apr 16, 2025 blackouts; HHS emPOWER Map 2026 dataset; Census ACS 2025.")
 
 # 12 takeaways
 page(f"""
@@ -578,7 +578,7 @@ page(f"""
   <p><b>Case NEPR-MI-2019-0007.</b> LUMA's monthly and quarterly reliability filings behind the dashboard. energia.pr.gov</p>
   <p><b>Rate orders.</b> Base charge: case NEPR-AP-2023-0003, Apr 15, 2026. Fuel, purchased power and other factors: case NEPR-MI-2020-0001, Sep 30, 2026. energia.pr.gov</p>
   <h3 style="margin-top:18px">Other public sources</h3>
-  <p><b>Census Bureau:</b> Vintage 2025 population estimates; ACS 2024 1-year, table B19013 (median household income). <b>HHS emPOWER</b> 2026 dataset. <b>CEER</b> Benchmarking Report 7.1 (Nov 2026), Annex 3. <b>GWU</b> Milken Institute Hurricane Maria mortality study (2018). <b>Rhodium Group</b>, "The World's Second Largest Blackout" (2018).</p></div>
+  <p><b>Census Bureau:</b> Vintage 2025 population estimates; ACS 2025 1-year, table B19013 (median household income). <b>HHS emPOWER</b> 2026 dataset. <b>CEER</b> Benchmarking Report 7.1 (Nov 2026), Annex 3. <b>GWU</b> Milken Institute Hurricane Maria mortality study (2018). <b>Rhodium Group</b>, "The World's Second Largest Blackout" (2018).</p></div>
 </div>
 <h3 class="sub">Terms used</h3>
 <ul>

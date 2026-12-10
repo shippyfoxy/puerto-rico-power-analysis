@@ -28,7 +28,7 @@ This is a rebuild of a Python project I first did in 2025, when I plotted EIA cu
 
 **8. Against US utilities.** At the major US investor-owned utilities, fuel and purchased power were about 29% of 2025 electric revenue (EIA Electric Power Annual Table 8.3), against 67% of the Puerto Rico price. That is roughly 4¢ per kWh in the US against 21.9¢ in Puerto Rico. US utilities kept about 19% of revenue as operating income.
 
-**9. Share of income.** The average 2025 home bill was 5.0% of Puerto Rico's median household income ($27,213, ACS 2024), against 2.2% in the US and 3.4% in Mississippi, the highest state. At the Oct to Dec 2026 rate a typical bill would take about 7%.
+**9. Share of income.** The average 2025 home bill was 4.7% of Puerto Rico's median household income ($29,272, ACS 2025), against 2.1% in the US and 3.4% in Mississippi, the highest state. At the Oct to Dec 2026 rate a typical bill would take about 6.5%.
 
 **10. Against the world.** Among the European countries in the regulators' 2024 benchmark (CEER), only Kosovo (39.5 hours) loses more time to everyday outages than Puerto Rico (36). Countries of similar size such as Lithuania, Ireland and Croatia lose about two hours or less.
 
@@ -46,7 +46,7 @@ The report pages are built by `report/build_report.py` straight from the databas
 | [EIA-861](https://www.eia.gov/electricity/data/eia861/) Reliability files, 2021 to 2025 | Annual SAIDI and SAIFI for every US utility and for PREPA, IEEE standard |
 | [EIA-923](https://www.eia.gov/electricity/data/eia923/) 2025 | Net generation for every power plant, Puerto Rico included |
 | [EIA Electric Power Annual Table 8.3](https://www.eia.gov/electricity/annual/html/epa_08_03.html) | Revenue and expenses of the major US investor-owned utilities (FERC Form 1) |
-| [Census ACS 2024 1-year, table B19013](https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/) | Median household income for every state and Puerto Rico |
+| [Census ACS 2025 1-year, table B19013](https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/) | Median household income for every state and Puerto Rico |
 | [HHS emPOWER Map dataset](https://empowerprogram.hhs.gov/) 2026 | Medicare patients who rely on electricity-dependent medical equipment |
 | [CEER Benchmarking Report 7.1](https://www.ceer.eu/) (Nov 2026), Annex 3 Table 21 | Everyday outage minutes for European countries, 2024 (entered by hand from the PDF) |
 | GWU Milken Institute (2018), Rhodium Group (2018), NPR and PBS reporting | Hurricane Maria deaths, blackout size, the 2024 and 2025 island-wide blackouts |

@@ -9,7 +9,7 @@ Sources
   plants on their own sheet. Used for generation per person.
 - EIA Electric Power Annual Table 8.3: revenue and expenses of the major US
   investor-owned utilities (from FERC Form 1). Used to compare bill makeup.
-- Census ACS 2024 1-year, table B19013 (median household income), every
+- Census ACS 2025 1-year, table B19013 (median household income), every
   state and Puerto Rico (Puerto Rico Community Survey).
 - HHS emPOWER 2026 dataset: Medicare beneficiaries who rely on electricity-
   dependent medical equipment, by state and territory.
@@ -33,8 +33,8 @@ EIA861_URL = "https://www.eia.gov/electricity/data/eia861/{folder}zip/f861{year}
 PREB_DASH = "https://dashboard.energia.pr.gov"
 EIA923_URL = "https://www.eia.gov/electricity/data/eia923/xls/f923_2025.zip"
 EPA_83_URL = "https://www.eia.gov/electricity/annual/html/epa_08_03.html"
-ACS_B19013_URL = ("https://www2.census.gov/programs-surveys/acs/summary_file/2024/"
-                  "table-based-SF/data/1YRData/acsdt1y2024-b19013.dat")
+ACS_B19013_URL = ("https://www2.census.gov/programs-surveys/acs/summary_file/2025/"
+                  "table-based-SF/data/1YRData/acsdt1y2025-b19013.dat")
 EMPOWER_URL = "https://empowerprogram.hhs.gov/2026_HHSemPOWERMapHistoricalDataset.xlsx"
 CENSUS_URL = ("https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/"
               "state/totals/NST-EST2025-ALLDATA.csv")
@@ -148,7 +148,7 @@ if __name__ == "__main__":
     fetch_eia923()
     fetch_census()
     fetch_epa_83()
-    fetch_simple(ACS_B19013_URL, "acs2024_b19013.dat")
+    fetch_simple(ACS_B19013_URL, "acs2025_b19013.dat")
     fetch_simple(EMPOWER_URL, "hhs_empower_2026.xlsx")
     for button in PREB_EXPORTS:
         fetch_preb(button)
