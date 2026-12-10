@@ -194,6 +194,35 @@ def build_bill_components() -> pd.DataFrame:
     return out
 
 
+
+def build_us_utility_expenses() -> pd.DataFrame:
+    """Revenue and expenses of the major US investor-owned utilities, million USD, by year.
+
+    EIA Electric Power Annual Table 8.3 (FERC Form 1). The page splits the years over
+    two tables; leading dots in the labels show the nesting and are stripped here.
+    """
+    tables = pd.read_html(RAW / "eia_epa_08_03.html")
+    parts = [t.set_index("Description") for t in tables if "Description" in t.columns]
+    wide = pd.concat([t.reset_index(drop=True) for t in parts], axis=1)
+    labels = [str(i).lstrip(".") for i in parts[0].index]
+    # Some labels repeat under different parents; name them by position so each row is unique.
+    seen = {}
+    for i, lab in enumerate(labels):
+        seen[lab] = seen.get(lab, 0) + 1
+        if seen[lab] > 1 or lab == "Other":
+            parent = {"Electric Utility": "expenses", "Other Utility": "expenses", "Other": "production"}[lab]
+            labels[i] = f"{lab} ({parent})"
+        elif lab in ("Electric Utility", "Other Utility"):
+            labels[i] = f"{lab} (revenue)"
+    wide.index = labels
+    out = wide.reset_index().melt(id_vars="index", var_name="year", value_name="million_usd")
+    out = out.rename(columns={"index": "item"})
+    out["year"] = out.year.astype(int)
+    out["million_usd"] = pd.to_numeric(out.million_usd, errors="coerce")
+    out["date"] = pd.to_datetime(out.year.astype(str) + "-01-01")
+    return out
+
+
 def _preb(name: str, value_col: str, group_col: str | None) -> pd.DataFrame:
     df = pd.read_csv(RAW / f"preb_{name}.csv")
     df["date"] = pd.to_datetime(df["Date"], format="mixed")
@@ -243,7 +272,8 @@ if __name__ == "__main__":
               "state_comparison": build_state_comparison(),
               "generation_per_person": build_generation_per_person(),
               "pr_generation_mix": build_pr_generation_mix(),
-              "pr_bill_components": build_bill_components(), **build_preb()}
+              "pr_bill_components": build_bill_components(),
+              "us_utility_expenses": build_us_utility_expenses(), **build_preb()}
     db_path = ROOT / "data" / "pr_power.duckdb"
     db_path.unlink(missing_ok=True)
     con = duckdb.connect(str(db_path))

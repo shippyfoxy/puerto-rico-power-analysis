@@ -51,6 +51,9 @@ TABLE_NOTES = {
     "pr_generation_mix": "Puerto Rico 2025 net generation by fuel from EIA-923, with share of the total.",
     "pr_bill_components": "Parts of the Puerto Rico standard residential (GRS) price per kWh for Oct to Dec 2026, from Energy Bureau orders. "
                           "A fixed $8.00 monthly customer charge is not in this table.",
+    "us_utility_expenses": "EIA Electric Power Annual Table 8.3: revenue and expenses of the major US investor-owned utilities, "
+                           "million USD, 2015-2025. Items under electric operations include 'Cost of Fuel', 'Purchased Power', "
+                           "'Transmission', 'Distribution', 'Depreciation'; 'Electric Utility (revenue)' and 'Electric Utility (expenses)' are the totals.",
 }
 
 

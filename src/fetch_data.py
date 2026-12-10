@@ -7,6 +7,8 @@ Sources
   and PREPA (IEEE standard), used to compare Puerto Rico with the US average.
 - EIA-923 (2025, final): net generation for every power plant, Puerto Rico's
   plants on their own sheet. Used for generation per person.
+- EIA Electric Power Annual Table 8.3: revenue and expenses of the major US
+  investor-owned utilities (from FERC Form 1). Used to compare bill makeup.
 - Census Bureau population estimates (Vintage 2025) for states and Puerto Rico.
 - Puerto Rico Energy Bureau (PREB) performance dashboard, dashboard.energia.pr.gov:
   the CSV exports behind its download buttons (LUMA and Genera PR filings).
@@ -26,6 +28,7 @@ EIA861_YEARS = range(2021, 2026)  # earlier files use a different header layout
 EIA861_URL = "https://www.eia.gov/electricity/data/eia861/{folder}zip/f861{year}.zip"
 PREB_DASH = "https://dashboard.energia.pr.gov"
 EIA923_URL = "https://www.eia.gov/electricity/data/eia923/xls/f923_2025.zip"
+EPA_83_URL = "https://www.eia.gov/electricity/annual/html/epa_08_03.html"
 CENSUS_URL = ("https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/"
               "state/totals/NST-EST2025-ALLDATA.csv")
 
@@ -90,6 +93,12 @@ def fetch_eia923() -> None:
     print(f"EIA-923 2025 -> {out.name}")
 
 
+def fetch_epa_83() -> None:
+    out = RAW / "eia_epa_08_03.html"
+    urllib.request.urlretrieve(EPA_83_URL, out)
+    print(f"EIA Electric Power Annual 8.3 -> {out.name}")
+
+
 def fetch_census() -> None:
     out = RAW / "census_nst_est2025.csv"
     urllib.request.urlretrieve(CENSUS_URL, out)
@@ -125,5 +134,6 @@ if __name__ == "__main__":
     fetch_eia861_reliability()
     fetch_eia923()
     fetch_census()
+    fetch_epa_83()
     for button in PREB_EXPORTS:
         fetch_preb(button)

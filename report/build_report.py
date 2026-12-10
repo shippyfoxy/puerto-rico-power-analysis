@@ -58,7 +58,12 @@ cust = sql("select avg(customers) as c from eia_price_sales where state = 'PR' a
 
 bill_parts = sql("select * from pr_bill_components")
 gpp = sql("select * from generation_per_person").set_index("state")
+usx = sql("select item, million_usd from us_utility_expenses where year = 2025").set_index("item").million_usd
+us_all_price = sql("""select sum(revenue_thousand_usd) / sum(sales_mwh) * 100 as c from eia_price_sales
+                      where state = 'US' and sector = 'total' and year(date) = 2025""").c[0]
 gmix = sql("select * from pr_generation_mix where generation_mwh > 0 order by generation_mwh desc")
+
+fossil = gmix[gmix.fuel.isin(["Natural gas", "Fuel oil (heavy)", "Coal", "Diesel"])].share.sum() * 100
 
 LAST = 2025
 k_price = P["cents"].loc[LAST]
@@ -335,6 +340,54 @@ page(f"""
 {takeaway(f"The bill has no 70% markup. What is true is that fuel and purchased power make up {pass_through / kwh_rate * 100:.0f}% of the price per kWh, and the Energy Bureau passes those costs to customers at cost, reviewed every three months. The part that pays for running the grid and the plants, including LUMA's fee, is the base charge: {bp.at['Base energy charge', 'cents_per_kwh']:.1f}¢, or {bp.at['Base energy charge', 'cents_per_kwh'] / kwh_rate * 100:.0f}%. Because most of the price is imported fuel, bills rise and fall with world oil and gas prices.")}""",
      "Sources: Puerto Rico Energy Bureau, Resolution and Order of Sep 30, 2026, case NEPR-MI-2020-0001 (fuel, purchased power, CILT, subsidies, EE factors); final rate order of Apr 15, 2026, case NEPR-AP-2023-0003 (base charge). Standard residential rate (GRS), customers without subsidy.")
 
+# 6 bill makeup vs US utilities
+rev = usx["Electric Utility (revenue)"]
+us_parts = [
+    ("Fuel", usx["Cost of Fuel"]),
+    ("Purchased power", usx["Purchased Power"]),
+    ("Grid and customer service", usx[["Transmission", "Distribution", "Customer Accounts", "Customer Service", "Sales"]].sum()),
+    ("Running plants, not fuel", usx["Other (production)"]),
+    ("Upkeep and administration", usx[["Maintenance", "Administrative and General"]].sum()),
+    ("Depreciation", usx["Depreciation"]),
+    ("Taxes", usx["Taxes and Other"]),
+    ("Operating income (profit)", rev - usx["Electric Utility (expenses)"]),
+]
+us_share = {k: v / rev * 100 for k, v in us_parts}
+us_fp = us_share["Fuel"] + us_share["Purchased power"]
+pr_share = {"Fuel": bp.at["Fuel (FCA)", "cents_per_kwh"] / kwh_rate * 100,
+            "Purchased power": bp.at["Purchased power (PPCA)", "cents_per_kwh"] / kwh_rate * 100}
+pr_fp = pr_share["Fuel"] + pr_share["Purchased power"]
+
+
+def stack_bar(fuel, pp):
+    rest = 100 - fuel - pp
+    return (f'<div class="stack sm"><b style="width:{fuel:.2f}%;background:{PR}"><span>{fuel:.0f}%</span></b>'
+            f'<b style="width:{pp:.2f}%;background:#c95b78"><span>{pp:.0f}%</span></b>'
+            f'<b style="width:{rest:.2f}%;background:{INK2}"><span>{rest:.0f}%</span></b></div>')
+
+
+us_rows = "".join(f'<div class="hb"><span>{esc(k)}</span><i><b style="width:{v / 25 * 100:.1f}%;background:{US}"></b></i><em>{v:.0f}%</em></div>'
+                  for k, v in us_share.items())
+us_fp_cents = us_all_price * us_fp / 100
+page(f"""
+<div class="kicker">Cost · against US utilities</div>
+<h2>Fuel and purchased power: {pr_fp:.0f}% of the price in Puerto Rico, {us_fp:.0f}% at US utilities</h2>
+<p class="dek">Puerto Rico: home price per kWh, Oct to Dec 2026. US: revenue of the major investor-owned utilities, 2025.</p>
+<div class="cmp">
+  <div class="cmp-row"><span>Puerto Rico</span>{stack_bar(pr_share['Fuel'], pr_share['Purchased power'])}</div>
+  <div class="cmp-row"><span>US utilities</span>{stack_bar(us_share['Fuel'], us_share['Purchased power'])}</div>
+  <div class="stack-key"><span style="color:{PR}">Fuel</span><span style="color:#c95b78">Purchased power</span><span>Everything else</span></div>
+</div>
+<div class="row3">
+  <div><b>{pass_through:.1f}¢</b>per kWh for fuel and purchased power in Puerto Rico</div>
+  <div><b>about {us_fp_cents:.0f}¢</b>per kWh at US utilities ({us_fp:.0f}% of the {us_all_price:.1f}¢ US average price, 2025)</div>
+  <div><b>{pass_through / us_fp_cents:.0f}x</b>more per kWh for fuel and purchased power in Puerto Rico</div>
+</div>
+<h3 class="sub">Where a US utility's revenue goes, 2025</h3>
+<div class="mix us">{us_rows}</div>
+{takeaway(f"Most states run on pipeline gas, coal, nuclear, hydro and wind, so fuel is a small part of the bill. Puerto Rico ships in oil, gas and coal for {fossil:.0f}% of its power, as does Hawaii, the most expensive state. US utilities also keep about {us_share['Operating income (profit)']:.0f}% as operating income; Puerto Rico's public system pays its private operators a fee from the base charge.")}""",
+     "Sources: EIA Electric Power Annual Table 8.3 (major investor-owned utilities, FERC Form 1, 2025); EIA-861M (US price, all sectors); Energy Bureau rate orders. US cents = share x average price, an estimate. A national benchmark, not any one state.")
+
 # 5 outage hours trend
 nm = R["saidi_no_med"] / 60
 page(f"""
@@ -377,7 +430,7 @@ page(f"""
 <h2>Utuado customers lost {reg.at['Utuado', 2026]:.0f} hours to grid outages in the year to June 2026, five times as many as Guayama</h2>
 <p class="dek">Hours without power per customer, by region of LUMA, the private company that has run the grid since June 2021. Fiscal years run July to June. Darker means more hours.</p>
 <div class="chart">{heatmap(reg, 650)}</div>
-{takeaway(f"Island-wide it was {sys_fy[2026]:.1f} hours in FY2026, the most since LUMA took over. These figures count grid outages only, so they are lower than the {k_hours['Puerto Rico']:.0f} hours on page 6, which also counts power plant shortfalls.")}""",
+{takeaway(f"Island-wide it was {sys_fy[2026]:.1f} hours in FY2026, the most since LUMA took over. These figures count grid outages only, so they are lower than the {k_hours['Puerto Rico']:.0f} hours on page 7, which also counts power plant shortfalls.")}""",
      "Source: Puerto Rico Energy Bureau dashboard, Monthly SAIDI (T&D) by region as filed by LUMA. Grid-caused outages only, so lower than the EIA totals. Toa Baja reported from July 2024.")
 
 # 9 trend
@@ -400,7 +453,6 @@ g_pr, g_us = gpp.loc["PR"], gpp.loc["US"]
 g_rank = int(gpp.drop(index="US").gen_mwh_per_person.rank(ascending=False)["PR"])
 u_rank = int(gpp.drop(index="US").use_mwh_per_person.rank(ascending=False)["PR"])
 assert u_rank == 52, u_rank
-fossil = gmix[gmix.fuel.isin(["Natural gas", "Fuel oil (heavy)", "Coal", "Diesel"])].share.sum() * 100
 mixbars = hbars([(r.fuel, r.share * 100) for r in gmix.itertuples()], PR, lambda v: f"{v:.0f}%" if v >= 1 else f"{v:.1f}%", 50)
 page(f"""
 <div class="kicker">Supply · generation per person</div>
@@ -470,12 +522,14 @@ page(f"""
   <div><h3>U.S. Energy Information Administration</h3>
   <p><b>EIA-861M, sales_revenue.xlsx.</b> Monthly revenue, sales, customers and price by sector for every state, Puerto Rico and the US. eia.gov/electricity/data/eia861m</p>
   <p><b>EIA-861 Reliability files, 2021 to 2025.</b> Yearly outage measures for every utility and state, and for PREPA. eia.gov/electricity/data/eia861</p>
-  <p><b>EIA-923, 2025.</b> Net generation for every power plant, Puerto Rico included. eia.gov/electricity/data/eia923</p>
-  <p><b>Census Bureau, Vintage 2025 population estimates</b> for states and Puerto Rico. census.gov</p></div>
+  <p><b>Electric Power Annual, Table 8.3.</b> Revenue and expenses of the major investor-owned utilities, 2025. eia.gov/electricity/annual</p>
+  <p><b>EIA-923, 2025.</b> Net generation for every power plant, Puerto Rico included. eia.gov/electricity/data/eia923</p></div>
   <div><h3>Puerto Rico Energy Bureau (NEPR)</h3>
   <p><b>Performance dashboard exports.</b> LUMA's monthly outage measures by region, peak demand, plant availability, renewable share, rooftop solar and batteries. dashboard.energia.pr.gov</p>
   <p><b>Case NEPR-MI-2019-0007.</b> LUMA's monthly and quarterly reliability filings behind the dashboard. energia.pr.gov</p>
-  <p><b>Rate orders.</b> Base charge: case NEPR-AP-2023-0003, Apr 15, 2026. Fuel, purchased power and other factors: case NEPR-MI-2020-0001, Sep 30, 2026. energia.pr.gov</p></div>
+  <p><b>Rate orders.</b> Base charge: case NEPR-AP-2023-0003, Apr 15, 2026. Fuel, purchased power and other factors: case NEPR-MI-2020-0001, Sep 30, 2026. energia.pr.gov</p>
+  <h3 style="margin-top:22px">Census Bureau</h3>
+  <p><b>Vintage 2025 population estimates</b> for states and Puerto Rico. census.gov</p></div>
 </div>
 <h3 class="sub">Terms used</h3>
 <ul>
@@ -487,7 +541,7 @@ page(f"""
 </ul>
 <h3 class="sub">How it was built</h3>
 <p class="note">Python (pandas, DuckDB) pipeline and analysis, built with Claude Code as a pair programmer. I set the questions and checked the figures against the source files. The repository also includes a tool where Claude answers plain-English questions by writing and running SQL on this data. Code and data: github.com/shippyfoxy/puerto-rico-power-analysis</p>
-""", f"Data as of {sysm.index.max():%B %Y}. Report generated by report/build_report.py.")
+""", f"Data as of {sysm.index.max():%B %Y}. Report generated by report/build_report.py.", "srcpage")
 
 CSS = f"""
 @page{{size:1080px 1350px;margin:0}}
@@ -551,6 +605,10 @@ ol.sum li b{{color:{INK};display:block;font-size:26px}}
 .br i{{width:18px;height:18px;border-radius:3px}}.br small{{display:block;color:{INK2};font-size:17px}}
 .br em{{font-style:normal;text-align:right;font-weight:700}}.br.head{{font-size:16px;color:{INK2};padding:8px 0}}.br.head em{{font-weight:400}}
 .br.tot{{border-bottom:2px solid {INK};font-size:23px}}.br.tot em{{color:{PR};font-weight:800}}
+.cmp{{display:flex;flex-direction:column;gap:14px}}.cmp-row{{display:grid;grid-template-columns:170px 1fr;align-items:center;font-size:22px;font-weight:700}}
+.stack.sm{{height:54px;margin:0}}.cmp .stack-key{{margin:0 0 0 170px}}
+.srcpage{{gap:16px}}.srcpage .src p{{font-size:17px;margin-top:8px}}.srcpage li,.srcpage .note{{font-size:17px}}.srcpage ul{{gap:6px}}
+.mix.us .hb{{grid-template-columns:300px 1fr 70px}}.mix.us{{gap:4px}}
 .mix{{display:flex;flex-direction:column;gap:6px}}.mix .hb{{grid-template-columns:220px 1fr 70px}}
 """
 
