@@ -170,8 +170,11 @@ def heatmap(df, h):
                 body += f'<rect x="{x + 2}" y="{y + 2}" width="{cw - 4}" height="{rh - 4}" fill="none" stroke="{RULE}" stroke-dasharray="4 4"/>'
                 body += text(x + cw / 2, y + rh / 2 + 6, "not reported", 15, INK2, "middle")
                 continue
-            body += f'<rect x="{x + 2}" y="{y + 2}" width="{cw - 4}" height="{rh - 4}" rx="3" fill="{col(v)}"/>'
-            body += text(x + cw / 2, y + rh / 2 + 7, fmt(v), 19, "#ffffff" if v > vmax * .45 else INK, "middle", 600)
+            fill = col(v)
+            body += f'<rect x="{x + 2}" y="{y + 2}" width="{cw - 4}" height="{rh - 4}" rx="3" fill="{fill}"/>'
+            # No halo inside cells: the pink outline smudged white numbers on dark cells.
+            ink = "#ffffff" if ramp.index(fill) >= 3 else INK
+            body += text(x + cw / 2, y + rh / 2 + 7, fmt(v), 19, ink, "middle", 600, halo=None)
     return svg(W, h, body)
 
 
