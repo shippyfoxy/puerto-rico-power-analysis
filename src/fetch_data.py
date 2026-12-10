@@ -5,6 +5,9 @@ Sources
   price by sector for every US state and territory, Puerto Rico included.
 - EIA-861 annual "Reliability_<year>.xlsx": SAIDI/SAIFI for every US utility
   and PREPA (IEEE standard), used to compare Puerto Rico with the US average.
+- EIA-923 (2025, final): net generation for every power plant, Puerto Rico's
+  plants on their own sheet. Used for generation per person.
+- Census Bureau population estimates (Vintage 2025) for states and Puerto Rico.
 - Puerto Rico Energy Bureau (PREB) performance dashboard, dashboard.energia.pr.gov:
   the CSV exports behind its download buttons (LUMA and Genera PR filings).
 
@@ -22,6 +25,9 @@ EIA_URL = "https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx"
 EIA861_YEARS = range(2021, 2026)  # earlier files use a different header layout
 EIA861_URL = "https://www.eia.gov/electricity/data/eia861/{folder}zip/f861{year}.zip"
 PREB_DASH = "https://dashboard.energia.pr.gov"
+EIA923_URL = "https://www.eia.gov/electricity/data/eia923/xls/f923_2025.zip"
+CENSUS_URL = ("https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/"
+              "state/totals/NST-EST2025-ALLDATA.csv")
 
 # Download-button ids on the PREB dashboard and what each one returns.
 PREB_EXPORTS = {
@@ -69,6 +75,27 @@ def fetch_eia861_reliability() -> None:
         print(f"EIA-861 {year} -> {out.name}")
 
 
+def fetch_eia923() -> None:
+    """Pull the generation-and-fuel workbook out of the EIA-923 zip."""
+    import io
+    import zipfile
+    with urllib.request.urlopen(EIA923_URL, timeout=300) as r:
+        blob = r.read()
+    if blob[:2] != b"PK":
+        raise RuntimeError("EIA-923 zip not found (got a web page instead)")
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        name = next(n for n in z.namelist() if "Schedules_2_3_4_5" in n)
+        out = RAW / "eia923_2025.xlsx"
+        out.write_bytes(z.read(name))
+    print(f"EIA-923 2025 -> {out.name}")
+
+
+def fetch_census() -> None:
+    out = RAW / "census_nst_est2025.csv"
+    urllib.request.urlretrieve(CENSUS_URL, out)
+    print(f"Census population -> {out.name}")
+
+
 def fetch_preb(button: str) -> None:
     """Ask the dashboard's Dash backend for the file a download button returns."""
     body = {
@@ -96,5 +123,7 @@ if __name__ == "__main__":
     RAW.mkdir(parents=True, exist_ok=True)
     fetch_eia()
     fetch_eia861_reliability()
+    fetch_eia923()
+    fetch_census()
     for button in PREB_EXPORTS:
         fetch_preb(button)

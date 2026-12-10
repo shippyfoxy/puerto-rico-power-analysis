@@ -45,6 +45,12 @@ TABLE_NOTES = {
     "rooftop_solar_by_area": "Installed distributed (mostly rooftop) solar in MW by LUMA area, cumulative. area 'Total' is the island.",
     "battery_by_municipality": "Installed battery storage in kWh by municipality, cumulative, from 2021-06. municipality 'Total' is the island.",
     "generation_by_plant": "Monthly generation in GWh by power plant and unit type, reported by the generation operator.",
+    "generation_per_person": "2025, one row per state code (50 states, DC, 'PR', and 'US' = 50 states + DC). generation_mwh from EIA-923 "
+                             "(plants 1 MW and up, no rooftop solar), population from Census Vintage 2025, retail_sales_mwh from EIA-861M "
+                             "(all sectors). gen_mwh_per_person and use_mwh_per_person are per resident. EIA's Puerto Rico plant data may be incomplete.",
+    "pr_generation_mix": "Puerto Rico 2025 net generation by fuel from EIA-923, with share of the total.",
+    "pr_bill_components": "Parts of the Puerto Rico standard residential (GRS) price per kWh for Oct to Dec 2026, from Energy Bureau orders. "
+                          "A fixed $8.00 monthly customer charge is not in this table.",
 }
 
 

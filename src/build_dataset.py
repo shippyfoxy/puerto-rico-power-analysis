@@ -103,6 +103,97 @@ def build_state_comparison(year: int = 2025) -> pd.DataFrame:
     return out
 
 
+STATE_CODES = {
+    "Alabama": "AL", "Alaska": "AK", "Arizona": "AZ", "Arkansas": "AR", "California": "CA", "Colorado": "CO",
+    "Connecticut": "CT", "Delaware": "DE", "District of Columbia": "DC", "Florida": "FL", "Georgia": "GA",
+    "Hawaii": "HI", "Idaho": "ID", "Illinois": "IL", "Indiana": "IN", "Iowa": "IA", "Kansas": "KS",
+    "Kentucky": "KY", "Louisiana": "LA", "Maine": "ME", "Maryland": "MD", "Massachusetts": "MA",
+    "Michigan": "MI", "Minnesota": "MN", "Mississippi": "MS", "Missouri": "MO", "Montana": "MT",
+    "Nebraska": "NE", "Nevada": "NV", "New Hampshire": "NH", "New Jersey": "NJ", "New Mexico": "NM",
+    "New York": "NY", "North Carolina": "NC", "North Dakota": "ND", "Ohio": "OH", "Oklahoma": "OK",
+    "Oregon": "OR", "Pennsylvania": "PA", "Rhode Island": "RI", "South Carolina": "SC", "South Dakota": "SD",
+    "Tennessee": "TN", "Texas": "TX", "Utah": "UT", "Vermont": "VT", "Virginia": "VA", "Washington": "WA",
+    "West Virginia": "WV", "Wisconsin": "WI", "Wyoming": "WY", "Puerto Rico": "PR",
+}
+EIA923_GEN = "Net Generation\n(Megawatthours)"
+
+
+def build_generation_per_person(year: int = 2025) -> pd.DataFrame:
+    """Power plant output and electricity use per resident, for each state, DC, PR and the US.
+
+    Generation is EIA-923 net generation from utility-scale plants (1 MW and up), so
+    rooftop solar is not in it for any state. Use is EIA-861M retail sales, all sectors.
+    A state that generates more than it uses exports power to its neighbors.
+    """
+    path = RAW / f"eia923_{year}.xlsx"
+    gen = {}
+    for sheet in ("Page 1 Generation and Fuel Data", "Page 1 Puerto Rico"):
+        raw = pd.read_excel(path, sheet, header=None, nrows=12)
+        hdr = raw.index[raw[0].astype(str).str.strip() == "Plant Id"][0]
+        df = pd.read_excel(path, sheet, header=hdr)
+        df[EIA923_GEN] = pd.to_numeric(df[EIA923_GEN], errors="coerce")
+        gen.update(df.groupby("Plant State")[EIA923_GEN].sum().to_dict())
+    gen = pd.Series(gen, name="generation_mwh")
+    gen = gen[gen.index.isin(STATE_CODES.values())]
+
+    pop = pd.read_csv(RAW / "census_nst_est2025.csv", encoding="latin1")
+    pop = pop[pop.NAME.isin(STATE_CODES)].assign(state=lambda d: d.NAME.map(STATE_CODES))
+    pop = pop.set_index("state")[f"POPESTIMATE{year}"].rename("population")
+
+    states = _eia_sheet("Monthly-States", state_col=True)
+    pr = _eia_sheet("Monthly-Ter", state_col=True)
+    eia = pd.concat([states, pr[pr.state == "PR"]])
+    use = eia[(eia.sector == "total") & (eia.date.dt.year == year)].groupby("state").sales_mwh.sum()
+
+    out = pd.concat([gen, pop, use.rename("retail_sales_mwh")], axis=1).dropna()
+    fifty = out.drop(index="PR")  # 50 states + DC
+    out.loc["US"] = fifty.sum()
+    out["gen_mwh_per_person"] = out.generation_mwh / out.population
+    out["use_mwh_per_person"] = out.retail_sales_mwh / out.population
+    out = out.reset_index().rename(columns={"index": "state"})
+    out.insert(1, "year", year)
+    out["date"] = pd.Timestamp(f"{year}-01-01")
+    return out
+
+
+def build_pr_generation_mix(year: int = 2025) -> pd.DataFrame:
+    """Puerto Rico net generation by fuel, from the EIA-923 Puerto Rico sheet."""
+    path = RAW / f"eia923_{year}.xlsx"
+    df = pd.read_excel(path, "Page 1 Puerto Rico", header=6)
+    df[EIA923_GEN] = pd.to_numeric(df[EIA923_GEN], errors="coerce")
+    names = {"NG": "Natural gas", "RFO": "Fuel oil (heavy)", "DFO": "Diesel", "BIT": "Coal",
+             "SUN": "Solar (utility-scale)", "WND": "Wind", "WAT": "Hydro"}
+    df["fuel"] = df["Reported\nFuel Type Code"].map(names).fillna("Other")
+    out = df.groupby("fuel")[EIA923_GEN].sum().clip(lower=0).rename("generation_mwh").reset_index()
+    out["share"] = out.generation_mwh / out.generation_mwh.sum()
+    out.insert(0, "year", year)
+    out["date"] = pd.Timestamp(f"{year}-01-01")
+    return out.sort_values("generation_mwh", ascending=False)
+
+
+def build_bill_components() -> pd.DataFrame:
+    """What a Puerto Rico residential (GRS) customer pays per kWh, October to December 2026.
+
+    Entered by hand from the Energy Bureau's orders, because they are published as PDFs:
+    - Base energy charge: final rate order, case NEPR-AP-2023-0003 (April 15, 2026).
+    - FCA and PPCA: Resolution and Order, case NEPR-MI-2020-0001 (September 30, 2026).
+    - CILT, SUBA and EE: same case, set June 30, 2026, for July 2026 to June 2027.
+    A fixed customer charge of $8.00 a month is added on top of these.
+    """
+    rows = [
+        ("Fuel (FCA)", "Fuel burned in the power plants, passed through at cost", 17.3576),
+        ("Purchased power (PPCA)", "Power bought from private plants (EcoEléctrica, AES, solar and wind farms)", 4.5090),
+        ("Base energy charge", "Running the grid and the plants: LUMA, Genera PR, PREPA", 8.6480),
+        ("Subsidies (SUBA)", "Discounts for low-income and other subsidized customers", 1.4338 + 0.0865),
+        ("Municipalities (CILT)", "Power given to towns instead of taxes", 0.7386),
+        ("Energy efficiency (EE)", "Efficiency programs", 0.0853),
+    ]
+    out = pd.DataFrame(rows, columns=["component", "what_it_pays_for", "cents_per_kwh"])
+    out["share_of_kwh_price"] = out.cents_per_kwh / out.cents_per_kwh.sum()
+    out["date"] = pd.Timestamp("2026-10-01")
+    return out
+
+
 def _preb(name: str, value_col: str, group_col: str | None) -> pd.DataFrame:
     df = pd.read_csv(RAW / f"preb_{name}.csv")
     df["date"] = pd.to_datetime(df["Date"], format="mixed")
@@ -149,7 +240,10 @@ def build_preb() -> dict[str, pd.DataFrame]:
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     tables = {"eia_price_sales": build_eia(), "reliability_pr_vs_us": build_eia861_reliability(),
-              "state_comparison": build_state_comparison(), **build_preb()}
+              "state_comparison": build_state_comparison(),
+              "generation_per_person": build_generation_per_person(),
+              "pr_generation_mix": build_pr_generation_mix(),
+              "pr_bill_components": build_bill_components(), **build_preb()}
     db_path = ROOT / "data" / "pr_power.duckdb"
     db_path.unlink(missing_ok=True)
     con = duckdb.connect(str(db_path))

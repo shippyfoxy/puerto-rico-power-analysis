@@ -56,6 +56,10 @@ batt = sql("select date, battery_kwh / 1000 as v from battery_by_municipality wh
 mix = sql("""select unit_type, sum(generation_gwh) as g from generation_by_plant where year(date) = 2025 group by 1 order by g desc""")
 cust = sql("select avg(customers) as c from eia_price_sales where state = 'PR' and sector = 'total' and year(date) = 2025").c[0]
 
+bill_parts = sql("select * from pr_bill_components")
+gpp = sql("select * from generation_per_person").set_index("state")
+gmix = sql("select * from pr_generation_mix where generation_mwh > 0 order by generation_mwh desc")
+
 LAST = 2025
 k_price = P["cents"].loc[LAST]
 prem = (k_price.PR / k_price.US - 1) * 100
@@ -257,9 +261,9 @@ page(f"""
   <div><b>{fmt(solar.iloc[-1])} MW</b><span>of rooftop solar installed by Sep 2026</span><small>{solar.iloc[-1] / solar.iloc[0]:.0f} times the 2019 level</small></div>
 </div>
 <div class="toc">
-  <div><b>Cost</b>What a kWh costs, how Puerto Rico ranks among the states, and why the monthly bill is lower</div>
+  <div><b>Cost</b>What a kWh costs, how Puerto Rico ranks among the states, why the bill is lower, and what is in it</div>
   <div><b>Reliability</b>Outage hours against every state, how often outages happen, and which regions get the most</div>
-  <div><b>Supply</b>How much power plant capacity is ready to run, and the rise of rooftop solar</div>
+  <div><b>Supply</b>How much power is made per person, how much plant capacity is ready to run, and rooftop solar</div>
 </div>""", "Sources: U.S. EIA (EIA-861M, EIA-861) and Puerto Rico Energy Bureau performance dashboard. Full list on the last page. All figures are per customer or per kWh, so they compare fairly across places of any size.", "cover")
 
 # 2 price over time
@@ -303,6 +307,34 @@ page(f"""
 {takeaway(f"Puerto Rico homes use less electricity than homes in any state ({k_kwh.PR:.0f} kWh a month; the lowest state, California, uses {st.at['CA', 'kwh_month']:.0f}). Likely reasons include smaller homes, almost no need for heating, and rooftop solar, which cuts what homes buy from the grid. If a Puerto Rico home used as much as the average US home, its bill would be about ${k_kwh.US * k_price.PR / 100:.0f} a month. Since 2015 the Puerto Rico bill is up about {round((k_bill.PR / P['bill'].loc[2015, 'PR'] - 1) * 10) * 10:.0f}%: the price per kWh rose {(P['cents'].loc[2025, 'PR'] / P['cents'].loc[2015, 'PR'] - 1) * 100:.0f}% and use per home rose {(k_kwh.PR / P['kwh'].loc[2015, 'PR'] - 1) * 100:.0f}%.")}""",
      "Source: EIA-861M. Usage = residential kWh sold / residential customers / 12. Bill = residential revenue / customers / 12. Rooftop solar output used at home does not appear in sales.")
 
+# 5 what is in the bill
+bp = bill_parts.set_index("component")
+kwh_rate = bp.cents_per_kwh.sum()
+pass_through = bp.cents_per_kwh[["Fuel (FCA)", "Purchased power (PPCA)"]].sum()
+FIXED = 8.0
+ex_kwh = round(k_kwh.PR / 10) * 10
+ex_bill = ex_kwh * kwh_rate / 100 + FIXED
+seg_colors = {"Fuel (FCA)": PR, "Purchased power (PPCA)": "#c95b78", "Base energy charge": INK2}
+other = bp.cents_per_kwh.drop(list(seg_colors)).sum()
+segs = [(k, bp.at[k, "cents_per_kwh"], c) for k, c in seg_colors.items()] + [("Other charges", other, "#c9a59b")]
+stack = "".join(f'<b style="width:{v / kwh_rate * 100:.2f}%;background:{c}"><span>{v / kwh_rate * 100:.0f}%</span></b>' for _, v, c in segs)
+rows = ""
+for k, r in bp.iterrows():
+    c = seg_colors.get(k, "#c9a59b")
+    rows += (f'<div class="br"><i style="background:{c}"></i><span><b>{esc(k)}</b><small>{esc(r.what_it_pays_for)}</small></span>'
+             f'<em>{r.cents_per_kwh:.2f}¢</em><em>${ex_kwh * r.cents_per_kwh / 100:.2f}</em></div>')
+rows += f'<div class="br"><i style="background:{RULE}"></i><span><b>Fixed customer charge</b><small>Same every month, whatever you use</small></span><em>$8/mo</em><em>${FIXED:.2f}</em></div>'
+rows += f'<div class="br tot"><i></i><span><b>Total</b></span><em>{kwh_rate:.2f}¢</em><em>${ex_bill:.2f}</em></div>'
+page(f"""
+<div class="kicker">Cost · what is in the bill</div>
+<h2>About two-thirds of every kWh pays for fuel and power bought from private plants</h2>
+<p class="dek">What a Puerto Rico home pays per kWh from October to December 2026, set by the Energy Bureau, and what each part adds to a bill for {ex_kwh} kWh, the typical home's monthly use.</p>
+<div class="stack">{stack}</div>
+<div class="stack-key"><span style="color:{PR}">Fuel</span><span style="color:#c95b78">Purchased power</span><span>Base charge</span><span>Other</span></div>
+<div class="brs"><div class="br head"><i></i><span></span><em>per kWh</em><em>{ex_kwh} kWh bill</em></div>{rows}</div>
+{takeaway(f"The bill has no 70% markup. What is true is that fuel and purchased power make up {pass_through / kwh_rate * 100:.0f}% of the price per kWh, and the Energy Bureau passes those costs to customers at cost, reviewed every three months. The part that pays for running the grid and the plants, including LUMA's fee, is the base charge: {bp.at['Base energy charge', 'cents_per_kwh']:.1f}¢, or {bp.at['Base energy charge', 'cents_per_kwh'] / kwh_rate * 100:.0f}%. Because most of the price is imported fuel, bills rise and fall with world oil and gas prices.")}""",
+     "Sources: Puerto Rico Energy Bureau, Resolution and Order of Sep 30, 2026, case NEPR-MI-2020-0001 (fuel, purchased power, CILT, subsidies, EE factors); final rate order of Apr 15, 2026, case NEPR-AP-2023-0003 (base charge). Standard residential rate (GRS), customers without subsidy.")
+
 # 5 outage hours trend
 nm = R["saidi_no_med"] / 60
 page(f"""
@@ -345,7 +377,7 @@ page(f"""
 <h2>Utuado customers lost {reg.at['Utuado', 2026]:.0f} hours to grid outages in the year to June 2026, five times as many as Guayama</h2>
 <p class="dek">Hours without power per customer, by region of LUMA, the private company that has run the grid since June 2021. Fiscal years run July to June. Darker means more hours.</p>
 <div class="chart">{heatmap(reg, 650)}</div>
-{takeaway(f"Island-wide it was {sys_fy[2026]:.1f} hours in FY2026, the most since LUMA took over. These figures count grid outages only, so they are lower than the {k_hours['Puerto Rico']:.0f} hours on page 5, which also counts power plant shortfalls.")}""",
+{takeaway(f"Island-wide it was {sys_fy[2026]:.1f} hours in FY2026, the most since LUMA took over. These figures count grid outages only, so they are lower than the {k_hours['Puerto Rico']:.0f} hours on page 6, which also counts power plant shortfalls.")}""",
      "Source: Puerto Rico Energy Bureau dashboard, Monthly SAIDI (T&D) by region as filed by LUMA. Grid-caused outages only, so lower than the EIA totals. Toa Baja reported from July 2024.")
 
 # 9 trend
@@ -362,6 +394,35 @@ page(f"""
 </div>
 {takeaway(f"Grid outage time fell to {sys_fy[2023]:.1f} hours in fiscal 2023, then rose each year to {sys_fy[2026]:.1f} hours in fiscal 2026. Figures before June 2021 were reported by PREPA and may not be comparable.")}""",
      "Source: Puerto Rico Energy Bureau dashboard, Monthly SAIDI (T&D), system, summed over rolling 12-month windows.")
+
+# generation per person
+g_pr, g_us = gpp.loc["PR"], gpp.loc["US"]
+g_rank = int(gpp.drop(index="US").gen_mwh_per_person.rank(ascending=False)["PR"])
+u_rank = int(gpp.drop(index="US").use_mwh_per_person.rank(ascending=False)["PR"])
+assert u_rank == 52, u_rank
+fossil = gmix[gmix.fuel.isin(["Natural gas", "Fuel oil (heavy)", "Coal", "Diesel"])].share.sum() * 100
+mixbars = hbars([(r.fuel, r.share * 100) for r in gmix.itertuples()], PR, lambda v: f"{v:.0f}%" if v >= 1 else f"{v:.1f}%", 50)
+page(f"""
+<div class="kicker">Supply · generation per person</div>
+<h2>Puerto Rico makes and uses less than half as much electricity per person as the US</h2>
+<p class="dek">2025, in megawatt-hours (MWh) per resident. Generation is what power plants produced; use is electricity sold to homes, businesses and industry.</p>
+<div class="duo">
+  <div class="pair"><h3>Generated per person</h3>
+    <div class="bar2"><span>Puerto Rico</span><i><b style="width:{g_pr.gen_mwh_per_person / g_us.gen_mwh_per_person * 100:.1f}%;background:{PR}"></b></i><em>{g_pr.gen_mwh_per_person:.1f} MWh</em></div>
+    <div class="bar2"><span>US average</span><i><b style="width:100%;background:{US}"></b></i><em>{g_us.gen_mwh_per_person:.1f} MWh</em></div></div>
+  <div class="pair"><h3>Used per person</h3>
+    <div class="bar2"><span>Puerto Rico</span><i><b style="width:{g_pr.use_mwh_per_person / g_us.gen_mwh_per_person * 100:.1f}%;background:{PR}"></b></i><em>{g_pr.use_mwh_per_person:.1f} MWh</em></div>
+    <div class="bar2"><span>US average</span><i><b style="width:{g_us.use_mwh_per_person / g_us.gen_mwh_per_person * 100:.1f}%;background:{US}"></b></i><em>{g_us.use_mwh_per_person:.1f} MWh</em></div></div>
+</div>
+<div class="row3">
+  <div><b>{g_rank}th</b>of 52 in generation per person (50 states, DC and Puerto Rico)</div>
+  <div><b>Last</b>in use per person: {g_pr.use_mwh_per_person:.1f} MWh, below California ({gpp.at['CA', 'use_mwh_per_person']:.1f}) and Hawaii ({gpp.at['HI', 'use_mwh_per_person']:.1f})</div>
+  <div><b>{fossil:.0f}%</b>of 2025 generation from oil, gas, coal and diesel</div>
+</div>
+<h3 class="sub">Where Puerto Rico's power came from in 2025, share of generation</h3>
+<div class="mix">{mixbars}</div>
+{takeaway(f"An island grid cannot borrow power from its neighbors, so Puerto Rico has to make all it uses. States are different: Wyoming generates {gpp.at['WY', 'gen_mwh_per_person']:.0f} MWh per person and sells most of it to other states, while Massachusetts makes {gpp.at['MA', 'gen_mwh_per_person']:.1f} and buys the rest. Low use per person here fits small homes, a mild climate, less heavy industry, and rooftop solar, whose output never shows up as a sale.")}""",
+     "Sources: EIA-923 2025 (net generation from plants of 1 MW and up; rooftop solar not included anywhere). EIA notes its Puerto Rico plant data may be incomplete, and reported generation is slightly below sales, so the true figure is somewhat higher. Use: EIA-861M retail sales, all sectors. Population: Census Bureau Vintage 2025 estimates.")
 
 # 10 supply
 page(f"""
@@ -394,7 +455,7 @@ page(f"""
 <div class="kicker">Summary</div>
 <h2>Five things to take away</h2>
 <ol class="sum">
-  <li><div><b>Power costs more.</b> Homes paid {k_price.PR:.1f}¢ per kWh in 2025, {prem:.0f}% above the US average. Only {rank('price_cents_kwh') - 1} states pay more.</div></li>
+  <li><div><b>Power costs more.</b> Homes paid {k_price.PR:.1f}¢ per kWh in 2025, {prem:.0f}% above the US average. Only {rank('price_cents_kwh') - 1} states pay more. About two-thirds of the price is fuel and purchased power.</div></li>
   <li><div><b>Bills are lower only because homes use less.</b> {k_kwh.PR:.0f} kWh a month against {k_kwh.US:.0f} in the US, the lowest usage anywhere in the comparison.</div></li>
   <li><div><b>Reliability is far behind every state.</b> {k_hours['Puerto Rico']:.0f} hours without power per customer on normal days in 2025, about {k_hours['Puerto Rico'] / st.at[worst_state, 'hours']:.0f} times the worst state and {k_ratio:.0f} times the US average.</div></li>
   <li><div><b>The issue is how often power fails.</b> {k_saifi['Puerto Rico']:.1f} outages per customer a year against {k_saifi['US average']:.1f}. Grid outage time has risen for three years, and about half of plant capacity is ready to run at any time.</div></li>
@@ -408,10 +469,13 @@ page(f"""
 <div class="src">
   <div><h3>U.S. Energy Information Administration</h3>
   <p><b>EIA-861M, sales_revenue.xlsx.</b> Monthly revenue, sales, customers and price by sector for every state, Puerto Rico and the US. eia.gov/electricity/data/eia861m</p>
-  <p><b>EIA-861 Reliability files, 2021 to 2025.</b> Yearly outage measures for every utility and state, and for PREPA. eia.gov/electricity/data/eia861</p></div>
+  <p><b>EIA-861 Reliability files, 2021 to 2025.</b> Yearly outage measures for every utility and state, and for PREPA. eia.gov/electricity/data/eia861</p>
+  <p><b>EIA-923, 2025.</b> Net generation for every power plant, Puerto Rico included. eia.gov/electricity/data/eia923</p>
+  <p><b>Census Bureau, Vintage 2025 population estimates</b> for states and Puerto Rico. census.gov</p></div>
   <div><h3>Puerto Rico Energy Bureau (NEPR)</h3>
   <p><b>Performance dashboard exports.</b> LUMA's monthly outage measures by region, peak demand, plant availability, renewable share, rooftop solar and batteries. dashboard.energia.pr.gov</p>
-  <p><b>Case NEPR-MI-2019-0007.</b> LUMA's monthly and quarterly reliability filings behind the dashboard. energia.pr.gov</p></div>
+  <p><b>Case NEPR-MI-2019-0007.</b> LUMA's monthly and quarterly reliability filings behind the dashboard. energia.pr.gov</p>
+  <p><b>Rate orders.</b> Base charge: case NEPR-AP-2023-0003, Apr 15, 2026. Fuel, purchased power and other factors: case NEPR-MI-2020-0001, Sep 30, 2026. energia.pr.gov</p></div>
 </div>
 <h3 class="sub">Terms used</h3>
 <ul>
@@ -479,6 +543,15 @@ ol.sum li b{{color:{INK};display:block;font-size:26px}}
 .calc-row{{font-size:30px}}.calc-row b{{font-size:44px;font-weight:800;letter-spacing:-.02em}}.calc-row .who{{font-size:22px;font-weight:700}}
 .calc-row.pr .tot{{color:{PR}}}.calc-row.us .tot{{color:{US}}}.tot{{font-size:48px;font-weight:800}}.op{{color:{INK2}}}
 .calc-head{{font-size:17px;color:{INK2};order:-1}}
+.stack{{display:flex;height:64px;gap:2px;margin-top:6px}}.stack b{{display:flex;align-items:center;padding-left:12px;color:#fff;font-size:22px;font-weight:800}}
+.stack b:first-child{{border-radius:4px 0 0 4px}}.stack b:last-child{{border-radius:0 4px 4px 0}}.stack b span{{white-space:nowrap}}
+.stack-key{{display:flex;gap:28px;font-size:18px;font-weight:700;color:{INK2};margin-top:-12px}}
+.brs{{display:flex;flex-direction:column;border-top:2px solid {INK}}}
+.br{{display:grid;grid-template-columns:18px 1fr 120px 150px;gap:16px;align-items:center;padding:8px 0;border-bottom:1px solid {RULE};font-size:20px}}
+.br i{{width:18px;height:18px;border-radius:3px}}.br small{{display:block;color:{INK2};font-size:17px}}
+.br em{{font-style:normal;text-align:right;font-weight:700}}.br.head{{font-size:16px;color:{INK2};padding:8px 0}}.br.head em{{font-weight:400}}
+.br.tot{{border-bottom:2px solid {INK};font-size:23px}}.br.tot em{{color:{PR};font-weight:800}}
+.mix{{display:flex;flex-direction:column;gap:6px}}.mix .hb{{grid-template-columns:220px 1fr 70px}}
 """
 
 doc = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Puerto Rico Power Report</title>

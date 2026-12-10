@@ -1,0 +1,7 @@
+component,what_it_pays_for,cents_per_kwh,share_of_kwh_price,date
+Fuel (FCA),"Fuel burned in the power plants, passed through at cost",17.3576,0.5282481405285647,2026-10-01
+Purchased power (PPCA),"Power bought from private plants (EcoEléctrica, AES, solar and wind farms)",4.509,0.13722351394451412,2026-10-01
+Base energy charge,"Running the grid and the plants: LUMA, Genera PR, PREPA",8.648,0.26318672623467687,2026-10-01
+Subsidies (SUBA),Discounts for low-income and other subsidized customers,1.5203,0.04626766650029825,2026-10-01
+Municipalities (CILT),Power given to towns instead of taxes,0.7386,0.022477996761902447,2026-10-01
+Energy efficiency (EE),Efficiency programs,0.0853,0.0025959560300437027,2026-10-01
