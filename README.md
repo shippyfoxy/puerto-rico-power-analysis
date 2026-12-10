@@ -1,10 +1,10 @@
 # Puerto Rico's power: price and reliability, 2014 to 2026
 
-Puerto Rico households pay more for electricity than the US average and get far more outage time. This project measures both gaps with public data, shows where on the island outages are worst, and tracks how fast people are installing their own solar and batteries. It also includes a small tool that answers plain-English questions about the data using Claude.
+Puerto Rico runs an island grid on imported fuel: it is expensive because of the fuel and unreliable because of the equipment. Households pay more per kWh than in most states, the bill takes a bigger share of income than in any state, and everyday outage time is worse than every state and almost every country in Europe. This project measures both gaps with public data, shows where on the island outages are worst, and tracks how fast people are installing their own solar and batteries. It also includes a small tool that answers plain-English questions about the data using Claude.
 
 This is a rebuild of a Python project I first did in 2025, when I plotted EIA customer counts for Puerto Rico with seaborn. That version mislabeled customer counts as consumption; this one fixes that and goes much further.
 
-**Report (PDF, 16 pages):** [`report/Puerto_Rico_Power_Report.pdf`](report/Puerto_Rico_Power_Report.pdf)
+**Report (PDF, 19 pages):** [`report/Puerto_Rico_Power_Report.pdf`](report/Puerto_Rico_Power_Report.pdf)
 
 ![Report cover](report/pages/page-01.png)
 
@@ -16,7 +16,7 @@ This is a rebuild of a Python project I first did in 2025, when I plotted EIA cu
 
 **3. Regions.** On LUMA's own grid metric, the island averaged 27.6 outage hours per customer in fiscal year 2026 (July 2025 to June 2026), the highest since LUMA took over in June 2021. The gap between regions is large: Utuado had 61.5 hours and Guayama 11.9. Vega Baja more than doubled, from 14.9 hours in FY2022 to 39.2 in FY2026.
 
-![Outage hours vs every US state](report/pages/page-08.png)
+![Outage hours vs every US state](report/pages/page-10.png)
 
 **4. Solar and batteries.** Installed distributed solar grew from 160 MW in June 2019 to 1,666 MW in September 2026, about ten times as much. Installed battery storage went from 401 MWh in June 2021 to 3,155 MWh. For a sense of scale, the system's peak demand over the last 12 months was 3,207 MW (solar capacity and peak demand are not the same thing, but it shows the size of the shift).
 
@@ -28,7 +28,13 @@ This is a rebuild of a Python project I first did in 2025, when I plotted EIA cu
 
 **8. Against US utilities.** At the major US investor-owned utilities, fuel and purchased power were about 29% of 2025 electric revenue (EIA Electric Power Annual Table 8.3), against 67% of the Puerto Rico price. That is roughly 4¢ per kWh in the US against 21.9¢ in Puerto Rico. US utilities kept about 19% of revenue as operating income.
 
-**9. Generation per person.** In 2025 Puerto Rico's plants produced 5.1 MWh per resident against 12.9 for the US, and residents used 5.4 MWh against 11.9, the lowest use per person of the 50 states, DC and Puerto Rico. 97% of Puerto Rico's generation came from natural gas, fuel oil, coal and diesel.
+**9. Share of income.** The average 2025 home bill was 5.0% of Puerto Rico's median household income ($27,213, ACS 2024), against 2.2% in the US and 3.4% in Mississippi, the highest state. At the Oct to Dec 2026 rate a typical bill would take about 7%.
+
+**10. Against the world.** Among the European countries in the regulators' 2024 benchmark (CEER), only Kosovo (39.5 hours) loses more time to everyday outages than Puerto Rico (36). Countries of similar size such as Lithuania, Ireland and Croatia lose about two hours or less.
+
+**11. The human cost.** Hurricane Maria was linked to 2,975 deaths (GWU, 2018) and caused the second largest blackout in recorded history (3.4 billion customer-hours, Rhodium Group). The island went fully or almost fully dark twice in four months without a storm (Dec 31, 2024 and Apr 16, 2025). 40,789 Medicare patients in Puerto Rico rely on electricity-dependent medical equipment (HHS emPOWER, Nov 2026), 5.2% of beneficiaries against 4.4% in the US.
+
+**12. Generation per person.** In 2025 Puerto Rico's plants produced 5.1 MWh per resident against 12.9 for the US, and residents used 5.4 MWh against 11.9, the lowest use per person of the 50 states, DC and Puerto Rico. 97% of Puerto Rico's generation came from natural gas, fuel oil, coal and diesel.
 
 The report pages are built by `report/build_report.py` straight from the database, so every figure refreshes with the data. Exploratory charts are in [`charts/`](charts) and the full analysis, with every number printed, is in [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb).
 
@@ -40,6 +46,10 @@ The report pages are built by `report/build_report.py` straight from the databas
 | [EIA-861](https://www.eia.gov/electricity/data/eia861/) Reliability files, 2021 to 2025 | Annual SAIDI and SAIFI for every US utility and for PREPA, IEEE standard |
 | [EIA-923](https://www.eia.gov/electricity/data/eia923/) 2025 | Net generation for every power plant, Puerto Rico included |
 | [EIA Electric Power Annual Table 8.3](https://www.eia.gov/electricity/annual/html/epa_08_03.html) | Revenue and expenses of the major US investor-owned utilities (FERC Form 1) |
+| [Census ACS 2024 1-year, table B19013](https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/) | Median household income for every state and Puerto Rico |
+| [HHS emPOWER Map dataset](https://empowerprogram.hhs.gov/) 2026 | Medicare patients who rely on electricity-dependent medical equipment |
+| [CEER Benchmarking Report 7.1](https://www.ceer.eu/) (Nov 2026), Annex 3 Table 21 | Everyday outage minutes for European countries, 2024 (entered by hand from the PDF) |
+| GWU Milken Institute (2018), Rhodium Group (2018), NPR and PBS reporting | Hurricane Maria deaths, blackout size, the 2024 and 2025 island-wide blackouts |
 | [Census Bureau population estimates](https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/), Vintage 2025 | Population of every state and Puerto Rico |
 | Energy Bureau rate orders, cases NEPR-AP-2023-0003 and NEPR-MI-2020-0001 | The parts of the residential price per kWh, Oct to Dec 2026 (entered by hand from the PDF orders in `src/build_dataset.py`) |
 | [Puerto Rico Energy Bureau performance dashboard](https://dashboard.energia.pr.gov) | LUMA's monthly SAIDI and SAIFI by region, sales by class, peak demand, distributed solar, batteries, generation by plant |
@@ -52,6 +62,8 @@ All of it is public. `src/fetch_data.py` downloads everything; nothing is checke
 - **The US average** is a customer-weighted average of the utilities that report to EIA, which is how EIA summarizes national reliability.
 - **Price** is revenue divided by kWh sold, so it reflects everything on the bill (base rate, fuel and purchased power adjustments, riders), not just the posted rate. In months when sales collapse, like after Hurricane Maria in 2017, it spikes.
 - **Generation** counts plants of 1 MW and up, so rooftop solar is not in it for any state. EIA says its Puerto Rico plant data may be incomplete, and the reported total is slightly below sales, so Puerto Rico's true generation is somewhat higher.
+- **World comparison.** European regulators exclude "exceptional events" by their own rules and EIA uses IEEE major event days, so small gaps between places are not meaningful. The large ones are.
+- **Share of income** divides the average bill by median income, a rough measure, not any one household's share.
 - **Preliminary data.** The most recent months from both EIA and LUMA are preliminary and can be revised.
 - **Pre-LUMA values** (June 2019 to May 2021) on the dashboard were reported by PREPA and may use a different method.
 
@@ -93,7 +105,7 @@ python ask/ask.py
 src/fetch_data.py       download EIA and Energy Bureau data
 src/build_dataset.py    clean into tidy tables + DuckDB
 notebooks/analysis.ipynb  analysis and exploratory charts
-report/build_report.py  designed 16-page PDF report (LinkedIn carousel size)
+report/build_report.py  designed 19-page PDF report (LinkedIn carousel size)
 charts/                 exported charts
 data/processed/         cleaned CSVs (checked in)
 ask/ask.py              plain-English Q&A over the data

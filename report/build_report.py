@@ -61,6 +61,9 @@ gpp = sql("select * from generation_per_person").set_index("state")
 usx = sql("select item, million_usd from us_utility_expenses where year = 2025").set_index("item").million_usd
 us_all_price = sql("""select sum(revenue_thousand_usd) / sum(sales_mwh) * 100 as c from eia_price_sales
                       where state = 'US' and sector = 'total' and year(date) = 2025""").c[0]
+burden = sql("select * from energy_burden").set_index("state")
+pdm = sql("select * from power_dependent_medical").set_index("state")
+world = sql("select * from world_reliability").set_index("place")
 gmix = sql("select * from pr_generation_mix where generation_mwh > 0 order by generation_mwh desc")
 
 fossil = gmix[gmix.fuel.isin(["Natural gas", "Fuel oil (heavy)", "Coal", "Diesel"])].share.sum() * 100
@@ -226,19 +229,19 @@ NAMES = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA
          "PR": "Puerto Rico", "US": "US average"}
 
 
-def rank_rows(col, n, fmt_v, maxv=None):
-    d = st[col].sort_values(ascending=False)
+def rank_rows(col, n, fmt_v, maxv=None, data=None, pr="PR", us="US"):
+    d = (st[col] if data is None else data).sort_values(ascending=False)
     top = list(d.index[:n])
-    for extra in ("PR", "US"):
+    for extra in (pr, us):
         if extra not in top:
             top.append(extra)
     top = sorted(top, key=lambda k: -d[k])
     maxv = maxv or d.max()
     rows = ""
     for k in top:
-        c = PR if k == "PR" else (US if k == "US" else "#c9a59b")
+        c = PR if k == pr else (US if k == us else "#c9a59b")
         w = d[k] / maxv * 100
-        cls = " hl" if k in ("PR", "US") else ""
+        cls = " hl" if k in (pr, us) else ""
         rows += f'<div class="rk{cls}"><span>{esc(NAMES.get(k, k))}</span><i><b style="width:{w:.1f}%;background:{c}"></b></i><em>{esc(fmt_v(d[k]))}</em></div>'
     return rows
 
@@ -254,22 +257,6 @@ def page(body, src, cls=""):
 def takeaway(txt):
     return f'<div class="take"><b>What this means</b>{txt}</div>'
 
-
-# 1 cover
-page(f"""
-<div class="kicker">Puerto Rico electricity: an executive summary from public data</div>
-<h1>Puerto Rico pays more for power than most states and loses far more hours to outages than any of them</h1>
-<div class="kpis">
-  <div><b>{k_price.PR:.1f}¢</b><span>per kilowatt-hour (kWh) paid by homes in 2025</span><small>{prem:.0f}% above the US average of {k_price.US:.1f}¢; higher than {52 - rank('price_cents_kwh')} of the 50 states and DC</small></div>
-  <div><b>{k_hours['Puerto Rico']:.0f} hours</b><span>without power per customer in 2025, hurricanes excluded</span><small>US average {k_hours['US average']:.1f} hours; worst state ({NAMES[worst_state]}) {st.at[worst_state, 'hours']:.1f} hours</small></div>
-  <div><b>{k_saifi['Puerto Rico']:.1f}</b><span>outages per customer in 2025</span><small>US average {k_saifi['US average']:.1f}</small></div>
-  <div><b>{fmt(solar.iloc[-1])} MW</b><span>of rooftop solar installed by Sep 2026</span><small>{solar.iloc[-1] / solar.iloc[0]:.0f} times the 2019 level</small></div>
-</div>
-<div class="toc">
-  <div><b>Cost</b>What a kWh costs, how Puerto Rico ranks among the states, why the bill is lower, and what is in it</div>
-  <div><b>Reliability</b>Outage hours against every state, how often outages happen, and which regions get the most</div>
-  <div><b>Supply</b>How much power is made per person, how much plant capacity is ready to run, and rooftop solar</div>
-</div>""", "Sources: U.S. EIA (EIA-861M, EIA-861) and Puerto Rico Energy Bureau performance dashboard. Full list on the last page. All figures are per customer or per kWh, so they compare fairly across places of any size.", "cover")
 
 # 2 price over time
 page(f"""
@@ -388,6 +375,42 @@ page(f"""
 {takeaway(f"Most states run on pipeline gas, coal, nuclear, hydro and wind, so fuel is a small part of the bill. Puerto Rico ships in oil, gas and coal for {fossil:.0f}% of its power, as does Hawaii, the most expensive state. US utilities also keep about {us_share['Operating income (profit)']:.0f}% as operating income; Puerto Rico's public system pays its private operators a fee from the base charge.")}""",
      "Sources: EIA Electric Power Annual Table 8.3 (major investor-owned utilities, FERC Form 1, 2025); EIA-861M (US price, all sectors); Energy Bureau rate orders. US cents = share x average price, an estimate. A national benchmark, not any one state.")
 
+# 1 cover (built here because it uses figures from the cost pages, then moved to the front)
+page(f"""
+<div class="kicker">Puerto Rico electricity: an executive summary from public data</div>
+<h1>An island grid on imported fuel: expensive because of the fuel, unreliable because of the equipment</h1>
+<div class="kpis">
+  <div><b>{k_price.PR:.1f}¢</b><span>per kWh paid by homes in 2025</span><small>{prem:.0f}% above the US average of {k_price.US:.1f}¢</small></div>
+  <div><b>{pr_fp:.0f}%</b><span>of the price goes to fuel and purchased power</span><small>about {us_fp:.0f}% at US utilities</small></div>
+  <div><b>{k_hours['Puerto Rico']:.0f} hours</b><span>without power per customer in 2025, storms excluded</span><small>US average {k_hours['US average']:.1f}; worst state {st.at[worst_state, 'hours']:.1f}</small></div>
+  <div><b>{burden.at['PR', 'burden_pct']:.1f}%</b><span>of median household income goes to the electric bill</span><small>US {burden.at['US', 'burden_pct']:.1f}%; higher than every state</small></div>
+</div>
+<div class="toc four">
+  <div><b>Cost</b>Price, bills, what is in them, and what they take from household income</div>
+  <div><b>Reliability</b>Outage hours against every state and against Europe, and where on the island</div>
+  <div><b>Supply</b>Power made per person, plants ready to run, and rooftop solar</div>
+  <div><b>People</b>What outages mean for health and for households</div>
+</div>""", "Sources: U.S. EIA, Census Bureau, HHS, Puerto Rico Energy Bureau, and European regulators (CEER). Full list on the last page. All figures are per customer, per kWh or per person, so they compare fairly across places of any size.", "cover")
+pages.insert(0, pages.pop())
+
+# income share
+q4_bill = ex_bill
+burden_rank = int(burden.drop(index="US").burden_pct.rank(ascending=False)["PR"])
+assert burden_rank == 1
+second = burden.drop(index=["US", "PR"]).burden_pct.idxmax()
+page(f"""
+<div class="kicker">Cost · share of income</div>
+<h2>The electric bill takes a bigger share of income in Puerto Rico than in any state</h2>
+<p class="dek">Average yearly home electric bill in 2025 as a share of median household income. The 15 highest states, with Puerto Rico and the US average.</p>
+<div class="ranks">{rank_rows('burden_pct', 15, lambda v: f"{v:.1f}%", data=burden.burden_pct)}</div>
+<div class="row3">
+  <div><b>${fmt(burden.at['PR', 'median_household_income'])}</b>median household income in Puerto Rico, 2024</div>
+  <div><b>${fmt(burden.at['US', 'median_household_income'])}</b>US median household income, 2024</div>
+  <div><b>{q4_bill * 12 / burden.at['PR', 'median_household_income'] * 100:.0f}%</b>of median income at the Oct to Dec 2026 rate, for a typical {ex_kwh} kWh home</div>
+</div>
+{takeaway(f"A typical household in Puerto Rico spends {burden.at['PR', 'burden_pct']:.1f}% of its income on electricity, against {burden.at['US', 'burden_pct']:.1f}% in the US and {burden.at[second, 'burden_pct']:.1f}% in {NAMES[second]}, the highest state. Bills are lower in dollars, but incomes are about a third of the US level, so power weighs more.")}""",
+     "Sources: EIA-861M 2025 (average residential bill = revenue / customers); Census Bureau, American Community Survey 2024 1-year, table B19013 (median household income; Puerto Rico Community Survey). Average bill over median income is a rough measure, not any one household's share.")
+
 # 5 outage hours trend
 nm = R["saidi_no_med"] / 60
 page(f"""
@@ -407,6 +430,18 @@ page(f"""
 <div class="ranks">{rank_rows('hours', 15, lambda v: f"{v:.1f} h")}</div>
 {takeaway(f"{NAMES[worst_state]}, the worst state, is at {st.at[worst_state, 'hours']:.1f} hours. Puerto Rico is at {k_hours['Puerto Rico']:.1f}. These are hours per customer, so state size does not affect the comparison.")}""",
      "Source: EIA-861 Reliability 2025, State Totals (any reporting standard), SAIDI without major event days. Puerto Rico from the PREPA filing.")
+
+# world
+wrank = list(world.outage_hours.sort_values(ascending=False).index)
+ceer_only = world[world.source == "CEER 2024"]
+worse_eu = list(ceer_only[ceer_only.outage_hours > world.at['Puerto Rico', 'outage_hours']].index)
+page(f"""
+<div class="kicker">Reliability · against the world</div>
+<h2>Of the European countries regulators track, only Kosovo loses more hours to everyday outages than Puerto Rico</h2>
+<p class="dek">Hours without power per customer per year, everyday outages only (hurricanes, storms and other exceptional events excluded). Countries chosen to include places of similar size, about 1 to 5 million people.</p>
+<div class="ranks">{rank_rows(None, 30, lambda v: f"{v:.1f} h", data=world.outage_hours, pr="Puerto Rico", us="US average")}</div>
+{takeaway(f"Puerto Rico ({world.at['Puerto Rico', 'outage_hours']:.0f} hours) sits next to Kosovo ({world.at['Kosovo', 'outage_hours']:.0f}) and Georgia ({world.at['Georgia', 'outage_hours']:.0f}). Countries of a similar size, like Lithuania ({world.at['Lithuania', 'outage_hours']:.1f} h), Ireland ({world.at['Ireland', 'outage_hours']:.1f} h) and Croatia ({world.at['Croatia', 'outage_hours']:.1f} h), lose about two hours or less. Hawaii, the closest US comparison as an island running on imported fuel, loses {world.at['Hawaii', 'outage_hours']:.1f}.")}""",
+     "Sources: CEER Benchmarking Report 7.1 on the Continuity of Electricity and Gas Supply (Nov 2026), Annex 3, Table 21: unplanned SAIDI without exceptional events, 2024. Puerto Rico, Hawaii and US: EIA-861 2025, SAIDI without major event days. Each regulator defines exceptional events its own way, so small gaps are not meaningful.")
 
 # 7 frequency vs duration
 page(f"""
@@ -430,7 +465,7 @@ page(f"""
 <h2>Utuado customers lost {reg.at['Utuado', 2026]:.0f} hours to grid outages in the year to June 2026, five times as many as Guayama</h2>
 <p class="dek">Hours without power per customer, by region of LUMA, the private company that has run the grid since June 2021. Fiscal years run July to June. Darker means more hours.</p>
 <div class="chart">{heatmap(reg, 650)}</div>
-{takeaway(f"Island-wide it was {sys_fy[2026]:.1f} hours in FY2026, the most since LUMA took over. These figures count grid outages only, so they are lower than the {k_hours['Puerto Rico']:.0f} hours on page 7, which also counts power plant shortfalls.")}""",
+{takeaway(f"Island-wide it was {sys_fy[2026]:.1f} hours in FY2026, the most since LUMA took over. These figures count grid outages only, so they are lower than the {k_hours['Puerto Rico']:.0f} hours in the EIA figures, which also count power plant shortfalls.")}""",
      "Source: Puerto Rico Energy Bureau dashboard, Monthly SAIDI (T&D) by region as filed by LUMA. Grid-caused outages only, so lower than the EIA totals. Toa Baja reported from July 2024.")
 
 # 9 trend
@@ -502,16 +537,30 @@ page(f"""
 {takeaway(f"Installed rooftop solar ({fmt(solar.iloc[-1])} MW) is now about half of the record peak demand ({fmt(sysy.peak.max())} MW), though panels rarely produce at full capacity. Battery storage grew {batt.iloc[-1] / batt.iloc[0]:.0f} times since mid-2021.")}""",
      "Source: Puerto Rico Energy Bureau dashboard: total installed distributed generation (photovoltaic) and total installed battery capacity. Batteries tracked from June 2021.")
 
+# human cost
+page(f"""
+<div class="kicker">People · the human cost</div>
+<h2>When the power fails in Puerto Rico, it is a health problem, not only an inconvenience</h2>
+<p class="dek">Outage hours are an average. These are the events and the people behind them.</p>
+<div class="kpis">
+  <div><b>2,975</b><span>deaths linked to Hurricane Maria, Sep 2017 to Feb 2018</span><small>George Washington University study; adopted as the official toll. Long outages cut power to hospitals, dialysis, oxygen and refrigerated medicine.</small></div>
+  <div><b>3.4 billion</b><span>customer-hours lost after Maria</span><small>The second largest blackout in recorded history, after Typhoon Haiyan in the Philippines (Rhodium Group).</small></div>
+  <div><b>2</b><span>island-wide blackouts in four months</span><small>New Year's Eve 2024 (nearly 90% of customers) and April 16, 2025 (the whole island), both on normal days with no storm.</small></div>
+  <div><b>{fmt(pdm.at['PR', 'power_dependent_device_users'])}</b><span>Medicare patients who rely on electric medical equipment</span><small>{pdm.at['PR', 'share_pct']:.1f}% of Puerto Rico's Medicare patients, against {pdm.at['US', 'share_pct']:.1f}% in the US ({pd.Timestamp(pdm.at['PR', 'date']):%b %Y}). Medicare only, so the true number is higher.</small></div>
+</div>
+{takeaway(f"Puerto Rico's median household income is ${fmt(burden.at['PR', 'median_household_income'])}, about a third of the US figure. A generator, a battery or solar panels cost thousands of dollars, so households with less money have the fewest ways to protect themselves when the grid fails.")}""",
+     "Sources: George Washington University Milken Institute School of Public Health (Aug 2018); Rhodium Group, \"The World's Second Largest Blackout\" (Apr 2018); NPR and PBS reporting on the Dec 31, 2024 and Apr 16, 2025 blackouts; HHS emPOWER Map 2026 dataset; Census ACS 2024.")
+
 # 12 takeaways
 page(f"""
 <div class="kicker">Summary</div>
 <h2>Five things to take away</h2>
 <ol class="sum">
-  <li><div><b>Power costs more.</b> Homes paid {k_price.PR:.1f}¢ per kWh in 2025, {prem:.0f}% above the US average. Only {rank('price_cents_kwh') - 1} states pay more. About two-thirds of the price is fuel and purchased power.</div></li>
-  <li><div><b>Bills are lower only because homes use less.</b> {k_kwh.PR:.0f} kWh a month against {k_kwh.US:.0f} in the US, the lowest usage anywhere in the comparison.</div></li>
-  <li><div><b>Reliability is far behind every state.</b> {k_hours['Puerto Rico']:.0f} hours without power per customer on normal days in 2025, about {k_hours['Puerto Rico'] / st.at[worst_state, 'hours']:.0f} times the worst state and {k_ratio:.0f} times the US average.</div></li>
-  <li><div><b>The issue is how often power fails.</b> {k_saifi['Puerto Rico']:.1f} outages per customer a year against {k_saifi['US average']:.1f}. Grid outage time has risen for three years, and about half of plant capacity is ready to run at any time.</div></li>
-  <li><div><b>Customers are adding their own supply.</b> Rooftop solar reached {fmt(solar.iloc[-1])} MW and batteries {fmt(batt.iloc[-1])} MWh, while utility-scale renewables stay below 3% of sales.</div></li>
+  <li><div><b>The high price is mostly fuel.</b> Homes paid {k_price.PR:.1f}¢ per kWh in 2025, {prem:.0f}% above the US. About {pr_fp:.0f}% of the price is fuel and purchased power, against {us_fp:.0f}% at US utilities, because {fossil:.0f}% of the power comes from fuel shipped in.</div></li>
+  <li><div><b>The bill weighs more than anywhere in the US.</b> Homes use half the electricity of a US home, but incomes are a third of the US level, so the bill takes {burden.at['PR', 'burden_pct']:.1f}% of median income, more than in any state.</div></li>
+  <li><div><b>Reliability trails every state and almost all of Europe.</b> {k_hours['Puerto Rico']:.0f} hours without power per customer on normal days, {k_ratio:.0f} times the US average. Only Kosovo is worse among the European countries tracked.</div></li>
+  <li><div><b>The equipment is the problem.</b> Power fails {k_saifi['Puerto Rico']:.1f} times a year per customer, against {k_saifi['US average']:.1f} in the US, about half of plant capacity is ready to run, and grid outage time has risen three years in a row.</div></li>
+  <li><div><b>People are working around it, unevenly.</b> Rooftop solar reached {fmt(solar.iloc[-1])} MW, while backup power costs thousands of dollars on a median income of ${fmt(burden.at['PR', 'median_household_income'])}, and {fmt(pdm.at['PR', 'power_dependent_device_users'])} Medicare patients rely on powered medical equipment.</div></li>
 </ol>""", "Figures from the pages above. Sources and definitions on the next page.")
 
 # 13 sources and method
@@ -528,8 +577,8 @@ page(f"""
   <p><b>Performance dashboard exports.</b> LUMA's monthly outage measures by region, peak demand, plant availability, renewable share, rooftop solar and batteries. dashboard.energia.pr.gov</p>
   <p><b>Case NEPR-MI-2019-0007.</b> LUMA's monthly and quarterly reliability filings behind the dashboard. energia.pr.gov</p>
   <p><b>Rate orders.</b> Base charge: case NEPR-AP-2023-0003, Apr 15, 2026. Fuel, purchased power and other factors: case NEPR-MI-2020-0001, Sep 30, 2026. energia.pr.gov</p>
-  <h3 style="margin-top:22px">Census Bureau</h3>
-  <p><b>Vintage 2025 population estimates</b> for states and Puerto Rico. census.gov</p></div>
+  <h3 style="margin-top:18px">Other public sources</h3>
+  <p><b>Census Bureau:</b> Vintage 2025 population estimates; ACS 2024 1-year, table B19013 (median household income). <b>HHS emPOWER</b> 2026 dataset. <b>CEER</b> Benchmarking Report 7.1 (Nov 2026), Annex 3. <b>GWU</b> Milken Institute Hurricane Maria mortality study (2018). <b>Rhodium Group</b>, "The World's Second Largest Blackout" (2018).</p></div>
 </div>
 <h3 class="sub">Terms used</h3>
 <ul>
@@ -564,6 +613,7 @@ h3{{font-size:21px;font-weight:700}}
 .kpis span{{font-size:22px;font-weight:600}}.kpis small{{font-size:19px;color:{INK2}}}
 .toc{{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:auto}}
 .toc div{{font-size:19px;line-height:1.4;color:{INK2};border-top:2px solid {PR};padding-top:10px}}.toc b{{display:block;color:{INK};font-size:22px}}
+.toc.four{{grid-template-columns:repeat(4,1fr);gap:20px}}
 .row3{{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:auto;border-top:2px solid {INK};padding-top:18px}}
 .row3.two{{grid-template-columns:1fr 1fr}}
 .row3 div{{font-size:19px;line-height:1.4;color:{INK2}}}.row3 b{{display:block;font-size:44px;color:{INK};letter-spacing:-.02em;font-weight:800;margin-bottom:4px}}

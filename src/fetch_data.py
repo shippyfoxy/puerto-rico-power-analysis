@@ -9,6 +9,10 @@ Sources
   plants on their own sheet. Used for generation per person.
 - EIA Electric Power Annual Table 8.3: revenue and expenses of the major US
   investor-owned utilities (from FERC Form 1). Used to compare bill makeup.
+- Census ACS 2024 1-year, table B19013 (median household income), every
+  state and Puerto Rico (Puerto Rico Community Survey).
+- HHS emPOWER 2026 dataset: Medicare beneficiaries who rely on electricity-
+  dependent medical equipment, by state and territory.
 - Census Bureau population estimates (Vintage 2025) for states and Puerto Rico.
 - Puerto Rico Energy Bureau (PREB) performance dashboard, dashboard.energia.pr.gov:
   the CSV exports behind its download buttons (LUMA and Genera PR filings).
@@ -29,6 +33,9 @@ EIA861_URL = "https://www.eia.gov/electricity/data/eia861/{folder}zip/f861{year}
 PREB_DASH = "https://dashboard.energia.pr.gov"
 EIA923_URL = "https://www.eia.gov/electricity/data/eia923/xls/f923_2025.zip"
 EPA_83_URL = "https://www.eia.gov/electricity/annual/html/epa_08_03.html"
+ACS_B19013_URL = ("https://www2.census.gov/programs-surveys/acs/summary_file/2024/"
+                  "table-based-SF/data/1YRData/acsdt1y2024-b19013.dat")
+EMPOWER_URL = "https://empowerprogram.hhs.gov/2026_HHSemPOWERMapHistoricalDataset.xlsx"
 CENSUS_URL = ("https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/"
               "state/totals/NST-EST2025-ALLDATA.csv")
 
@@ -99,6 +106,12 @@ def fetch_epa_83() -> None:
     print(f"EIA Electric Power Annual 8.3 -> {out.name}")
 
 
+def fetch_simple(url: str, name: str) -> None:
+    out = RAW / name
+    urllib.request.urlretrieve(url, out)
+    print(f"{name} ({out.stat().st_size:,} bytes)")
+
+
 def fetch_census() -> None:
     out = RAW / "census_nst_est2025.csv"
     urllib.request.urlretrieve(CENSUS_URL, out)
@@ -135,5 +148,7 @@ if __name__ == "__main__":
     fetch_eia923()
     fetch_census()
     fetch_epa_83()
+    fetch_simple(ACS_B19013_URL, "acs2024_b19013.dat")
+    fetch_simple(EMPOWER_URL, "hhs_empower_2026.xlsx")
     for button in PREB_EXPORTS:
         fetch_preb(button)

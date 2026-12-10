@@ -223,6 +223,66 @@ def build_us_utility_expenses() -> pd.DataFrame:
     return out
 
 
+
+def build_energy_burden() -> pd.DataFrame:
+    """Average yearly residential electricity bill as a share of median household income.
+
+    Bill: EIA-861M 2025 (residential revenue / customers). Income: ACS 2024 1-year,
+    table B19013, the latest published. A rough measure of how heavy the bill is
+    for a typical household; it is not the same as the bill of the median household.
+    """
+    acs = pd.read_csv(RAW / "acs2024_b19013.dat", sep="|", dtype=str)
+    acs = acs[acs.GEO_ID.str.match(r"^(0400000US\d\d|0100000US)$")]
+    fips = {r.STATE: STATE_CODES[r.NAME] for r in
+            pd.read_csv(RAW / "census_nst_est2025.csv", encoding="latin1").itertuples() if r.NAME in STATE_CODES}
+    acs["state"] = acs.GEO_ID.map(lambda g: "US" if g == "0100000US" else fips.get(int(g[-2:])))
+    inc = acs.dropna(subset=["state"]).set_index("state")["B19013_E001"].astype(float).rename("median_household_income")
+    bill = build_state_comparison().set_index("state")["bill_usd_month"]
+    out = pd.concat([inc, bill], axis=1, join="inner")
+    out["bill_usd_year"] = out.bill_usd_month * 12
+    out["burden_pct"] = out.bill_usd_year / out.median_household_income * 100
+    out = out.reset_index().rename(columns={"index": "state"})
+    out["date"] = pd.Timestamp("2025-01-01")
+    return out
+
+
+def build_power_dependent() -> pd.DataFrame:
+    """Medicare beneficiaries who rely on electricity-dependent medical equipment (HHS emPOWER), latest month."""
+    df = pd.read_excel(RAW / "hhs_empower_2026.xlsx", "State")
+    month = [c for c in df.columns if c.endswith("_Power_Dependent_Devices_DME")][-1].split("_Power")[0]
+    out = df[["State", f"{month}_Medicare_Benes", f"{month}_Power_Dependent_Devices_DME"]]
+    out.columns = ["state", "medicare_beneficiaries", "power_dependent_device_users"]
+    total = out[out.state.isin(set(STATE_CODES.values()) - {"PR"})][["medicare_beneficiaries", "power_dependent_device_users"]].sum()
+    out = pd.concat([out, pd.DataFrame([{"state": "US", **total}])], ignore_index=True)
+    out["share_pct"] = out.power_dependent_device_users / out.medicare_beneficiaries * 100
+    out["date"] = pd.to_datetime(month.replace("_", " "), format="%b %Y")
+    return out
+
+
+def build_world_reliability() -> pd.DataFrame:
+    """Hours without power per customer, everyday outages only, for European countries near Puerto Rico's size.
+
+    Europe: CEER Benchmarking Report 7.1 (Nov 2026), Annex 3, Table 21, unplanned SAIDI
+    without exceptional events, 2024, minutes (entered by hand from the PDF).
+    Puerto Rico, Hawaii and the US: EIA-861 2025, SAIDI without major event days.
+    Each regulator defines exceptional or major events its own way, so treat small gaps loosely.
+    """
+    ceer_2024 = {  # country: (minutes, population in millions, rounded, for context)
+        "Kosovo": (2370.60, 1.6), "Georgia": (1447.10, 3.7), "Montenegro": (742.07, 0.6),
+        "North Macedonia": (631.00, 1.8), "Bosnia and Herzegovina": (431.62, 3.2), "Moldova": (150.89, 2.4),
+        "Ireland": (117.50, 5.4), "Croatia": (114.31, 3.9), "Lithuania": (81.00, 2.9), "Latvia": (71.00, 1.9),
+        "Portugal": (69.70, 10.6), "Slovenia": (51.70, 2.1), "Cyprus": (37.00, 1.0), "Switzerland": (10.00, 9.0),
+        "Germany": (7.48, 83.5),
+    }
+    rows = [{"place": k, "source": "CEER 2024", "outage_hours": v[0] / 60, "population_m": v[1]} for k, v in ceer_2024.items()]
+    st = build_state_comparison().set_index("state")
+    for code, name in (("PR", "Puerto Rico"), ("HI", "Hawaii"), ("US", "US average")):
+        rows.append({"place": name, "source": "EIA 2025", "outage_hours": st.at[code, "saidi_no_med"] / 60, "population_m": None})
+    out = pd.DataFrame(rows).sort_values("outage_hours", ascending=False)
+    out["date"] = pd.Timestamp("2024-01-01")
+    return out
+
+
 def _preb(name: str, value_col: str, group_col: str | None) -> pd.DataFrame:
     df = pd.read_csv(RAW / f"preb_{name}.csv")
     df["date"] = pd.to_datetime(df["Date"], format="mixed")
@@ -273,7 +333,10 @@ if __name__ == "__main__":
               "generation_per_person": build_generation_per_person(),
               "pr_generation_mix": build_pr_generation_mix(),
               "pr_bill_components": build_bill_components(),
-              "us_utility_expenses": build_us_utility_expenses(), **build_preb()}
+              "us_utility_expenses": build_us_utility_expenses(),
+              "energy_burden": build_energy_burden(),
+              "power_dependent_medical": build_power_dependent(),
+              "world_reliability": build_world_reliability(), **build_preb()}
     db_path = ROOT / "data" / "pr_power.duckdb"
     db_path.unlink(missing_ok=True)
     con = duckdb.connect(str(db_path))
