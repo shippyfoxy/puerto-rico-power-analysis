@@ -75,9 +75,14 @@ def svg(w, h, body):
     return f'<svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" xmlns="http://www.w3.org/2000/svg">{body}</svg>'
 
 
-def text(x, y, s, size=20, fill=INK, anchor="start", weight=400, extra=""):
-    return (f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{fill}" text-anchor="{anchor}" '
-            f'font-weight="{weight}" {extra}>{esc(str(s))}</text>')
+def text(x, y, s, size=20, fill=INK, anchor="start", weight=400, extra="", halo=BG):
+    # The halo is a separate copy drawn underneath, not paint-order CSS: some PDF viewers
+    # ignore paint-order and draw the stroke over the letters, which makes them unreadable.
+    attrs = (f'x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{anchor}" '
+             f'font-weight="{weight}" {extra}')
+    under = (f'<text {attrs} fill="{halo}" stroke="{halo}" stroke-width="4" stroke-linejoin="round" '
+             f'aria-hidden="true">{esc(str(s))}</text>') if halo else ""
+    return under + f'<text {attrs} fill="{fill}">{esc(str(s))}</text>'
 
 
 def yaxis(x0, x1, ys, ticks, label_fmt, y_of):
@@ -433,7 +438,6 @@ h3{{font-size:21px;font-weight:700}}
 .lede{{font-size:25px;line-height:1.45;color:{INK2};max-width:900px}}
 .dek{{font-size:22px;line-height:1.45;color:{INK2}}}
 .note{{font-size:20px;line-height:1.5;color:{INK2}}}
-svg text{{paint-order:stroke;stroke:{BG};stroke-width:4px;stroke-linejoin:round}}
 .chart svg{{display:block;width:100%;height:auto;font-family:inherit}}
 .kpis{{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:2px solid {INK}}}
 .kpis div{{padding:26px 22px 26px 0;border-bottom:1px solid {RULE};display:flex;flex-direction:column;gap:6px}}
